@@ -26,7 +26,7 @@ index.md               # 自动生成的总表（tools/build_index.py）
 
 ## 玩家：怎么用
 
-1. 从 [Releases](../../releases) 或 `index.md` 找到你的游戏，取配置 zip
+1. 在[游戏列表网站](https://zfitness.github.io/nx2a-config-packages/)找到你的游戏，下载配置 zip（可直连或走代理加速）
 2. 在 App 的游戏详情页导入（或命令行 `python3 tools/config_unpack.py <包.zip>`）
 3. 构建页下拉选中它，重建运行库
 

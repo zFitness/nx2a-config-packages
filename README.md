@@ -26,7 +26,7 @@ Three kinds of provenance (recorded in the manifest): unmerged upstream PRs (`up
 
 ## For players
 
-1. Find your game in [Releases](../../releases) or `index.md` and grab the config zip
+1. Find your game on the [game list website](https://zfitness.github.io/nx2a-config-packages/) and download its config zip (direct or through a proxy mirror)
 2. Import it on the game's detail page in the app (or `python3 tools/config_unpack.py <pack.zip>` from the command line)
 3. Pick it in the build page dropdown and rebuild the runtime
 
