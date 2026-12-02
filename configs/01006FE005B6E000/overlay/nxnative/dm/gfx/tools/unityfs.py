@@ -11,7 +11,7 @@
 #     m_ParameterBlobIndices), and the code entries are the m_BlobIndex of m_PlayerSubPrograms (Ace Attorney Investigations Collection, Unity 2022.3.17f1)
 #   The pre-2019.3 layouts were found by armyja on Cuphead (Unity 2017.4.9f1, serialized format 17), GitHub pull request #2
 # Only depends on lz4 (the same package shader_split uses for NSOs)
-import lzma, struct
+import bisect, lzma, struct
 
 CLASS_SHADER = 48
 
@@ -30,10 +30,14 @@ def _decomp(raw, size, kind):
     raise ValueError(f'UnityFS: unknown compression {kind}')
 
 def _cstr(d, p):
-    e = d.index(b'\0', p); return d[p:e].decode('utf-8', 'replace'), e + 1
+    # d.find, not d.index: a mapped file (a file too big for the device's memory) has no index, and find is the same
+    # on bytes and on a mapping. A string with no terminator is a broken bundle: it stops the read, as index did.
+    e = d.find(b'\0', p)
+    if e < 0: raise ValueError('UnityFS: a string with no NUL terminator')
+    return d[p:e].decode('utf-8', 'replace'), e + 1
 
-def bundle_files(d):
-    """UnityFS bundle → [(path, bytes)]"""
+def _bundle_layout(d):
+    """UnityFS bundle → (offset of the first data block, [(uncompressed size, compressed size, flags)], [(offset, size, path)])"""
     if d[:8] != b'UnityFS\0': raise ValueError('not UnityFS')
     fmt = struct.unpack_from('>I', d, 8)[0]
     _, p = _cstr(d, 12); _, p = _cstr(d, p)
@@ -52,10 +56,39 @@ def bundle_files(d):
         off, sz, f = struct.unpack_from('>qqI', info, q); q += 20
         name, q = _cstr(info, q); nodes.append((off, sz, name))
     if flags & 0x200: p = (p + 15) & ~15   # BlockInfoNeedPaddingAtStart
-    out = bytearray()
-    for u, c, f in blocks:
-        out += _decomp(d[p:p + c], u, f & 0x3f); p += c
-    return [(name, bytes(out[off:off + sz])) for off, sz, name in nodes]
+    return p, blocks, nodes
+
+def bundle_nodes(d, keep=None):
+    """UnityFS bundle → yields (path, bytes), one node at a time, unpacking only the data blocks that node covers. d may be an mmap.
+    keep(head, size): given a node's first 48 bytes (fewer if it is shorter) and its size, says whether to unpack the rest; a node it refuses is not yielded (None: every node).
+    Memory: one node and the blocks around it, not the whole unpacked bundle (bundle_files): Ori and the Will of the Wisps' 822 MB data_1.unity3d, unpacked whole, ran a 6 GB phone out of memory"""
+    p, blocks, nodes = _bundle_layout(d)
+    table, u0, c0 = [], 0, p   # (uncompressed start, compressed start, uncompressed size, compressed size, flags) per block
+    for u, c, f in blocks: table.append((u0, c0, u, c, f)); u0 += u; c0 += c
+    starts = [t[0] for t in table]
+    last = [None, None]   # the last block unpacked (two nodes often share one)
+    def block(i):
+        if last[0] != i:
+            last[1] = None   # drop the old block before unpacking the new one
+            _, cs, u, c, f = table[i]; last[0], last[1] = i, _decomp(d[cs:cs + c], u, f & 0x3f)
+        return last[1]
+    def read(off, n):   # bytes [off, off + n) of the unpacked stream, cut short at its end like a slice
+        i = bisect.bisect_right(starts, off) - 1
+        if i < 0 or n <= 0: return b''
+        parts = []
+        while n > 0 and i < len(table):
+            b = block(i); s = off - table[i][0]
+            part = b[s:s + n]
+            if not part and s >= len(b): break
+            parts.append(part); off += len(part); n -= len(part); i += 1
+        return parts[0] if len(parts) == 1 else b''.join(parts)
+    for off, sz, name in nodes:
+        if keep is not None and not keep(read(off, min(sz, 48)), sz): continue
+        yield name, bytes(read(off, sz))
+
+def bundle_files(d):
+    """UnityFS bundle → [(path, bytes)]"""
+    return list(bundle_nodes(d))
 
 def common_strings(image):
     """Unity's common string table in the game's main → {offset: string}"""
@@ -63,8 +96,8 @@ def common_strings(image):
     if a < 0: raise ValueError('no Unity common string table in main (AABB\\0AnimationClip...)')
     tab, p = {}, a
     while True:
-        e = image.index(b'\0', p)
-        if e == p: break
+        e = image.find(b'\0', p)   # find, not index: a mapped main (too big for the device's memory) has no index
+        if e < 0 or e == p: break
         s = image[p:e]
         if not all(0x20 <= ch < 0x7f for ch in s): break
         tab[p - a] = s.decode(); p = e + 1
@@ -199,6 +232,7 @@ PPtr<Shader>: int m_FileID; SInt64 m_PathID
 PPtr<Texture>: int m_FileID; SInt64 m_PathID
 Shader: string m_Name; SerializedShader m_ParsedForm; vector<data:unsigned int> platforms; vector<data:unsigned int> offsets; vector<data:unsigned int> compressedLengths; vector<data:unsigned int> decompressedLengths; vector<data:UInt8> compressedBlob; vector<data:PPtr<Shader>> m_Dependencies; map<data:pair(string,PPtr<Texture>)>~ m_NonModifiableTextures; bool! m_ShaderIsBaked
 '''
+
 # The pre-2018.1 Shader (Sky Force Reloaded, player 2017.4.4f1: no bundles, its 5 built-in shaders in Data/Resources/'unity default resources', type hash 266d53113fa30d2b858f2768f92eaa14).
 # Read off 2018.3's: the one field 2017 lacks is m_NonModifiableTextures (Unity 2018.1's addition), and with it left out every one of those objects parses to exactly its recorded size
 # (4620, 24896, 5512, 5740 and 8780 bytes), its name out of m_ParsedForm and its NVN program blobs out of compressedBlob
@@ -240,20 +274,20 @@ ComputeShader: string m_Name; vector<data:ComputeShaderVariant> variants
 '''
 # Unity 2017.4.28f1's release tree (AssetRipper TypeTreeDumps, StructsDump/release/2017.4.28f1.dump, class 72):
 # resources hold a ComputeBufferCounter instead of the later sampler / dimension fields; kernels already hold code directly.
-# Return of the Obra Dinn's stripped built-ins use this hash; its internalskinning object (12 kernels) reads to its exact end.
+# Sky Force Reloaded's Data/Resources/'unity default resources' carries 12 ComputeShader objects of this hash; without the layout their kernels are left out
+# (the shader split's [RED] of 2026-12-02), and each one reads to its exact end with it.
 COMPUTE_2017_4 = COMPUTE_2019_4.replace('int samplerBindPoint; int texDimension', 'ComputeBufferCounter counter') + \
     'ComputeBufferCounter: int bindpoint; int offset\n'
 COMPUTE_2020_3 = (COMPUTE_2022_3.replace('; SInt64 requirements', '')
                   .replace('vector<data:ComputeShaderKernel> uniqueVariants; vector<data:pair(string,unsigned int)> variantIndices', 'map<data:pair(string,ComputeShaderKernel)>~ variantMap')
                   .replace('; vector<data:string> dynamicKeywords', ''))
 CLASS_COMPUTE_SHADER = 72
-KNOWN_TREES = {(CLASS_SHADER, bytes.fromhex('266d53113fa30d2b858f2768f92eaa14')): ('Shader', SHADER_2017_4),
-               (CLASS_SHADER, bytes.fromhex('ea424a5fc1e48db62144df956f9e1005')): ('Shader', SHADER_2022_3),
+KNOWN_TREES = {(CLASS_SHADER, bytes.fromhex('ea424a5fc1e48db62144df956f9e1005')): ('Shader', SHADER_2022_3),
+               (CLASS_SHADER, bytes.fromhex('266d53113fa30d2b858f2768f92eaa14')): ('Shader', SHADER_2017_4),
                (CLASS_SHADER, bytes.fromhex('2ec7223dce3af4232b14ae1441bd7999')): ('Shader', SHADER_6000_0),
                (CLASS_SHADER, bytes.fromhex('a30e3dcf6c6d25153d6f64e5e41caf4e')): ('Shader', SHADER_2020_3),
                (CLASS_SHADER, bytes.fromhex('8db760073e1392061e4a36995f0735af')): ('Shader', SHADER_2018_3),
                (CLASS_SHADER, bytes.fromhex('ed2a06ce7fb8203f6efb5ab5e0ce20d5')): ('Shader', SHADER_2019_4),
-               (CLASS_SHADER, bytes.fromhex('266d53113fa30d2b858f2768f92eaa14')): ('Shader', SHADER_2017_4),
                (CLASS_COMPUTE_SHADER, bytes.fromhex('20291e020d10074c35d8286f5191593f')): ('ComputeShader', COMPUTE_2017_4),
                (CLASS_COMPUTE_SHADER, bytes.fromhex('1a95529ac2eb1a97cd9d2a4356bd722f')): ('ComputeShader', COMPUTE_2019_4),
                (CLASS_COMPUTE_SHADER, bytes.fromhex('d0171b849bb064b2424893e7d4809be5')): ('ComputeShader', COMPUTE_2020_3),
@@ -347,12 +381,16 @@ def serialized_objects(d, common, want=None, trees=None):
 
 def is_serialized(d):
     """does it look like a serialized file (big-endian header: format 17..22; from 22 the sizes follow +0x14)"""
-    if len(d) < 48: return False
+    return serialized_head(d, len(d))
+
+def serialized_head(d, size):
+    """is_serialized for a file of this size, from its first 48 bytes (bundle_nodes' keep: a node that is no serialized file, such as a .resS of textures, is never unpacked)"""
+    if size < 48 or len(d) < 48: return False
     ver = struct.unpack_from('>I', d, 8)[0]
     if not 17 <= ver <= 22 or d[16] not in (0, 1): return False
     if ver >= 22: msz, fsz, doff = struct.unpack_from('>Iqq', d, 20)
     else: msz, fsz, _, doff = struct.unpack_from('>IIII', d, 0)
-    return fsz == len(d) and 0 < msz < fsz and doff <= fsz
+    return fsz == size and 0 < msz < fsz and doff <= fsz
 
 def shader_programs(sh, only=None):
     """Shader object → yields (platform, subprogram index, subprogram bytes); only = the subprogram indices to yield (None: all)"""

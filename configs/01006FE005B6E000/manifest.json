@@ -1,39 +1,34 @@
 {
   "schema": "nx2a.config.v2",
   "game": "01006FE005B6E000",
-  "title": "Sky Force Reloaded plays on Android",
-  "description": "上游未合并 PR #385（CLOSED）。",
+  "title": "Sky Force Reloaded plays on Android (v196608, overlay re-based)",
+  "description": "Sky Force Reloaded 1.1.1 (v196608) builds cleanly on the current engine (the imported overlay re-based, the version registered) and carries the rewriter cut that stops the deferred-callback SIGSEGV addr=0x8; base: upstream PR #385 (closed).",
   "source": "upstream-pr#385",
-  "base_code_version": "0.4.1@99c66f25",
+  "base_code_version": "0.4.1@9838a1a8",
   "created_at": "2026-12-01T23:17:52",
-  "updated_at": "2026-12-02T08:28:58",
+  "updated_at": "2026-12-02T19:51:23",
   "files": {
     "profile/01006FE005B6E000/android.tsv": "bba0961991736ed725fd10b057091546fa2356d09e5255fb0ac79e06b26ab575",
     "profile/01006FE005B6E000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
-    "profile/01006FE005B6E000/game.tsv": "77f197d328fc7eeee512e2851cc27c70e985dd8db3c91a8514310076b0bffa88",
+    "profile/01006FE005B6E000/game.tsv": "042f1d574bfc542513372b872e5bf8c223be1e952adb4ae022acd04b6d995f3d",
     "profile/01006FE005B6E000/pso_manifest.tsv": "32ac70bcbc4f535c3a2781f44697459832551ab51d948309e0b54e5a3fc94e4f",
-    "profile/01006FE005B6E000/shader_facts.tsv": "29c5707fd4075537f57cd67e653d7aa51a33b12735c489f542a135b078fea0de",
-    "profile/01006FE005B6E000/shader_map.tsv": "02cc5ab78c8eda1551aea1a662076e3dbc76623b6bcb1aebfdd989552ed07d98",
+    "profile/01006FE005B6E000/shader_facts.tsv": "1d11d87bb51cf8bd2061c9d26d9724bcd6bc896c157b5d5a344307d074867809",
+    "profile/01006FE005B6E000/shader_map.tsv": "7c3e9400b7ec88fd6b6ac905bcd26c41e7a916a324871bf9c90c27e65f7117c9",
     "profile/01006FE005B6E000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
     "profile/01006FE005B6E000/shader_pairs.tsv": "c86cd0b1f1879615a833ae16957b28cc5a3221b250467efbb54151d55f2a35a4",
-    "overlay/nxnative/dm/android/gfx_vk_exec_draws.inc": "b51d3cce6eca5792be3fc689904fdbc9ea0335ce42c91aa52151be656698366c",
-    "overlay/nxnative/dm/android/gfx_vk_exec_state.inc": "97464d41f554dcc391129f0a8155a07f56d9a01f6b82ec2bae289c434651738a",
-    "overlay/nxnative/dm/gfx/tools/unityfs.py": "c68ee6aa888e119a29d7e4e46372e2f2b5ca991433a0fe188d495a4d64185e06",
-    "overlay/nxnative/dm/host/hle_account.c": "3aaafc3406f50a61c9bedf4a2749a8c8ca55a350a6fd5126d11c16091b00ab81",
-    "overlay/nxnative/dm/host/hle_oe.c": "caaf489e0c180bc8775a20e02643edbac3f1d8a508630693a7450939cf02cdfc"
+    "overlay/nxnative/dm/games/01006FE005B6E000/patches.py": "ff3617b64af73d9589b1aae6e370e61031318e2b89b181a57b0a21691d66432b",
+    "overlay/nxnative/dm/gfx/tools/unityfs.py": "3d7d2768f1e8812cb347b1409b49927be70125f4986d044b64d8d24bcb511029",
+    "overlay/nxnative/dm/host/hle_account.c": "fd7a402dbb3acd116b70d0d013036fa30e901d38412a68e900fd406dffedc379",
+    "overlay/nxnative/dm/host/hle_oe.c": "383cf9f3a4264de4e7eb10df6a6c9d8509ac708d81b4bf5e0861b51c63f3748f"
   },
   "base_refs": {
-    "nxnative/dm/android/gfx_vk_exec_draws.inc": {
-      "state": "exact",
-      "digest": "89ca9d6bf4168457e5b3618edd89107be32985ab70e2ae415c64bbb90a8f79ee"
-    },
-    "nxnative/dm/android/gfx_vk_exec_state.inc": {
-      "state": "exact",
-      "digest": "162ce9ba2c1e695876e3db933b43eb30845efd7a8a3c131ebd18f3246355ee5c"
+    "nxnative/dm/games/01006FE005B6E000/patches.py": {
+      "state": "absent",
+      "digest": ""
     },
     "nxnative/dm/gfx/tools/unityfs.py": {
       "state": "exact",
-      "digest": "5b7cef0fa67edae051f526e7d6ff00c119885ab0fed97d9d2f908c56089d5dec"
+      "digest": "4308576ba231f40fa60524cba80e72433066af9ae42e5722d1019799ec296f1b"
     },
     "nxnative/dm/host/hle_account.c": {
       "state": "exact",
@@ -41,14 +36,14 @@
     },
     "nxnative/dm/host/hle_oe.c": {
       "state": "exact",
-      "digest": "ac2af8cf224b83290ef17cc473357fc429b62191d7b034db1552da5cddf3a42c"
+      "digest": "8cf3a9a68f1dea2ae35cecaf5a117c135026e5bb1b28d3981ca9cac42282c53a"
     }
   },
   "name_en": "Sky Force Reloaded",
   "name_zh": "傲气雄鹰",
   "provenance": {
     "kind": "upstream-pr",
-    "detail": "#385",
+    "detail": "#385 + on-device fix session 2026-12-02 (overlay re-based, rewriter cut for the deferred-callback SIGSEGV; 60 fps reported by the player)",
     "ingested_at": "2026-12-02T08:05:21"
   },
   "updates": [
@@ -56,5 +51,6 @@
       "detail": "gamespec:傲气雄鹰v1.1.1-01006FE005B6E000-gamespec.zip",
       "at": "2026-12-02T08:28:58"
     }
-  ]
+  ],
+  "verification": "verified"
 }

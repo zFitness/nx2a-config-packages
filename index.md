@@ -25,7 +25,7 @@
 | `0100633007D48000` | Hollow Knight | #502 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100633007D48000) |
 | `01006BB00C6F0000` | The Legend of Zelda: Link's Awakening | #422 | 0.4.1@99c66f25 | pending | 1/1 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006BB00C6F0000) |
 | `01006C100EC08000` | 我的世界：地下城 / Minecraft Dungeons | zFitness/nx2androidX issue 附件（01006C100EC08000-gamespec.zip） | 0.4.1@c66455cb | pending | 2/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006C100EC08000) |
-| `01006FE005B6E000` | 傲气雄鹰 / Sky Force Reloaded | #385 | 0.4.1@99c66f25 | pending | 8/5 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006FE005B6E000) |
+| `01006FE005B6E000` | 傲气雄鹰 / Sky Force Reloaded | #385 + on-device fix session 2026-12-02 (overlay re-based, rewriter cut for the deferred-callback SIGSEGV; 60 fps reported by the player) | 0.4.1@9838a1a8 | verified | 8/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006FE005B6E000) |
 | `010076F0049A2000` | 猎天使魔女 / Bayonetta | 猎天使魔女1-010076F0049A2000-gamespec | 0.4.1@c66455cb | pending | 0/5 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010076F0049A2000) |
 | `01007EF00011E000` | 塞尔达传说：旷野之息 / The Legend of Zelda: Breath of the Wild | zFitness/nx2androidX#15 |  | pending | 1/10 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01007EF00011E000) |
 | `0100842014E72000` | Webbed playable on the base game 1.0.0 | #718 | 0.4.1@99c66f25 | pending | 9/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100842014E72000) |

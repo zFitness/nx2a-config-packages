@@ -23,6 +23,18 @@ vs_data.bin	9	vertex	022f2418dfd1e7ce	/Data/Resources/unity default resources#Hi
 vs_data.bin	10	vertex	0bb75d8ef2d79979	/Data/Resources/unity default resources#Hidden/InternalErrorShader#var19.1
 ps_data.bin	9	pixel	a23fc2e6d1ab92b9	/Data/Resources/unity default resources#Hidden/InternalErrorShader#var19.4
 ps_data.bin	10	pixel	7331c4d94c92674c	/Data/Resources/unity default resources#Hidden/InternalErrorShader#var19.5
+cs_data.bin	0	compute	18b9bf82ff40b783	/Data/Resources/unity default resources#internalskinning#main.0
+cs_data.bin	1	compute	1baec9c53d2cb40e	/Data/Resources/unity default resources#internalskinning#main.0
+cs_data.bin	2	compute	279a6ee684fe9120	/Data/Resources/unity default resources#internalskinning#main.0
+cs_data.bin	3	compute	4a07509accec6ab0	/Data/Resources/unity default resources#internalskinning#main.0
+cs_data.bin	4	compute	58f543e8649c3a28	/Data/Resources/unity default resources#internalskinning#main.0
+cs_data.bin	5	compute	934e79d86fab5377	/Data/Resources/unity default resources#internalskinning#main.0
+cs_data.bin	6	compute	ab20e5ae5801e432	/Data/Resources/unity default resources#internalskinning#main.0
+cs_data.bin	7	compute	c74e6f1135bd4119	/Data/Resources/unity default resources#internalskinning#main.0
+cs_data.bin	8	compute	c9af5a111e2d0506	/Data/Resources/unity default resources#internalskinning#main.0
+cs_data.bin	9	compute	df42c896e1eaa74e	/Data/Resources/unity default resources#internalskinning#main.0
+cs_data.bin	10	compute	e0c9e12eececd87c	/Data/Resources/unity default resources#internalskinning#main.0
+cs_data.bin	11	compute	fa09370e501d660b	/Data/Resources/unity default resources#internalskinning#main.0
 vs_data.bin	11	vertex	7710a3158eb8439f	/Data/Resources/unity_builtin_extra#Hidden/BlitCopy#var19.0
 ps_data.bin	11	pixel	40c88fbe0e12e9f5	/Data/Resources/unity_builtin_extra#Hidden/BlitCopy#var19.1
 vs_data.bin	12	vertex	bc12a76bb4dd6ef8	/Data/Resources/unity_builtin_extra#Hidden/BlitCopyDepth#var19.0
