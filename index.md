@@ -1,6 +1,6 @@
 # 配置索引 / Config index
 
-共 44 个配置（自动生成：`python3 tools/build_index.py`，请勿手改）。
+共 46 个配置（自动生成：`python3 tools/build_index.py`，请勿手改）。
 
 | title ID | 游戏 | 来源 | 适配版本 | 验证 | 档案/overlay | 反馈 |
 |---|---|---|---|---|---|---|
@@ -27,10 +27,12 @@
 | `01006C100EC08000` | 我的世界：地下城 / Minecraft Dungeons | zFitness/nx2androidX issue 附件（01006C100EC08000-gamespec.zip） | 0.4.1@c66455cb | pending | 2/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006C100EC08000) |
 | `01006FE005B6E000` | 傲气雄鹰 / Sky Force Reloaded | #385 | 0.4.1@99c66f25 | pending | 8/2 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006FE005B6E000) |
 | `010076F0049A2000` | 猎天使魔女 / Bayonetta | 猎天使魔女1-010076F0049A2000-gamespec | 0.4.1@c66455cb | pending | 0/3 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010076F0049A2000) |
+| `01007EF00011E000` | 塞尔达传说：旷野之息 / The Legend of Zelda: Breath of the Wild | zFitness/nx2androidX#15 |  | pending | 1/10 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01007EF00011E000) |
 | `0100842014E72000` | Webbed playable on the base game 1.0.0 | #718 | 0.4.1@99c66f25 | pending | 9/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100842014E72000) |
 | `01008C8012920000` | Dying Light: Platinum Edition playable on update 1.0.5 | #719 | 0.4.1@99c66f25 | pending | 9/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01008C8012920000) |
 | `01008D9022462000` | The Rogue Prince of Persia | #503 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01008D9022462000) |
 | `01008DD013200000` | Ori and the Will of the Wisps | #518 | 0.4.1@99c66f25 | pending | 8/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01008DD013200000) |
+| `010092A0172E4000` | 双人成行 / It Takes Two | zFitness/nx2androidX#44 |  | pending | 9/12 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010092A0172E4000) |
 | `0100A3501946E000` | 歧路旅人2 / OCTOPATH TRAVELER II | #484 | 0.4.1@99c66f25 | pending | 12/6 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100A3501946E000) |
 | `0100A83022A22000` | Absolum | #500 | 0.4.1@99c66f25 | pending | 2/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100A83022A22000) |
 | `0100ABD01785C000` | Portal 2 | #483 | 0.4.1@99c66f25 | pending | 9/2 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100ABD01785C000) |
