@@ -27,11 +27,16 @@
   header.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
   h1 { font-size: 22px; margin: 0; }
   .sub { color: var(--muted); font-size: 13px; }
-  .lang { margin-left: auto; display: inline-flex; border: 1px solid var(--border);
+  .gh { margin-left: auto; font-size: 13px; color: var(--accent); text-decoration: none;
+        border: 1px solid var(--border); border-radius: 8px; padding: 5px 12px; background: var(--card); }
+  .gh:hover { border-color: var(--accent); }
+  .lang { display: inline-flex; border: 1px solid var(--border);
           border-radius: 8px; overflow: hidden; }
   .lang button { border: 0; background: var(--card); color: var(--fg); padding: 6px 14px;
                  font-size: 13px; cursor: pointer; }
   .lang button.on { background: var(--accent); color: var(--accent-fg); }
+  .intro { color: var(--muted); font-size: 13.5px; line-height: 1.7; margin: 14px 0 0;
+           max-width: 760px; }
   .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 18px 0 14px; }
   #q { flex: 1; min-width: 220px; padding: 9px 12px; font-size: 14px; color: var(--fg);
        background: var(--card); border: 1px solid var(--border); border-radius: 8px; outline: none; }
@@ -65,11 +70,13 @@
   <header class="top">
     <h1 id="h-title"></h1>
     <span class="sub" id="h-sub"></span>
+    <a id="gh-link" class="gh" href="https://github.com/zFitness/nx2a-config-packages" target="_blank" rel="noopener">GitHub ↗</a>
     <span class="lang">
       <button id="btn-zh" onclick="setLang('zh')">中文</button>
       <button id="btn-en" onclick="setLang('en')">EN</button>
     </span>
   </header>
+  <p id="intro" class="intro"></p>
   <div class="bar">
     <input id="q" type="search" oninput="render()">
     <span id="count"></span>
@@ -81,6 +88,7 @@
 const I18N = {
   zh: {
     title: 'nx2a 游戏配置包', sub: '一个 title ID 一个配置，导入即用',
+    intro: '本仓库收集 nx2Arm（Android Switch 模拟器）的按游戏适配构建配置：一个 title ID 一个配置，玩家下载后在 App 里导入即可构建，不需要 AI。配置来自两类来源：上游未合并的移植 PR，以及社区用户的修复上传。每张卡片标注了适配的基础版本与验证状态。',
     search: '搜索游戏名 / title ID…', count: n => `共 ${n} 个游戏`,
     download: '下载', feedback: '反馈', pending: '待验证', verified: '已验证',
     noDesc: '暂无描述', userSubmission: '用户修复上传',
@@ -89,6 +97,7 @@ const I18N = {
   },
   en: {
     title: 'nx2a Config Packages', sub: 'One config per title ID, ready to import',
+    intro: 'This repository collects per-game build configs for nx2Arm (an Android Switch emulator): one config per title ID — download, import in the app, and build, no AI required. Configs come from two sources: unmerged upstream porting PRs and community user submissions. Each card lists the base version it was adapted against and its verification status.',
     search: 'Search name / title ID…', count: n => `${n} games`,
     download: 'Download', feedback: 'Feedback', pending: 'pending', verified: 'verified',
     noDesc: 'No description yet', userSubmission: 'User submission',
@@ -97,8 +106,7 @@ const I18N = {
   },
 };
 const saved = localStorage.getItem('nx2a-lang');
-let lang = ['zh', 'en'].includes(saved) ? saved
-  : ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+let lang = ['zh', 'en'].includes(saved) ? saved : 'en';
 let games = [];
 
 function setLang(l) {
@@ -159,6 +167,7 @@ function render() {
   document.documentElement.lang = lang === 'zh' ? 'zh' : 'en';
   document.getElementById('h-title').textContent = t('title');
   document.getElementById('h-sub').textContent = t('sub');
+  document.getElementById('intro').textContent = t('intro');
   document.getElementById('q').placeholder = t('search');
   document.getElementById('btn-zh').classList.toggle('on', lang === 'zh');
   document.getElementById('btn-en').classList.toggle('on', lang === 'en');
