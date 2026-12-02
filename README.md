@@ -46,3 +46,12 @@ ingest / dry-run 工具链在 nx2android 主仓库（`phone_tools/gamespec_migra
 ## 维护者：发版门禁
 
 每次 app 发版前，对全仓库跑门禁（`devtools/config_packages_gate.py`，主仓库）：每个配置对发版树分类，绿的进发版资产，红的出 AI 重跑任务单。合并只发生在维护者侧（porter/front 等本线自有文件可三方合并，产物过门禁 + 人审）；玩家导入端永远不合并。
+
+## 来源与现状
+
+**首批入库（2026-12-02）**：41 个配置 = 上游未合并 PR 35 个 + 社区 gamespec 6 个。
+
+- **上游源**：`shirai91/nx2android`，报表覆盖 PR #359–#722（2026-12-01 生成，见主仓库 `my-docs/upstream-feat-profile-pr-files.md`）。2026-12-02 复查：**无新 PR**（最新仍是 #722），报表内 17 个 OPEN feat(profile) PR 状态无一变化。下次发版门禁时复查。
+- **撞 tid 挂账 3 个**（一 tid 一目录，上游条目优先，待 `--update` 合并流程）：傲气雄鹰（01006FE005B6E000）、勇者斗恶龙3（01003E601E324000）、歧路旅人2（0100A3501946E000）。
+- **拒收 2 个**：宝可梦传说 阿尔宙斯（二进制 main 补丁，非源码修复）、任天堂全明星大乱斗（整包只有一个 iOS 构建脚本，无可用构建输入）。
+- **双名待补**：29 个上游游戏缺中文名（`python3 tools/build_index.py` 会列出），欢迎 PR 补。
