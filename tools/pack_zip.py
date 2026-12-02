@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Pack every config into one zip: dist/nx2a-config-packages-<date>-<sha>.zip
+"""Pack every config into one zip: dist/nx2a-config-packages-latest.zip
 (configs/ + index.md + README.md). The release workflow attaches it to the rolling
-snapshot release; players unzip and import the game they want.
+snapshot release; players unzip and import the game they want. The name is stable on
+purpose: the snapshot release has a 1000-asset cap, and a per-commit name would leak
+one asset per commit instead of replacing.
 
     python3 tools/pack_zip.py              # the bulk zip
     python3 tools/pack_zip.py --per-config # also one zip per config (the app import entry eats those)
 """
 import subprocess
 import sys
-import time
 import zipfile
 from pathlib import Path
 
@@ -16,12 +17,9 @@ REPO = Path(__file__).resolve().parent.parent
 
 
 def main():
-    sha = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=REPO,
-                         capture_output=True, text=True).stdout.strip()
-    stamp = time.strftime('%Y%m%d')
     dist = REPO / 'dist'
     dist.mkdir(exist_ok=True)
-    out = dist / f'nx2a-config-packages-{stamp}-{sha}.zip'
+    out = dist / 'nx2a-config-packages-latest.zip'
     n = 0
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for name in ('index.md', 'README.md'):
