@@ -1,0 +1,36 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "010076F0049A2000",
+  "title": "导入 2026-12-02",
+  "description": "",
+  "name_en": "Bayonetta",
+  "name_zh": "猎天使魔女",
+  "source": "gamespec",
+  "base_code_version": "0.4.1@c66455cb",
+  "created_at": "2026-12-02T08:05:22",
+  "updated_at": "2026-12-02T08:05:22",
+  "files": {
+    "overlay/nxnative/dm/android/gfx_vk_exec_copies.inc": "2f605e43bef948a87df5d8d422690bfb5c47d77bcc20938223ebc83a4c416af4",
+    "overlay/nxnative/dm/android/gfx_vk_present.c": "0810c197070705593915ed3b0e17e2c5f0958af1c42ff57f26830b545acd5e1d",
+    "overlay/nxnative/dm/android/gfx_vk_tex.c": "3080a2eaf706dd0df739f0f40011cbe3f424ba637d91b95fd3cffacfa4ac2348"
+  },
+  "base_refs": {
+    "nxnative/dm/android/gfx_vk_exec_copies.inc": {
+      "state": "exact",
+      "digest": "fd70de602755975e6690425b4d95fff0cfaa3c8d9bf77be5d023fe0090543ca9"
+    },
+    "nxnative/dm/android/gfx_vk_present.c": {
+      "state": "exact",
+      "digest": "cb9958240a66bfd528ee0634853782493a2774a0d94d4c6189f7b9c63fa1211b"
+    },
+    "nxnative/dm/android/gfx_vk_tex.c": {
+      "state": "exact",
+      "digest": "8bbb2ca01f6e1a07c0fd74440b5af3b9ba635d66cd2005fd1b3d581de34f3523"
+    }
+  },
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "猎天使魔女1-010076F0049A2000-gamespec",
+    "ingested_at": "2026-12-02T08:05:22"
+  }
+}

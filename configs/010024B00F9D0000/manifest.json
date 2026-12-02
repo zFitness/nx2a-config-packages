@@ -1,0 +1,26 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "010024B00F9D0000",
+  "title": "导入 2026-12-02",
+  "description": "",
+  "name_en": "Terraria",
+  "name_zh": "泰拉瑞亚",
+  "source": "gamespec",
+  "base_code_version": "0.4.1@c66455cb",
+  "created_at": "2026-12-02T08:05:22",
+  "updated_at": "2026-12-02T08:05:22",
+  "files": {
+    "overlay/nxnative/dm/gfx/tools/unityfs.py": "a27961601a0102df8436881df2383c7c4f437d764fe566339356e29c1d75af78"
+  },
+  "base_refs": {
+    "nxnative/dm/gfx/tools/unityfs.py": {
+      "state": "exact",
+      "digest": "5b7cef0fa67edae051f526e7d6ff00c119885ab0fed97d9d2f908c56089d5dec"
+    }
+  },
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "泰拉瑞亚010024B00F9D0000-gamespec",
+    "ingested_at": "2026-12-02T08:05:22"
+  }
+}

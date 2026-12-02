@@ -1,0 +1,15 @@
+# STAR OCEAN THE SECOND STORY R (0100C5601A2E2000), 1.1.0 - the Android profile, brought into the tree on 2026-11-25
+# (case 0100C5601A2E2000, the device-lost fix). The game keeps one depth buffer for a whole scene, so the core cuts a
+# frame's command buffers only before a pass with a new depth image (gfx_vk_exec_passes.inc) and the "start game"
+# load's frame went to the GPU as one command buffer, which this phone's Adreno driver answers with
+# VK_ERROR_DEVICE_LOST (upstream zFitness/nx2androidX #105, the same title ID). DM_VK_X_CUTANY=1 cuts before any
+# pass; the core's default stays 0, so no other game changes.
+# game.tsv and the shader tables are the porter's provisional profile of the 2026-11-25 port, byte for byte.
+status	experimental
+package	org.nx2a.t0100c5601a2e2000
+orientation	landscape
+env	DM_VK_X_CUTANY=1
+# 2026-11-25 case 0100C5601A2E2000: the save/load screen's labels and play-time stamp were missing - one glyph atlas
+# the game fills on the CPU is never uploaded, because gfx_vk_tex.c cpu_content_tex returns before the upload for an
+# uncompressed 2D texture unless this switch is on (upstream shirai91/nx2android #237; profile env row as #560 does it).
+env	DM_NVN_CPU_TEX2D_FIRST_USE=1

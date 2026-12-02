@@ -1,0 +1,28 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100DA801624E000",
+  "title": "TUNIC on Android (experimental)",
+  "description": "上游未合并 PR #504（CLOSED）。",
+  "source": "upstream-pr#504",
+  "base_code_version": "0.4.1@99c66f25",
+  "created_at": "2026-12-01T23:17:46",
+  "updated_at": "2026-12-01T23:17:46",
+  "files": {
+    "profile/0100DA801624E000/README.md": "0b2cd1bbc92eb485d3cc76a0ace9edc4f155defe3d38f8970c03dc79af32804d",
+    "profile/0100DA801624E000/android.tsv": "9068569cf8398a40bfaee12f81c069a5cbd2ff17f292fcd0f97260dde4e3af0c",
+    "profile/0100DA801624E000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
+    "profile/0100DA801624E000/game.tsv": "bab457a0c29e2a59362543990e240b2350626ca7ebb3f5d10c4be87c803db4b3",
+    "profile/0100DA801624E000/shader_facts.tsv": "512575c9e47f46b388460ab5e8b76217b00e293bee918298531f13e62685fd00",
+    "profile/0100DA801624E000/shader_map.tsv": "88d2734602fe8073dea28f746ead22289aaed12547eafafb6ce2697bf34b4ba3",
+    "profile/0100DA801624E000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
+    "profile/0100DA801624E000/shader_pairs.tsv": "3da489b73b20e62d8a9ab1fdb41755ab394cb5d21756febaba47e67910b76e4d"
+  },
+  "base_refs": {},
+  "name_en": "TUNIC",
+  "name_zh": "",
+  "provenance": {
+    "kind": "upstream-pr",
+    "detail": "#504",
+    "ingested_at": "2026-12-02T08:05:21"
+  }
+}

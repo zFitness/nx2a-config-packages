@@ -1,0 +1,112 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100E95004038000",
+  "title": "Trails in the Sky 1st Chapter on Android and 60 fps on the AYN Odin 3",
+  "description": "上游未合并 PR #411（OPEN）。porter/front 以三方合并并入本线自有文件：front_android.c（冲突，未携带）；pipeline.py（冲突，未携带）。有冲突未携带，手工移植材料见 porting-notes/。",
+  "source": "upstream-pr#411",
+  "base_code_version": "0.4.1@99c66f25",
+  "created_at": "2026-12-01T23:17:52",
+  "updated_at": "2026-12-01T23:17:52",
+  "files": {
+    "overlay/nxnative/dm/android/gfx_null.c": "6eb8637841f4c78b3bdf58fe85ce4f2b63ad76c37e5e055cecff1686d01251ff",
+    "overlay/nxnative/dm/android/gfx_vk_exec.c": "9c7e14138b33b437b85ccb7441fc10372d2c08d8264c1e9399dd2430b0247bca",
+    "overlay/nxnative/dm/android/gfx_vk_present.c": "ee9398aefca945e79e54eafa3f6d59aca8a3f6387b1466a46e7f2e6ce4239889",
+    "overlay/nxnative/dm/android/gfx_vk_shader.c": "e2064520e1a5fc12accda2f07a6b495d274042e1e8985c2e77ff7f2e1b3a6da7",
+    "overlay/nxnative/dm/android/overlay_layout.h": "0bf878a4b458252d42d9658cb17c090673c44fb83a26eca9690fb0d9d335b40e",
+    "overlay/nxnative/dm/android/tools/shader_vk.py": "57c41960d64d4ae98a1855b875339e6040bea0588f65d82f12c4c77591a73d7f",
+    "overlay/nxnative/dm/android/tools/spv_post.py": "97863b5b046e192fcd6804d2f91e9a6bb0e958c7021d6aaa99e3c1b101ecdcb6",
+    "overlay/nxnative/dm/gfx/nvn/hle_nvn.c": "c0585c6796085cd986d4ae2789e6db4ddcf21e557b336f33077231d91a62ef9a",
+    "overlay/nxnative/dm/gfx/nvn/nvn_mtl.h": "66239fb29e574d8acfc7a1479590a90fa155ab56131016924358453dcec156e8",
+    "overlay/nxnative/dm/gfx/nvn/nvn_mtl.m": "b945faa5373c216dbdb57ee6421af8711a053d11e7f1109eab4f946b2efaeed6",
+    "overlay/nxnative/dm/gfx/nvn/nvn_obj.h": "9ceaa1967609b6086a92ed61b0efa544dbf2027d7a8941ad396921b7cbc75d8a",
+    "overlay/nxnative/dm/gfx/tools/shader_split.py": "6e589984b03ca4728be691b531e64bc820252e84e5adb87b225db31f9a97360c",
+    "overlay/nxnative/dm/host/hle_audren.c": "7ff79ecc98af00f1b1e6f51d68c71a7db7325bed23c583fde90959a4e7fd112f",
+    "overlay/nxnative/dm/host/hle_movie.c": "4e097ce2e38ef03173f3c04706c3401e52109e5356875add0d375bd90157b4ff",
+    "overlay/nxnative/dm/host/loader.c": "472d1869ef157dc78fb2e2d99bb65faea2f705d43f1a74204274cd4abbbe4128",
+    "overlay/nxnative/dm/tools/patch_nso.py": "c96b9164528a630eee683d24e97b930701e6adb81a1135888c0dc2d6cee59b6e",
+    "profile/0100E95004038000/android.tsv": "2091cd7aeeb603732846c1c1de831ef4c0c8d031d2662d13e7f1646c514d9963",
+    "profile/0100E95004038000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
+    "profile/0100E95004038000/game.tsv": "cdcbe022fed7943b3684299df1e47ddf139255793f856063c3a04cda9f9f263f",
+    "profile/0100E95004038000/patches.py": "8978e3b997b92679241d4d31ee5b05756f861f2d013fb385d1a918a2defbefdb",
+    "profile/0100E95004038000/pso_manifest.tsv": "32ac70bcbc4f535c3a2781f44697459832551ab51d948309e0b54e5a3fc94e4f",
+    "profile/0100E95004038000/pso_pairs.tsv": "c31e278ee953941de3a69589766f3b97bf9a826f3128d9e0befdcb05ff3da211",
+    "profile/0100E95004038000/shader_facts.tsv": "2b8e3b6508eeb0ddd599c5e8d1a5a8f8408aa2491045027462de7389d2a7d4ce",
+    "profile/0100E95004038000/shader_map.tsv": "30baa684b5a71931c1a5d5a6fc1096afdf120025ca1d71f77195b0e76e23fdfc",
+    "profile/0100E95004038000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
+    "profile/0100E95004038000/shader_pairs.tsv": "80e73a75b93c53f5eb3f4e879f70a8fd4b388e730fec3330ac8fc8e100a01a84",
+    "profile/0100E95004038000/smoke.tsv": "74c34206f169351608d5ba6aa215e1ae56e003c59dfb4fbccd7e1631bc224bee"
+  },
+  "base_refs": {
+    "nxnative/dm/android/gfx_null.c": {
+      "state": "exact",
+      "digest": "9f06d6ff4844add4a6bb76db7b731d47c6f06112130a0e27da977f3a01cbc727"
+    },
+    "nxnative/dm/android/gfx_vk_exec.c": {
+      "state": "exact",
+      "digest": "23ae642f9076aede2103048af5c03df4110595db296722431d7f940f993e6a96"
+    },
+    "nxnative/dm/android/gfx_vk_present.c": {
+      "state": "exact",
+      "digest": "b3b8cfa2fd77ec71a10d875475c69ddee9cba2e1317897dcd1ac58c3d6ee5499"
+    },
+    "nxnative/dm/android/gfx_vk_shader.c": {
+      "state": "exact",
+      "digest": "7920a002da8b9c05c75ddecd7006a13af22633805ffd97ef4bfa4e96f506b796"
+    },
+    "nxnative/dm/android/overlay_layout.h": {
+      "state": "exact",
+      "digest": "45a70cab5bf1c41312b93578107bde0af88c33b58dee538593270eef3e37b770"
+    },
+    "nxnative/dm/android/tools/shader_vk.py": {
+      "state": "exact",
+      "digest": "f2fabcad8e335ef316e8f9a1a209a27cd24831b7cee4b5311bfdacca6d5b0f42"
+    },
+    "nxnative/dm/android/tools/spv_post.py": {
+      "state": "exact",
+      "digest": "7d979a62d860162091162b846cc9f1002011a71d5109f201b61282240e4b4792"
+    },
+    "nxnative/dm/gfx/nvn/hle_nvn.c": {
+      "state": "exact",
+      "digest": "3c6fe5da0ed68e9f27d2fac6c9de5240e60bd7d3ea90af99fb2b816b5cef2db9"
+    },
+    "nxnative/dm/gfx/nvn/nvn_mtl.h": {
+      "state": "exact",
+      "digest": "e94dadb497466eca8d0c2908ae6ab419ffb70faed5d965b990400acc853152cb"
+    },
+    "nxnative/dm/gfx/nvn/nvn_mtl.m": {
+      "state": "exact",
+      "digest": "79305ab54645dcc5f996d89749c0b9577a0ab3ce4292c63716dfd943a9651eaf"
+    },
+    "nxnative/dm/gfx/nvn/nvn_obj.h": {
+      "state": "exact",
+      "digest": "c3f0c269f5ae637f51c99032cd9d81915b73cc7c6982316fe0b27b63b25ac290"
+    },
+    "nxnative/dm/gfx/tools/shader_split.py": {
+      "state": "exact",
+      "digest": "46512fa8c484b3550d4d51085348e69d892f159d5392325ad589e893116d2897"
+    },
+    "nxnative/dm/host/hle_audren.c": {
+      "state": "exact",
+      "digest": "2a213beb921503b6513dd0478161de18b601ba92c89b93ff6c9cfc097fead08d"
+    },
+    "nxnative/dm/host/hle_movie.c": {
+      "state": "exact",
+      "digest": "588d2f9cebabd9872fc9975a06c39254ca1ff03bb9dd2c3f3d0206c278262c66"
+    },
+    "nxnative/dm/host/loader.c": {
+      "state": "exact",
+      "digest": "977c1b834782346c27aafa0ae7349f9323683570f8830173314fb49a63ad83a3"
+    },
+    "nxnative/dm/tools/patch_nso.py": {
+      "state": "exact",
+      "digest": "de21228607c6ff5380c1ca0059851139cd5cf08cf05a6a149ca0a3d449e842f9"
+    }
+  },
+  "name_en": "Trails in the Sky 1st Chapter",
+  "name_zh": "",
+  "provenance": {
+    "kind": "upstream-pr",
+    "detail": "#411",
+    "ingested_at": "2026-12-02T08:05:22"
+  }
+}

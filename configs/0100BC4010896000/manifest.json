@@ -1,0 +1,40 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100BC4010896000",
+  "title": "Catherine: Full Body (the Korean / Chinese release) plays on Android",
+  "description": "上游未合并 PR #443（OPEN）。本线代码树已有此游戏的档案：选此配置构建时，档案表按本包为准。",
+  "source": "upstream-pr#443",
+  "base_code_version": "0.4.1@99c66f25",
+  "created_at": "2026-12-01T23:17:49",
+  "updated_at": "2026-12-01T23:17:49",
+  "files": {
+    "overlay/nxnative/dm/android/movie_avc.c": "a2b3262c93ef94c364abea5ca12957475196167adfe1ebf71048badb0f93e009",
+    "overlay/nxnative/dm/host/hle_movie.c": "de274429ec8a2d373b147291b1b68ad57697116d4fa59ae20dfcec929b0b4288",
+    "profile/0100BC4010896000/README.md": "044f8170b99b04da2f477f721596e84302d5404a9e7eb48c9efc66d6a77400ad",
+    "profile/0100BC4010896000/android.tsv": "e31428530517ab1724a39c245c7a09047aadea629e3155170e567041b001cc27",
+    "profile/0100BC4010896000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
+    "profile/0100BC4010896000/game.tsv": "99d45feaff4068f4a56171d541df7ebeb2923dc63b1ff6ece4184d30686e32c3",
+    "profile/0100BC4010896000/pso_manifest.tsv": "32ac70bcbc4f535c3a2781f44697459832551ab51d948309e0b54e5a3fc94e4f",
+    "profile/0100BC4010896000/shader_facts.tsv": "d1f68f4fed076cd76aa3b88ef2ac33f7709d10a808b84798a6cb4be3208e3b79",
+    "profile/0100BC4010896000/shader_map.tsv": "554bfa3d9467436eaef4ddff1b274542f67c38a02b8ebb6cdb12efc7fedd1eda",
+    "profile/0100BC4010896000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
+    "profile/0100BC4010896000/shader_pairs.tsv": "f8862529fe66410219e3072fccc1845fc09c72e0b3302c8ec8615d29e4b5ce73"
+  },
+  "base_refs": {
+    "nxnative/dm/android/movie_avc.c": {
+      "state": "exact",
+      "digest": "a2b3262c93ef94c364abea5ca12957475196167adfe1ebf71048badb0f93e009"
+    },
+    "nxnative/dm/host/hle_movie.c": {
+      "state": "exact",
+      "digest": "588d2f9cebabd9872fc9975a06c39254ca1ff03bb9dd2c3f3d0206c278262c66"
+    }
+  },
+  "name_en": "Catherine: Full Body",
+  "name_zh": "",
+  "provenance": {
+    "kind": "upstream-pr",
+    "detail": "#443",
+    "ingested_at": "2026-12-02T08:05:21"
+  }
+}

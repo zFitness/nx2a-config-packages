@@ -1,0 +1,45 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01003E601E324000",
+  "title": "DRAGON QUEST III HD-2D Remake on Android (1.1.2, experimental)",
+  "description": "上游未合并 PR #690（OPEN）。",
+  "source": "upstream-pr#690",
+  "base_code_version": "0.4.1@99c66f25",
+  "created_at": "2026-12-01T23:17:44",
+  "updated_at": "2026-12-01T23:17:44",
+  "files": {
+    "overlay/nxnative/dm/host/dm.h": "54cd16ee4db0f61ddec0d67230c4d471e9afec31a6eeeecbff12bc867048f240",
+    "overlay/nxnative/dm/host/hle_uemalloc.c": "ab5686049ef9b596fcb33f9c0785dd160bee44c8afd1733a84d7a4f0d9d93bf0",
+    "overlay/nxnative/dm/tools/sdk_patches.py": "05e24ab0e74292e4edb0044252121cf3e44c9fd5015fd93fafef7e6866b8e1cd",
+    "profile/01003E601E324000/README.md": "f5020b739e091751641afdcf20af302696c3fbc0c69ff8189a026f8beaf79e6c",
+    "profile/01003E601E324000/android.tsv": "236cff40ebfdb375c8f7a676789eefedbd8525b19f57ee3c5bc7a9ecffffddc2",
+    "profile/01003E601E324000/game.tsv": "a99951cb59e77f381ba7ccbd5ebbdb835283b4b77a068e79d2583b2f0dff705b",
+    "profile/01003E601E324000/patches.py": "0a167ed033d213bfb3f69448130ca0f40c00282993f1d5b4c5b7ddd98ea27316",
+    "profile/01003E601E324000/pso_manifest.tsv": "32ac70bcbc4f535c3a2781f44697459832551ab51d948309e0b54e5a3fc94e4f",
+    "profile/01003E601E324000/shader_facts.tsv": "508db2dd022ebe6dd803fb516002dbb5f74fde23b1d70a188ce6f8e37736b4b1",
+    "profile/01003E601E324000/shader_map.tsv": "08c3260738d13d8732716a6d530124ca32d3d6d8a262d535831f82f7be96e055",
+    "profile/01003E601E324000/shader_pairs.tsv": "f42b9cf4170dd6197518442014d72cd6c67d23ae825dda82f0e349fa6dc07d54",
+    "profile/01003E601E324000/ue_malloc.tsv": "51680b46bf45dafc52f155e159b070cc5b214f5c3df58081f02ae152a29a8d8d"
+  },
+  "base_refs": {
+    "nxnative/dm/host/dm.h": {
+      "state": "exact",
+      "digest": "35e636c3b7faf0571aadca7f28c779c37a14fb4bc5873bfa76273b84ee7c6420"
+    },
+    "nxnative/dm/host/hle_uemalloc.c": {
+      "state": "exact",
+      "digest": "5d0cc1057cf34a3ffca21c8c426ace903199a2274a8f1bff5fa34f02efe55c75"
+    },
+    "nxnative/dm/tools/sdk_patches.py": {
+      "state": "exact",
+      "digest": "ebbd272983a9ceab05145aad595b9191b5cf18da550933f5fa9d2d30431147f2"
+    }
+  },
+  "name_en": "DRAGON QUEST III HD-2D Remake",
+  "name_zh": "勇者斗恶龙3 HD-2D 重制版",
+  "provenance": {
+    "kind": "upstream-pr",
+    "detail": "#690",
+    "ingested_at": "2026-12-02T08:05:21"
+  }
+}

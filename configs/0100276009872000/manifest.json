@@ -1,0 +1,28 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100276009872000",
+  "title": "ŌKAMI HD on Android (experimental)",
+  "description": "上游未合并 PR #495（CLOSED）。本线代码树已有此游戏的档案：选此配置构建时，档案表按本包为准。",
+  "source": "upstream-pr#495",
+  "base_code_version": "0.4.1@99c66f25",
+  "created_at": "2026-12-01T23:17:48",
+  "updated_at": "2026-12-01T23:17:48",
+  "files": {
+    "profile/0100276009872000/README.md": "be4717de7d40c5edd56d2cf24d8cc4909027aee60f81037f36cad27ed5ccc7fc",
+    "profile/0100276009872000/android.tsv": "c80cece6b3e11c484e02fbc454b3c65a64f02caa3873dcb5fc6471ca299442c4",
+    "profile/0100276009872000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
+    "profile/0100276009872000/game.tsv": "bc8b9f178fee0516fa1480cd0986999b0198cc3012ddd070c9d234b27d479982",
+    "profile/0100276009872000/shader_facts.tsv": "f17f7e8979f9b1e6ef30308b9a60bd79934023f385fca731d381844788317f33",
+    "profile/0100276009872000/shader_map.tsv": "d2a7ba298517728e895acddf596b072c0c2bbe8d06f0b1ea560cda0759cd3a79",
+    "profile/0100276009872000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
+    "profile/0100276009872000/shader_pairs.tsv": "5aa0373962553e0efbf27dc253b41c266a952c062b997b4f07f05d24b0e3e7a8"
+  },
+  "base_refs": {},
+  "name_en": "ŌKAMI HD",
+  "name_zh": "",
+  "provenance": {
+    "kind": "upstream-pr",
+    "detail": "#495",
+    "ingested_at": "2026-12-02T08:05:21"
+  }
+}

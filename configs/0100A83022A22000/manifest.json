@@ -1,0 +1,22 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100A83022A22000",
+  "title": "Absolum on Android (experimental)",
+  "description": "上游未合并 PR #500（CLOSED）。",
+  "source": "upstream-pr#500",
+  "base_code_version": "0.4.1@99c66f25",
+  "created_at": "2026-12-01T23:17:47",
+  "updated_at": "2026-12-01T23:17:47",
+  "files": {
+    "profile/0100A83022A22000/README.md": "833d2644f73795af9a84048f87b0ec6040973f3e6f36726875e30a21bb3d7374",
+    "profile/0100A83022A22000/android.tsv": "0083e576c89806c357897ee31109b3002a246d2e13a18f92369e10a846a8e5d2"
+  },
+  "base_refs": {},
+  "name_en": "Absolum",
+  "name_zh": "",
+  "provenance": {
+    "kind": "upstream-pr",
+    "detail": "#500",
+    "ingested_at": "2026-12-02T08:05:21"
+  }
+}

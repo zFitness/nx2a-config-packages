@@ -1,0 +1,28 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "010029B018432000",
+  "title": "Ghost Trick: Phantom Detective on Android (experimental)",
+  "description": "上游未合并 PR #496（CLOSED）。",
+  "source": "upstream-pr#496",
+  "base_code_version": "0.4.1@99c66f25",
+  "created_at": "2026-12-01T23:17:47",
+  "updated_at": "2026-12-01T23:17:47",
+  "files": {
+    "profile/010029B018432000/README.md": "0b2096af5f51e7833845e04d88d7617115a8373e523b4fdd66de0b9bbdfcadb8",
+    "profile/010029B018432000/android.tsv": "e17e382003cf388af22d85a4ec632e632069693b5e11a5485036cb04d938f789",
+    "profile/010029B018432000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
+    "profile/010029B018432000/game.tsv": "35a603c09558eb14e37b9a7ece01715325e1d10a84bc0a2e5bff1ee397765ee5",
+    "profile/010029B018432000/shader_facts.tsv": "ccd30792a26c81a8cbe499dd68e13a4a6b4c8b2e75dad41f080974aab808417c",
+    "profile/010029B018432000/shader_map.tsv": "490573e6999dc9e3476f70e569a0152f1eb00aab789d541fa195185345539d9e",
+    "profile/010029B018432000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
+    "profile/010029B018432000/shader_pairs.tsv": "72dae60e0b275160c18517ea507e2c2705f21b4bd91424f2439e519c8704ae8b"
+  },
+  "base_refs": {},
+  "name_en": "Ghost Trick: Phantom Detective",
+  "name_zh": "",
+  "provenance": {
+    "kind": "upstream-pr",
+    "detail": "#496",
+    "ingested_at": "2026-12-02T08:05:21"
+  }
+}

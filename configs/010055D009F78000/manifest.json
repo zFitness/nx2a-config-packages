@@ -1,0 +1,48 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "010055D009F78000",
+  "title": "Fire Emblem: Three Houses plays on Android",
+  "description": "上游未合并 PR #365（CLOSED）。porter/front 以三方合并并入本线自有文件：host.py（已并入）；pipeline.py（冲突，未携带）。有冲突未携带，手工移植材料见 porting-notes/。本线代码树已有此游戏的档案：选此配置构建时，档案表按本包为准。",
+  "source": "upstream-pr#365",
+  "base_code_version": "0.4.1@99c66f25",
+  "created_at": "2026-12-01T23:17:53",
+  "updated_at": "2026-12-01T23:17:53",
+  "files": {
+    "overlay/nxnative/dm/android/gfx_null.c": "9f84ff9b6d858874c35541fd4969c9d71578b42af2e481d8c344e4a5b77daa9a",
+    "overlay/nxnative/dm/android/gfx_vk.h": "ddfc6fe75cf253f62a6d8edc49fb1bd1d9a39a07b81df153e8a7b5e6adcabe50",
+    "overlay/nxnative/dm/android/gfx_vk_core.c": "ea347440c503f8514547884068ede454c8a9c59cd02ee081f29738e7c4ae1565",
+    "overlay/nxnative/dm/tools/patch_nso.py": "aaec9d46e9656248abd818c1f64ef4570981dfaaf36007e257d18a3912fe7fff",
+    "overlay/porter/host.py": "2b5c87a1d2a5d903dbefb91f8fd7f99c271c8b6a635f3525c114f0a49f6d1a96",
+    "profile/010055D009F78000/android.tsv": "656bddeeabbbccd3e76877631a13171ff7d74e6695a611a80103f32e8318c6e8",
+    "profile/010055D009F78000/patches.py": "d6c70b5b8b58a80933ce4b38aff344a112e5d9c10528a296e9559791fa1e7851"
+  },
+  "base_refs": {
+    "nxnative/dm/android/gfx_null.c": {
+      "state": "exact",
+      "digest": "9f06d6ff4844add4a6bb76db7b731d47c6f06112130a0e27da977f3a01cbc727"
+    },
+    "nxnative/dm/android/gfx_vk.h": {
+      "state": "exact",
+      "digest": "fff8b73e9abfe4bc53e588277077397368a9b37dd93f08b802dca2076ae041f3"
+    },
+    "nxnative/dm/android/gfx_vk_core.c": {
+      "state": "exact",
+      "digest": "5d2714078b00296776eea0f2a523b7f290cd1edc94af31cdef510d2aee7b9959"
+    },
+    "nxnative/dm/tools/patch_nso.py": {
+      "state": "exact",
+      "digest": "de21228607c6ff5380c1ca0059851139cd5cf08cf05a6a149ca0a3d449e842f9"
+    },
+    "porter/host.py": {
+      "state": "exact",
+      "digest": "860c099742fcd561ffa61d1a0d9e216f6ac97e81212abb330cd58d014dd94c3a"
+    }
+  },
+  "name_en": "Fire Emblem: Three Houses",
+  "name_zh": "",
+  "provenance": {
+    "kind": "upstream-pr",
+    "detail": "#365",
+    "ingested_at": "2026-12-02T08:05:21"
+  }
+}

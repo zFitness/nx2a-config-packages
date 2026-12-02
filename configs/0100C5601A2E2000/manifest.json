@@ -1,0 +1,21 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100C5601A2E2000",
+  "title": "导入 2026-12-02",
+  "description": "",
+  "name_en": "STAR OCEAN THE SECOND STORY R",
+  "name_zh": "星之海洋 第二个故事R",
+  "source": "gamespec",
+  "base_code_version": "0.4.1@c66455cb",
+  "created_at": "2026-12-02T08:05:22",
+  "updated_at": "2026-12-02T08:05:22",
+  "files": {
+    "profile/0100C5601A2E2000/android.tsv": "7bbad2a419cb225f83dbd41a86611b7ee80e4822172a69c973bc3413d9aae6c7"
+  },
+  "base_refs": {},
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "星之海洋第二个故事R修复存档界面字体丢失-gamespec",
+    "ingested_at": "2026-12-02T08:05:22"
+  }
+}

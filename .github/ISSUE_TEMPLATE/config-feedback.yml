@@ -1,0 +1,40 @@
+name: 配置反馈 / Config feedback
+description: 某个游戏配置不工作、版本适配问题、请求新游戏
+title: "[配置] <游戏名> <一句话问题>"
+labels: [feedback]
+body:
+  - type: input
+    id: tid
+    attributes:
+      label: 游戏 title ID
+      description: 16 位十六进制，index.md 或 App 游戏详情页可见
+      placeholder: 0100XXXXXXXXXXXX
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: 你的 app 版本
+      placeholder: 如 0.4.1-alpha03
+    validations:
+      required: true
+  - type: input
+    id: config-version
+    attributes:
+      label: 配置的适配版本（base_code_version）
+      description: manifest.json 或 index.md 里能看到
+      placeholder: 如 0.4.1@99c66f25
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 症状
+      description: 黑屏 / 闪退 / 贴图错误 / 构建失败……发生在什么时候
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志摘要
+      description: 游戏数据包目录下 log.txt 的相关行（[RED] 行优先），别贴整份

@@ -1,0 +1,31 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01004B10157F2000",
+  "title": "导入 2026-12-02",
+  "description": "",
+  "name_en": "Persona 5 Royal",
+  "name_zh": "女神异闻录5 皇家版",
+  "source": "gamespec",
+  "base_code_version": "0.4.1@c66455cb",
+  "created_at": "2026-12-02T08:05:22",
+  "updated_at": "2026-12-02T08:05:22",
+  "files": {
+    "overlay/nxnative/dm/gfx/nvn/hle_nvn.c": "f2bce33c98ec88eb4edcd36a4c29f3cf7941cbb9743af233d917595f818819c3",
+    "overlay/nxnative/dm/gfx/nvn/nvn_tex.c": "d1a6ca93a5496d7a7e5a4e9b48fbf6d7539ed329cc4bca2b0124cf24fca8c526"
+  },
+  "base_refs": {
+    "nxnative/dm/gfx/nvn/hle_nvn.c": {
+      "state": "exact",
+      "digest": "229d32b8212dabe2236a1bcafd6971e419ec8933d22d0334a0a7aac1b44cc248"
+    },
+    "nxnative/dm/gfx/nvn/nvn_tex.c": {
+      "state": "exact",
+      "digest": "f593bfe385c322fec9582ec2fdf9347e94275b011dc15147eab00023ed1e310d"
+    }
+  },
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "女神异闻录5r_1.0.2修复构建闪退部分黑屏贴图错误01004B10157F2000-gamespec",
+    "ingested_at": "2026-12-02T08:05:22"
+  }
+}

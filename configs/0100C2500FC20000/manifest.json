@@ -1,0 +1,31 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100C2500FC20000",
+  "title": "导入 2026-12-02",
+  "description": "",
+  "name_en": "Splatoon 3",
+  "name_zh": "喷射战士3",
+  "source": "gamespec",
+  "base_code_version": "0.4.1@c66455cb",
+  "created_at": "2026-12-02T08:05:22",
+  "updated_at": "2026-12-02T08:05:22",
+  "files": {
+    "overlay/nxnative/dm/gfx/nvn/hle_nvn.c": "229d32b8212dabe2236a1bcafd6971e419ec8933d22d0334a0a7aac1b44cc248",
+    "overlay/nxnative/dm/settings.tsv": "ec9570ac4cf14b3b725288725aa9188282a6b00dfd628cbcd8201f65c82a7cf2"
+  },
+  "base_refs": {
+    "nxnative/dm/gfx/nvn/hle_nvn.c": {
+      "state": "exact",
+      "digest": "64ba8170ff3e9f85fed3127fa8291fc8ca011a7db0387c2ac3c039fe578a6b22"
+    },
+    "nxnative/dm/settings.tsv": {
+      "state": "exact",
+      "digest": "576e7bd8e717d2ac36bcb61cd2116dff0004cc5b17762c96516724fc8b39a10b"
+    }
+  },
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "喷射战士3v12.0.0修复黑屏0100C2500FC20000-gamespec",
+    "ingested_at": "2026-12-02T08:05:22"
+  }
+}
