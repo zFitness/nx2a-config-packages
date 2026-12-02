@@ -88,7 +88,7 @@
 const I18N = {
   zh: {
     title: 'nx2a 游戏配置包', sub: '一个 title ID 一个配置，导入即用',
-    intro: '本仓库收集 nx2Arm（Android Switch 模拟器）的按游戏适配构建配置：一个 title ID 一个配置，玩家下载后在 App 里导入即可构建，不需要 AI。配置来自两类来源：上游未合并的移植 PR，以及社区用户的修复上传。每张卡片标注了适配的基础版本与验证状态。',
+    intro: '本仓库收集 nx2Arm（Android Switch 模拟器）的按游戏适配构建配置：一个 title ID 一个配置，玩家下载后在 App 里导入即可构建，不需要 AI。配置来自两类来源：上游未合并的移植 PR，以及社区用户的修复上传。每张卡片标注了适配的基础版本与验证状态；导入时请使用卡片 base 里标注的 nx2Arm 版本，版本不符可能导致构建失败。',
     search: '搜索游戏名 / title ID…', count: n => `共 ${n} 个游戏`,
     download: '下载', feedback: '反馈', pending: '待验证', verified: '已验证',
     noDesc: '暂无描述', userSubmission: '用户修复上传',
@@ -97,7 +97,7 @@ const I18N = {
   },
   en: {
     title: 'nx2a Config Packages', sub: 'One config per title ID, ready to import',
-    intro: 'This repository collects per-game build configs for nx2Arm (an Android Switch emulator): one config per title ID — download, import in the app, and build, no AI required. Configs come from two sources: unmerged upstream porting PRs and community user submissions. Each card lists the base version it was adapted against and its verification status.',
+    intro: 'This repository collects per-game build configs for nx2Arm (an Android Switch emulator): one config per title ID — download, import in the app, and build, no AI required. Configs come from two sources: unmerged upstream porting PRs and community user submissions. Each card lists the base version it was adapted against and its verification status. Import with the nx2Arm version shown in the card\'s base field — a mismatched version may fail to build.',
     search: 'Search name / title ID…', count: n => `${n} games`,
     download: 'Download', feedback: 'Feedback', pending: 'pending', verified: 'verified',
     noDesc: 'No description yet', userSubmission: 'User submission',
