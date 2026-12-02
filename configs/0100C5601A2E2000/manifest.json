@@ -8,14 +8,36 @@
   "source": "gamespec",
   "base_code_version": "0.4.1@c66455cb",
   "created_at": "2026-12-02T08:05:22",
-  "updated_at": "2026-12-02T08:05:22",
+  "updated_at": "2026-12-02T08:30:08",
   "files": {
-    "profile/0100C5601A2E2000/android.tsv": "7bbad2a419cb225f83dbd41a86611b7ee80e4822172a69c973bc3413d9aae6c7"
+    "profile/0100C5601A2E2000/android.tsv": "7bbad2a419cb225f83dbd41a86611b7ee80e4822172a69c973bc3413d9aae6c7",
+    "overlay/nxnative/dm/android/gfx_vk_exec_passes.inc": "cb9f6dc58cbbf89c99d6baba548b2aa659d4f8c8fd311b2a086f01b3a2d68e91",
+    "overlay/nxnative/dm/android/gfx_vk_exec_state.inc": "23282cf688a6eb066d42b105b65ee7dcc4ef6cc0225fa26c11dd351c4b4b8341",
+    "overlay/nxnative/dm/settings.tsv": "a6bd2a34f920b6697ce7ce52da2edff8d6f6a80f7bdecf3e5d593dfcfc9ce1cc"
   },
-  "base_refs": {},
+  "base_refs": {
+    "nxnative/dm/android/gfx_vk_exec_passes.inc": {
+      "state": "exact",
+      "digest": "e08d9ce3f32591b60858ed42bb459756cd823fa1792e9893ee6cedc9670e4795"
+    },
+    "nxnative/dm/android/gfx_vk_exec_state.inc": {
+      "state": "exact",
+      "digest": "8407af0a15719ca449430197ad254ef4b5c8d0c3bcd865b09173dd8ec8e1efc6"
+    },
+    "nxnative/dm/settings.tsv": {
+      "state": "exact",
+      "digest": "12938cce44496aa4d78b3411d1874016c84fa65d7e664e0aaa04334837cade70"
+    }
+  },
   "provenance": {
     "kind": "gamespec",
     "detail": "星之海洋第二个故事R修复存档界面字体丢失-gamespec",
     "ingested_at": "2026-12-02T08:05:22"
-  }
+  },
+  "updates": [
+    {
+      "detail": "fork-pr:zFitness/nx2androidX#105",
+      "at": "2026-12-02T08:30:08"
+    }
+  ]
 }

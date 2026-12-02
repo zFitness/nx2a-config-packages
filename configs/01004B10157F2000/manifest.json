@@ -8,12 +8,20 @@
   "source": "gamespec",
   "base_code_version": "0.4.1@c66455cb",
   "created_at": "2026-12-02T08:05:22",
-  "updated_at": "2026-12-02T08:05:22",
+  "updated_at": "2026-12-02T08:29:41",
   "files": {
+    "overlay/nxnative/dm/android/gfx_vk_exec_copies.inc": "27da6afd9b08b57ff78fc48fafa581d273031577b2564edeaae44697b921f759",
     "overlay/nxnative/dm/gfx/nvn/hle_nvn.c": "f2bce33c98ec88eb4edcd36a4c29f3cf7941cbb9743af233d917595f818819c3",
-    "overlay/nxnative/dm/gfx/nvn/nvn_tex.c": "d1a6ca93a5496d7a7e5a4e9b48fbf6d7539ed329cc4bca2b0124cf24fca8c526"
+    "overlay/nxnative/dm/gfx/nvn/nvn_tex.c": "a4ef6e98ee22a1c273889814400acd8d67954f938076b1857c608cfe088e9e9a",
+    "overlay/nxnative/dm/gfx/tex/nvn_deswizzle.c": "8ca159767ea1fef8f179718f8204e80a01dc4ed9c3e3576567d5ff5f3956ea1b",
+    "overlay/nxnative/dm/gfx/tex/nvn_deswizzle.h": "4837bba34f4c78c6ca692050ab4ad64e720ee131ec78e19d28b56a836cc1241f",
+    "overlay/nxnative/dm/gfx/tools/shader_split.py": "326781eaafd9318abf80a7bdb7e56061c0a810ed07268d8425e85e5b30925e62"
   },
   "base_refs": {
+    "nxnative/dm/android/gfx_vk_exec_copies.inc": {
+      "state": "exact",
+      "digest": "fd70de602755975e6690425b4d95fff0cfaa3c8d9bf77be5d023fe0090543ca9"
+    },
     "nxnative/dm/gfx/nvn/hle_nvn.c": {
       "state": "exact",
       "digest": "229d32b8212dabe2236a1bcafd6971e419ec8933d22d0334a0a7aac1b44cc248"
@@ -21,11 +29,33 @@
     "nxnative/dm/gfx/nvn/nvn_tex.c": {
       "state": "exact",
       "digest": "f593bfe385c322fec9582ec2fdf9347e94275b011dc15147eab00023ed1e310d"
+    },
+    "nxnative/dm/gfx/tex/nvn_deswizzle.c": {
+      "state": "exact",
+      "digest": "88389bdf8f7b93db6f21fc4d092e6a7df1331b830246293459abff04b8e7c2f1"
+    },
+    "nxnative/dm/gfx/tex/nvn_deswizzle.h": {
+      "state": "exact",
+      "digest": "86d6235a44904dff8cd93157a0693f974c34db49329c75353885572ad4aa7ba2"
+    },
+    "nxnative/dm/gfx/tools/shader_split.py": {
+      "state": "exact",
+      "digest": "16323d739efe62be77bd73eb252fc5190aa47382de43ee7cb75fc9f8680f3deb"
     }
   },
   "provenance": {
     "kind": "gamespec",
     "detail": "女神异闻录5r_1.0.2修复构建闪退部分黑屏贴图错误01004B10157F2000-gamespec",
     "ingested_at": "2026-12-02T08:05:22"
-  }
+  },
+  "updates": [
+    {
+      "detail": "gamespec:01004B10157F2000-gamespec.zip",
+      "at": "2026-12-02T08:28:58"
+    },
+    {
+      "detail": "维护者裁定：profile 取设备验证版；nvn_tex.c 取 #199（代码相同）",
+      "at": "2026-12-02T08:29:41"
+    }
+  ]
 }

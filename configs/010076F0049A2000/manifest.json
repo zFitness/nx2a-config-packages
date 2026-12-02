@@ -8,16 +8,26 @@
   "source": "gamespec",
   "base_code_version": "0.4.1@c66455cb",
   "created_at": "2026-12-02T08:05:22",
-  "updated_at": "2026-12-02T08:05:22",
+  "updated_at": "2026-12-02T08:30:08",
   "files": {
+    "overlay/nxnative/dm/android/gfx_vk.h": "169a2388b7f9f498dcf3d9256a7a3b13854986d998b76722e92c26e6ea67c83d",
     "overlay/nxnative/dm/android/gfx_vk_exec_copies.inc": "2f605e43bef948a87df5d8d422690bfb5c47d77bcc20938223ebc83a4c416af4",
+    "overlay/nxnative/dm/android/gfx_vk_exec_state.inc": "2270f976932fd24bd4410712b376955af76160c83550db6674b7e1d18d78ad2b",
     "overlay/nxnative/dm/android/gfx_vk_present.c": "0810c197070705593915ed3b0e17e2c5f0958af1c42ff57f26830b545acd5e1d",
     "overlay/nxnative/dm/android/gfx_vk_tex.c": "3080a2eaf706dd0df739f0f40011cbe3f424ba637d91b95fd3cffacfa4ac2348"
   },
   "base_refs": {
+    "nxnative/dm/android/gfx_vk.h": {
+      "state": "exact",
+      "digest": "59f4b328a53fedc481b668c9d7d3627fb7d9ff53719a425e3efaa876007c1936"
+    },
     "nxnative/dm/android/gfx_vk_exec_copies.inc": {
       "state": "exact",
       "digest": "fd70de602755975e6690425b4d95fff0cfaa3c8d9bf77be5d023fe0090543ca9"
+    },
+    "nxnative/dm/android/gfx_vk_exec_state.inc": {
+      "state": "exact",
+      "digest": "8407af0a15719ca449430197ad254ef4b5c8d0c3bcd865b09173dd8ec8e1efc6"
     },
     "nxnative/dm/android/gfx_vk_present.c": {
       "state": "exact",
@@ -32,5 +42,11 @@
     "kind": "gamespec",
     "detail": "猎天使魔女1-010076F0049A2000-gamespec",
     "ingested_at": "2026-12-02T08:05:22"
-  }
+  },
+  "updates": [
+    {
+      "detail": "fork-pr:zFitness/nx2androidX#131",
+      "at": "2026-12-02T08:30:08"
+    }
+  ]
 }

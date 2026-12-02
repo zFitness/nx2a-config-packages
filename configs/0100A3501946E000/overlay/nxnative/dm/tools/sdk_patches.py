@@ -1,13 +1,13 @@
 # The rewriter's patches of Nintendo SDK module builds (sdk), which several games can ship: dm/tools/patch_nso.py applies those of a module's NSO build ID, whatever the game.
 # A patch of a game's own module (main) goes in its profile's patches.py (dm/games/<id>/patches.py). CUTS as described in patch_nso.py ("Registered patches")
 CUTS = {
-  # SDK 12.3.2 (OCTOPATH TRAVELER II 1.1.1): shrink the AddressRegionManager node area
-  # to 62 MB so the profile's capped 2 GB Unreal region fits in the alias region.
-  # Reference: seedds/nxnative 16f4889192dd9bc6363a77b5d8b9654fe65441a2,
-  # dm/tools/sdk_patches.py; constructor at sdk+0x346180. Run in the community test at 914c432 (Adreno 640).
+  # SDK 12.3.2 (OCTOPATH TRAVELER II 1.1.1): the same node area cut. Shrink the AddressRegionManager node area to 62 MB so the profile's capped 2 GB Unreal region fits the
+  # alias region: the node area is carved out of the start of the alias region before the region is placed there, so 1 GB of it would push the 2 GB region to alias +1 GB.
+  # Reference: seedds/nxnative 16f4889192dd9bc6363a77b5d8b9654fe65441a2, dm/tools/sdk_patches.py (through shirai91/nx2android PR #484, run on a phone); constructor at
+  # sdk+0x346180. Not yet run on Android from this fork.
   '5bcf525f24eb28658a8d67ac27800d9b': [
-    (0x346190, '08fca752', '087ca052', 'AddressRegionManager constructor: node area limit mov w8,#0x3fe00000 -> mov w8,#0x3e00000'),
-    (0x34622c, '09fca752', '097ca052', 'AddressRegionManager constructor: occupied node area mov w9,#0x3fe00000 -> mov w9,#0x3e00000'),
+    (0x346190, '08fca752', '087ca052', 'AddressRegionManager constructor: node area limit mov w8,#0x3fe00000 → mov w8,#0x3e00000'),
+    (0x34622c, '09fca752', '097ca052', 'AddressRegionManager constructor: length of the node area registered as an occupied region mov w9,#0x3fe00000 → mov w9,#0x3e00000'),
   ],
   # Fire Emblem Engage 2.0.0 (v327680) sdk: AddressRegionManager node area 0x3fe00000 (about 1 GB) → 0x3e00000 (62 MB).
   # The constructor (sdk+0x346420) carves the node area out of the start of the alias region (a unit heap of 0x30-byte nodes, mapped only as used) before AllocateAddressRegion hands out regions.
@@ -94,14 +94,6 @@ CUTS = {
   # (limit = alias start + 0x3fe00000 at +0x28, a unit heap of 0x30-byte nodes, the area then registered as occupied at +0x145d78); VammManager::AllocateAddressRegion (sdk+0x145df0) aligns
   # regions to 64 KB or 2 MB only, so no alignment cut is needed
   '574284b40c06cf1821a44857939083be': [
-    (0x145d0c, '08fca752', '087ca052', 'AddressRegionManager constructor: node area limit mov w8,#0x3fe00000 → mov w8,#0x3e00000'),
-    (0x145d78, '09fca752', '097ca052', 'AddressRegionManager constructor: length of the node area registered as an occupied region mov w9,#0x3fe00000 → mov w9,#0x3e00000'),
-  ],
-  # Digimon Story: Time Stranger 1.2.2 (v262144) sdk (SDK 20.5.21, Unreal Engine 4): the same node area cut. nninitStartup's StandardAllocator::Initialize(nullptr, 30 GB) is held to 4.06 GB, what the
-  # 4.38 GB alias region has room for, and its AllocateAddressRegion(0x104000000) returned 0x1803 (the game aborted in nninitStartup): the 1 GB node area at the start of the alias region left 3.38 GB.
-  # The constructor is at the same offsets as SDK 20.5.22's build above (limit = alias start + 0x3fe00000 at +0x28, the area registered as occupied at +0x145d78). No size alignment cut is needed:
-  # there is no mov #0x40000000 in sdk+0x145d80..0x146400 (checked by disassembly, the orr form of the constant included)
-  'c668ae02ea221e429677aa61d3dab7c6': [
     (0x145d0c, '08fca752', '087ca052', 'AddressRegionManager constructor: node area limit mov w8,#0x3fe00000 → mov w8,#0x3e00000'),
     (0x145d78, '09fca752', '097ca052', 'AddressRegionManager constructor: length of the node area registered as an occupied region mov w9,#0x3fe00000 → mov w9,#0x3e00000'),
   ],
@@ -219,13 +211,5 @@ CUTS = {
   '3ae34e689d7a35f13cbf42bfd672af8b': [
     (0x336b50, 'e9230b32', '097ca052', 'AddressRegionManager constructor: node area limit orr w9,wzr,#0x3fe00000 → mov w9,#0x3e00000'),
     (0x336bf0, 'e9230b32', '097ca052', 'AddressRegionManager constructor: length of the node area registered as an occupied region orr w9,wzr,#0x3fe00000 → mov w9,#0x3e00000'),
-  ],
-  # Xenoblade Chronicles X: Definitive Edition 1.0.1 (v65536) sdk (SDK 19.3.2): the same node area cut. Monolith's allocator asks for its (patched) 4 GB outer region at boot; with the
-  # 1 GB node area ahead of it in the 4.375 GB alias region, VammManager::AllocateAddressRegion's 2 MB-aligned placement put it at +1.00 GB and its end at +5.00 GB, refused (0x1803);
-  # main's caller then memsets the absent region (CRASH sig=11 at sdk+0x56e25c, memset from main+0xbabfdc). At sdk+0x1423ec the constructor carves the node area (the limit at
-  # +0x1423fc, the occupied length at +0x142468, both mov wN,#0x3fe00000)
-  'cff74470477c5fc65bb2538fd4a72441': [
-    (0x1423fc, '08fca752', '087ca052', 'AddressRegionManager constructor: node area limit mov w8,#0x3fe00000 → mov w8,#0x3e00000'),
-    (0x142468, '09fca752', '097ca052', 'AddressRegionManager constructor: length of the node area registered as an occupied region mov w9,#0x3fe00000 → mov w9,#0x3e00000'),
   ],
 }

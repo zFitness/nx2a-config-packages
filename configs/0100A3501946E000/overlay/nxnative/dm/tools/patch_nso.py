@@ -801,8 +801,8 @@ if any(fb - fa > BIG_FN for fa, fb in funcs):
         split += [(p, q) for p, q in ps if bisect.bisect_left(sites18, p) < bisect.bisect_left(sites18, q)]   # the pieces that hold x18 sites
         print(f'function {fa:#x}..{fb:#x} ({(fb - fa) / 2**20:.2f} MB, no unwind entries) analysed in {len(ps)} pieces')
     funcs = split
-# The long part: every piece is disassembled with its details, and a big function without unwind entries has hundreds of
-# them (OCTOPATH TRAVELER 0's main: 71 MB in 298 pieces). The progress is printed, so the wait is not a silence.
+# The long part: every piece is disassembled with its details, and a big function without unwind entries has hundreds of them (OCTOPATH TRAVELER 0's main: 71 MB in 298 pieces). The
+# progress is printed, so the wait is not a silence (the porter passes the lines on, and the phone's screen shows them).
 pieces_total = sum(fb - fa for fa, fb in funcs); pieces_done = 0
 for pi, (fa, fb) in enumerate(funcs):
     if pi % 4 == 0: print(f'progress: {pieces_done / 2**20:.1f} MB of {pieces_total / 2**20:.1f} MB ({pi + 1}/{len(funcs)} pieces)', flush=True)
@@ -909,8 +909,7 @@ for off, oid, ow, why in obs:
     assert f'{w:08x}' == ow, f'observation gate original instruction mismatch {off:#x}: {w:08x}'
     # Function entries, or the instruction right after a bl, only: dm_gate writes back only x0–x8 / x30, and host C code may modify x9–x17; at entry these carry no values under AAPCS64 (arguments are only in x0–x7 / x8),
     # and right after a call returns the callee was free to clobber them anyway (x16 / x17 are the veneer registers). Elsewhere, where the code ahead reads none of them before its next bl
-    # Only a NOP may inherit that original boundary: another replacement could
-    # introduce live scratch-register values. Cut byte checks above still apply.
+    # Only a NOP that replaced a bl at a cut may inherit that original boundary: another replacement could introduce live scratch-register values. The cut byte checks above still apply.
     previous = struct.unpack_from('<I', IMG, off - 4)[0] if off >= 4 else 0
     after_bl = previous >> 26 == 0x25 or (previous == 0xd503201f and off in obs_calls)
     assert off in set(starts) or after_bl or scratch_dead(off), f'observation gate neither at a function entry, after a bl nor before a call with x9–x17 unread {off:#x}'

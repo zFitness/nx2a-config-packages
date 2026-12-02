@@ -68,7 +68,7 @@ static void samples_xy(int s, uint32_t *sx, uint32_t *sy) {
 // its 1024×1024 ASTC 6×6 textures (48 GOBs wide instead of 43, level 1 at 0x90000 instead of 0x81000) read 2,183 all-zero blocks in level 0 and 3,043 in level 1, which ASTC
 // decodes as its error colour (magenta clothes)
 enum { SPARSE_TILE = 0x10000 };
-static int sparse_of(const nvn_texdesc *d) { return (d->flags & 0x20) && !(d->flags & 0x10) && d->target != 10; }
+static int sparse_of(const nvn_texdesc *d) { return (d->flags & 0x20) && !(d->flags & 0x50) && d->target != 10; }
 // A sparse 2D texture without a packaged layout takes the block height of its 64 KB tile instead of the automatic one: the tile's shape in blocks is the standard one,
 // 256×256 / 256×128 / 128×128 / 128×64 / 64×64 blocks for 1 / 2 / 4 / 8 / 16 bytes per block, so its rows make a block height of 32 / 16 / 16 / 8 / 8 GOBs
 // (log2 5 / 4 / 4 / 3 / 3); -1 for other block sizes. OCTOPATH TRAVELER's world map (4096×2048 BC1, 512 block rows) is laid out in 8 GOBs where the automatic rule gives 16:
@@ -111,11 +111,11 @@ void nvn_tex_layout(const nvn_texdesc *d, nvn_texlayout *o) {
         o->layer_size = o->size = (uint64_t)t.bpb * d->width;
         o->align = t.bpb == 12 ? 4 : t.bpb; return;
     }
-    // LINEAR_RENDER_TARGET (0x40) is a linear layout too, which is what the host builds for it (nvn_mtl.m tex_linear puts a MTLTexture over the pool buffer, rows at the stride).
-    // The game sizes such a texture by the same arithmetic, so reporting the block-linear size instead makes the two disagree: Persona 5 Royal's GFD surface-info texture
-    // (16×16 R8G8B8A8, flags IMAGE|LINEAR_RENDER_TARGET, stride 128) needs 16 rows × 128 = 2048 and the tiled layout gave 1024, so Rsdx's SetupSurfaceInfoMemoryInside
-    // asserted ctx.memorySize <= localmemsetupinfo.memorySize at device setup (RsdxDevice11.cpp:3262) and its trap read as a SIGILL
-    if (d->flags & 0x50) {                                            // LINEAR: row pitch = stride or aligned to 32 (128 with LINEAR_RENDER_TARGET)
+    // LINEAR_RENDER_TARGET (0x40) does not require LINEAR (0x10). Persona 5
+    // Royal d4b150b2, main+0x1012160, sets only 0x40 for render targets:
+    // a 16x16 RGBA8 texture with stride 128 needs 2048 bytes. The tiled path
+    // returned 1024, tripping its main+0x10189f4 memory-size assertion.
+    if (d->flags & 0x50) {                                            // LINEAR or LINEAR_RENDER_TARGET
         o->align = (d->flags & 0x40) ? 128 : 32;
         uint32_t stride = d->stride ? d->stride : (t.bpb * blk(w, t.bw) + o->align - 1) & ~(o->align - 1);
         o->layer_size = o->size = (uint64_t)stride * blk(h, t.bh);
@@ -150,7 +150,7 @@ uint64_t nvn_tex_level_offset(const nvn_texdesc *d, unsigned level) {
     fmt_t t = fmt_of(d->format);
     unsigned dpl; int layered; uint32_t w, h, z;
     shape(d, &dpl, &layered, &w, &h, &z);
-    if (!t.bpb || (d->flags & 0x50) || d->target == 10) return 0;   // linear, including LINEAR_RENDER_TARGET: one level, no tiles
+    if (!t.bpb || (d->flags & 0x50) || d->target == 10) return 0;
     nvn_texlayout L; nvn_tex_layout(d, &L);
     return level_offset(d, level, dpl, w, h, z, L.tileH, L.tileD, t);
 }
@@ -159,7 +159,7 @@ uint32_t nvn_tex_level_gobs(const nvn_texdesc *d, unsigned level) {
     fmt_t t = fmt_of(d->format);
     unsigned dpl; int layered; uint32_t w, h, z, g = 0;
     shape(d, &dpl, &layered, &w, &h, &z);
-    if (!t.bpb || (d->flags & 0x50) || d->target == 10) return 0;   // as nvn_tex_level_offset
+    if (!t.bpb || (d->flags & 0x50) || d->target == 10) return 0;
     nvn_texlayout L; nvn_tex_layout(d, &L);
     level_walk(d, level, dpl, w, h, z, L.tileH, L.tileD, t, &g);
     return g;

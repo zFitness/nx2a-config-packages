@@ -1,6 +1,14 @@
 # The rewriter's patches of Nintendo SDK module builds (sdk), which several games can ship: dm/tools/patch_nso.py applies those of a module's NSO build ID, whatever the game.
 # A patch of a game's own module (main) goes in its profile's patches.py (dm/games/<id>/patches.py). CUTS as described in patch_nso.py ("Registered patches")
 CUTS = {
+  # DRAGON QUEST III HD-2D Remake 1.1.2 (v262144) sdk (SDK 16.2.6): the same node area cut as Brain Memory Training Academy's SDK 16.2.4 build (below, the constructor is at the same
+  # sdk+0x134768 and the two movs at the same offsets): its compiler emits the same AddressRegionManager constructor. Without the cut nninitStartup (main+0xf5c9fc) asks AllocateAddressRegion for
+  # the engine's region out of an alias region whose first 1 GB is the node area; with the cut the alias region keeps about 3.06 GB of its 3.125 GB, enough for the 2 GB region the profile
+  # caps the engine at (game.tsv game_args -SwitchVirtualAddressSpaceSize=2048)
+  'a5cb2175cad2ca2afdd4c13577dbd079': [
+    (0x134778, '08fca752', '087ca052', 'AddressRegionManager constructor: node area limit mov w8,#0x3fe00000 → mov w8,#0x3e00000'),
+    (0x13480c, '09fca752', '097ca052', 'AddressRegionManager constructor: length of the node area registered as an occupied region mov w9,#0x3fe00000 → mov w9,#0x3e00000'),
+  ],
   # Fire Emblem Engage 2.0.0 (v327680) sdk: AddressRegionManager node area 0x3fe00000 (about 1 GB) → 0x3e00000 (62 MB).
   # The constructor (sdk+0x346420) carves the node area out of the start of the alias region (a unit heap of 0x30-byte nodes, mapped only as used) before AllocateAddressRegion hands out regions.
   # The hardware alias region is 64 GB, so the 1 GB does not matter there; the host's alias region is only 5.375 GB (iOS caps a single reservation at 6 GB), and after StandardAllocator's 3.14 GB block (1 GB aligned)
