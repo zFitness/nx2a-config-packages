@@ -1,5 +1,7 @@
 # nx2a-config-packages
 
+**[游戏列表网站 / Game list → zfitness.github.io/nx2a-config-packages](https://zfitness.github.io/nx2a-config-packages/)**（中英双语，可搜索、直接下载单配置包）
+
 nx2Arm（Android Switch 模拟器）的**按游戏适配构建配置仓库**：一个 title ID 一个目录，玩家从发版资产或本仓库取包导入即用，不需要 AI。
 
 A curated repository of per-game build configs for nx2Arm. One title ID, one config. Players import and build — no AI required.
