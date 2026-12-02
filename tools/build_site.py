@@ -86,6 +86,10 @@ def main():
     out = SITE / 'games.json'
     out.write_text(json.dumps(games, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{out.relative_to(REPO)}: {len(games)} 个游戏')
+    # shields.io endpoint badge for the READMEs (https://img.shields.io/endpoint?url=.../badge.json)
+    badge = {'schemaVersion': 1, 'label': 'games', 'message': str(len(games)), 'color': 'blue'}
+    (SITE / 'badge.json').write_text(json.dumps(badge) + '\n', encoding='utf-8')
+    print(f'{SITE.relative_to(REPO)}/badge.json: games={len(games)}')
 
 
 if __name__ == '__main__':

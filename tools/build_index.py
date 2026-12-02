@@ -3,6 +3,9 @@
 adapted version, verification status, issue search link). Run after any ingest/update;
 
     python3 tools/build_index.py
+
+Also syncs the game table into the GAMES:BEGIN/END blocks of both READMEs
+(README.md gets the English table, README.zh-CN.md the Chinese one).
 """
 import json
 import sys
@@ -10,6 +13,25 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 CONFIGS = REPO / 'configs'
+
+HEADERS = {
+    'zh': '| title ID | 游戏 | 来源 | 适配版本 | 验证 | 档案/overlay | 反馈 |',
+    'en': '| title ID | Game | Source | Base version | Status | Profile/overlay | Feedback |',
+}
+
+
+def table(rows, lang):
+    lines = [HEADERS[lang], '|---|---|---|---|---|---|---|']
+    for r in rows:
+        first, second, missing = (('en', 'zh', '(name TBD)') if lang == 'en'
+                                  else ('zh', 'en', '（待补名）'))
+        name = r[first] or r[second] or missing
+        if r[first] and r[second]:
+            name = f"{r[first]} / {r[second]}"
+        issue = f'[issue](https://github.com/zFitness/nx2a-config-packages/issues?q={r["tid"]})'
+        lines.append(f"| `{r['tid']}` | {name} | {r['source']} | {r['version']} | {r['status']} "
+                     f"| {r['profile']}/{r['overlay']} | {issue} |")
+    return lines
 
 
 def main():
@@ -36,29 +58,21 @@ def main():
         '',
         f'共 {len(rows)} 个配置（自动生成：`python3 tools/build_index.py`，请勿手改）。',
         '',
-        '| title ID | 游戏 | 来源 | 适配版本 | 验证 | 档案/overlay | 反馈 |',
-        '|---|---|---|---|---|---|---|',
-    ]
-    for r in rows:
-        name = r['zh'] or r['en'] or '（待补名）'
-        if r['zh'] and r['en']:
-            name = f"{r['zh']} / {r['en']}"
-        issue = f'[issue](https://github.com/zFitness/nx2a-config-packages/issues?q={r["tid"]})'
-        lines.append(f"| `{r['tid']}` | {name} | {r['source']} | {r['version']} | {r['status']} "
-                     f"| {r['profile']}/{r['overlay']} | {issue} |")
-    lines.append('')
+    ] + table(rows, 'zh') + ['']
     (REPO / 'index.md').write_text('\n'.join(lines), encoding='utf-8')
     print(f'index.md: {len(rows)} 个配置')
-    # README 的「游戏列表」段（GAMES:BEGIN/END 标记之间）同步同一张表
-    readme = REPO / 'README.md'
-    if readme.is_file():
+    # 两个 README 的「游戏列表」段（GAMES:BEGIN/END 标记之间）各同步对应语言的表
+    begin, end = '<!-- GAMES:BEGIN -->', '<!-- GAMES:END -->'
+    for name, lang in (('README.md', 'en'), ('README.zh-CN.md', 'zh')):
+        readme = REPO / name
+        if not readme.is_file():
+            continue
         text = readme.read_text(encoding='utf-8')
-        begin, end = '<!-- GAMES:BEGIN -->', '<!-- GAMES:END -->'
         if begin in text and end in text:
-            table = '\n'.join(lines[4:])   # 跳过 index 的标题与说明行，表格本体相同
-            text = text[:text.index(begin) + len(begin)] + '\n' + table + '\n' + text[text.index(end):]
+            text = (text[:text.index(begin) + len(begin)] + '\n' + '\n'.join(table(rows, lang))
+                    + '\n' + text[text.index(end):])
             readme.write_text(text, encoding='utf-8')
-            print('README.md 游戏列表已同步')
+            print(f'{name} 游戏列表已同步')
     missing = [r['tid'] for r in rows if not r['zh'] or not r['en']]
     if missing:
         print(f'双名待补 {len(missing)} 个：{"、".join(missing[:8])}{"..." if len(missing) > 8 else ""}')
