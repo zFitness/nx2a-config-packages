@@ -25,4 +25,4 @@ jobs:
             gh release create snapshot --repo "${{ github.repository }}" \
               --title "Latest snapshot" --prerelease \
               --notes "Auto-built from main by the package workflow. The bulk zip carries every config; the per-config zips are what the app's import entry eats."
-          gh release upload snapshot dist/*.zip --repo "${{ github.repository }}" --clobber
+          gh release upload snapshot dist/*.zip dist/configs/*.zip --repo "${{ github.repository }}" --clobber
