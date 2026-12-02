@@ -49,6 +49,16 @@ def main():
     lines.append('')
     (REPO / 'index.md').write_text('\n'.join(lines), encoding='utf-8')
     print(f'index.md: {len(rows)} 个配置')
+    # README 的「游戏列表」段（GAMES:BEGIN/END 标记之间）同步同一张表
+    readme = REPO / 'README.md'
+    if readme.is_file():
+        text = readme.read_text(encoding='utf-8')
+        begin, end = '<!-- GAMES:BEGIN -->', '<!-- GAMES:END -->'
+        if begin in text and end in text:
+            table = '\n'.join(lines[4:])   # 跳过 index 的标题与说明行，表格本体相同
+            text = text[:text.index(begin) + len(begin)] + '\n' + table + '\n' + text[text.index(end):]
+            readme.write_text(text, encoding='utf-8')
+            print('README.md 游戏列表已同步')
     missing = [r['tid'] for r in rows if not r['zh'] or not r['en']]
     if missing:
         print(f'双名待补 {len(missing)} 个：{"、".join(missing[:8])}{"..." if len(missing) > 8 else ""}')
