@@ -17,8 +17,34 @@ CONFIGS = REPO / 'configs'
 SITE = REPO / 'site'
 RELEASE = 'https://github.com/zFitness/nx2a-config-packages/releases/download/snapshot'
 ISSUES = 'https://github.com/zFitness/nx2a-config-packages/issues?q='
+UPSTREAM_PULL = 'https://github.com/shirai91/nx2android/pull/'
+FORK_PULL = 'https://github.com/zFitness/nx2androidX/pull/'
 
 HEADING = re.compile(r'^\s{0,3}#+\s*')
+# 描述里的来源套话（导入时写进 manifest 的记账文字）不在站点展示——来源有结构化字段
+BOILER = ('上游未合并 PR', 'porting-notes', '三方合并')
+
+
+def clean_description(text: str) -> str:
+    kept = [s for s in re.split(r'(?<=。)', text or '')
+            if s.strip() and not any(b in s for b in BOILER)]
+    return ''.join(kept).strip()
+
+
+def source_of(man: dict) -> dict:
+    """manifest 的 provenance → 站点用的结构化来源：用户修复上传，或可点击的 PR 链接。"""
+    prov = man.get('provenance') or {}
+    kind, detail = prov.get('kind', ''), (prov.get('detail') or '')
+    if kind == 'upstream-pr':
+        n = detail.lstrip('#')
+        return {'kind': 'pr', 'label': f'PR #{n}', 'url': UPSTREAM_PULL + n}
+    if kind == 'fork-pr':
+        m = re.search(r'#(\d+)$', detail)
+        return {'kind': 'pr', 'label': f'PR {detail}', 'url': FORK_PULL + (m.group(1) if m else '')}
+    m = re.search(r'上游未合并 PR #(\d+)', man.get('source', ''))   # 老 manifest 的兜底
+    if m:
+        return {'kind': 'pr', 'label': f'PR #{m.group(1)}', 'url': UPSTREAM_PULL + m.group(1)}
+    return {'kind': 'user', 'label': '', 'url': ''}
 
 
 def spec_fallback(d: Path) -> str:
@@ -46,8 +72,8 @@ def main():
             'tid': tid,
             'name_en': man.get('name_en', ''),
             'name_zh': man.get('name_zh', ''),
-            'description': man.get('description') or spec_fallback(d),
-            'source': (man.get('provenance') or {}).get('detail') or man.get('source', ''),
+            'description': clean_description(man.get('description') or spec_fallback(d)),
+            'source': source_of(man),
             'version': man.get('base_code_version', ''),
             'status': man.get('verification', 'pending'),
             'profile': sum(1 for k in files if k.startswith('profile/')),
