@@ -1,0 +1,58 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01001C500E72E000",
+  "title": "导入 2026-12-02",
+  "description": "",
+  "name_en": "Dragon Quest Builders 2",
+  "name_zh": "创世小玩家2",
+  "source": "gamespec",
+  "base_code_version": "0.4.1@c66455cb",
+  "created_at": "2026-12-02T08:20:47",
+  "updated_at": "2026-12-02T08:20:47",
+  "files": {
+    "profile/01001C500E72E000/game.tsv": "f6e3b8e5a1ea8e6890f09d01dd8b1b4c2a8a9ff0e9af5ea9cf0d5f9bc994ca1a",
+    "profile/01001C500E72E000/shader_facts_manual.tsv": "a5612defbc8ab3df01635d8b89aacb34984796e51d4f6344bfd415bb1413dbb2",
+    "overlay/nxnative/dm/android/compat/audiotoolbox_aaudio.c": "7f7d7610d9978a9f8f4d74e2a04e9fa23b52790379714a39c4d41feaf505d154",
+    "overlay/nxnative/dm/android/gfx_null.c": "69412e06b201aaefb86ee949658d118f9ffafb33745120303dd1b8b8d7811ea7",
+    "overlay/nxnative/dm/gfx/tools/shader_split.py": "ae969454243136d1772a76f19ccd6901cbe31c395c92b902dfc0128944b56b2f",
+    "overlay/nxnative/dm/host/audio_aggregate.h": "b537f82046b4200b4b7dec04f122de69f3f0540b3cb2803148ceb8b6b0b7488e",
+    "overlay/nxnative/dm/host/hle_audio.c": "3b1dc1c11bb68db777b3209a859dfb03272afffff8dda18677ad16579099e3da",
+    "overlay/nxnative/dm/host/hle_audren.c": "20c226b3ccdd81e764d12a08d83836568feb4bcd618cf658a0e00568500457a6",
+    "overlay/nxnative/dm/host/hle_net.c": "e5a655900ea44c47eb4d44e6d5dfe048bd6155ac8b07cb1773f51897a127c383"
+  },
+  "base_refs": {
+    "nxnative/dm/android/compat/audiotoolbox_aaudio.c": {
+      "state": "exact",
+      "digest": "562eb5c981ea5ff971719b161900d530e9c20b06010781d075f1fdaa2565f328"
+    },
+    "nxnative/dm/android/gfx_null.c": {
+      "state": "exact",
+      "digest": "54ca17a7a2674c0bbbffe46627494204a32b806d15519906376c28a6385b1c3d"
+    },
+    "nxnative/dm/gfx/tools/shader_split.py": {
+      "state": "exact",
+      "digest": "16323d739efe62be77bd73eb252fc5190aa47382de43ee7cb75fc9f8680f3deb"
+    },
+    "nxnative/dm/host/audio_aggregate.h": {
+      "state": "exact",
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nxnative/dm/host/hle_audio.c": {
+      "state": "exact",
+      "digest": "5fe168f5181e874893755dc6d500e2408f0192a3f4cc5334354d9842f5520f61"
+    },
+    "nxnative/dm/host/hle_audren.c": {
+      "state": "exact",
+      "digest": "2a213beb921503b6513dd0478161de18b601ba92c89b93ff6c9cfc097fead08d"
+    },
+    "nxnative/dm/host/hle_net.c": {
+      "state": "exact",
+      "digest": "0bd2d935ebf1b83de785d96b455a145ac5ead686f7cf0eb3d299f11ac5e73c1a"
+    }
+  },
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "zFitness/nx2androidX issue 附件（01001C500E72E000-gamespec.zip）",
+    "ingested_at": "2026-12-02T08:20:47"
+  }
+}

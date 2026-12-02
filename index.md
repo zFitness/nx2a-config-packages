@@ -1,11 +1,12 @@
 # 配置索引 / Config index
 
-共 41 个配置（自动生成：`python3 tools/build_index.py`，请勿手改）。
+共 44 个配置（自动生成：`python3 tools/build_index.py`，请勿手改）。
 
 | title ID | 游戏 | 来源 | 适配版本 | 验证 | 档案/overlay | 反馈 |
 |---|---|---|---|---|---|---|
 | `010018E011D92000` | 宝可梦 明亮珍珠 / Pokémon Shining Pearl | #680 | 0.4.1@99c66f25 | pending | 10/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010018E011D92000) |
 | `0100199023B2E000` | Atelier Ryza: Ever Darkness & the Secret Hideout DX | #421 | 0.4.1@99c66f25 | pending | 8/1 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100199023B2E000) |
+| `01001C500E72E000` | 创世小玩家2 / Dragon Quest Builders 2 | zFitness/nx2androidX issue 附件（01001C500E72E000-gamespec.zip） | 0.4.1@c66455cb | pending | 2/7 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01001C500E72E000) |
 | `01001F5010DFA000` | 宝可梦传说 阿尔宙斯 / Pokémon Legends: Arceus | #681 | 0.4.1@99c66f25 | pending | 3/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01001F5010DFA000) |
 | `010024B00F9D0000` | 泰拉瑞亚 / Terraria | 泰拉瑞亚010024B00F9D0000-gamespec | 0.4.1@c66455cb | pending | 0/1 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010024B00F9D0000) |
 | `0100276009872000` | ŌKAMI HD | #495 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100276009872000) |
@@ -17,11 +18,13 @@
 | `010045C014650000` | 13 Sentinels: Aegis Rim | #498 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010045C014650000) |
 | `01004A4010FEA000` | 猎天使魔女3 / Bayonetta 3 | 猎天使魔女3-gamespec | 0.4.1@c66455cb | pending | 0/3 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01004A4010FEA000) |
 | `01004B10157F2000` | 女神异闻录5 皇家版 / Persona 5 Royal | 女神异闻录5r_1.0.2修复构建闪退部分黑屏贴图错误01004B10157F2000-gamespec | 0.4.1@c66455cb | pending | 0/2 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01004B10157F2000) |
+| `01004BE012954000` | 影之诗巅峰对决 / Shadowverse: Champion's Battle | zFitness/nx2androidX issue 附件（01004BE012954000-gamespec.zip） | 0.4.1@c66455cb | pending | 0/2 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01004BE012954000) |
 | `010055D009F78000` | Fire Emblem: Three Houses | #365 | 0.4.1@99c66f25 | pending | 2/5 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010055D009F78000) |
 | `010056B015FE8000` | NieR:Automata US 1.0.1/1.0.3 with 60 fps cuts | #706 | 0.4.1@99c66f25 | pending | 4/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010056B015FE8000) |
 | `010061D00DB74000` | Ori and the Blind Forest | #499 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010061D00DB74000) |
 | `0100633007D48000` | Hollow Knight | #502 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100633007D48000) |
 | `01006BB00C6F0000` | The Legend of Zelda: Link's Awakening | #422 | 0.4.1@99c66f25 | pending | 1/1 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006BB00C6F0000) |
+| `01006C100EC08000` | 我的世界：地下城 / Minecraft Dungeons | zFitness/nx2androidX issue 附件（01006C100EC08000-gamespec.zip） | 0.4.1@c66455cb | pending | 2/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006C100EC08000) |
 | `01006FE005B6E000` | 傲气雄鹰 / Sky Force Reloaded | #385 | 0.4.1@99c66f25 | pending | 8/2 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006FE005B6E000) |
 | `010076F0049A2000` | 猎天使魔女 / Bayonetta | 猎天使魔女1-010076F0049A2000-gamespec | 0.4.1@c66455cb | pending | 0/3 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010076F0049A2000) |
 | `0100842014E72000` | Webbed playable on the base game 1.0.0 | #718 | 0.4.1@99c66f25 | pending | 9/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100842014E72000) |

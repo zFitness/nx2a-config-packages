@@ -1,0 +1,9 @@
+# Written by porter for an experimental port: the game has not been brought up on Android
+status	experimental
+package	org.nx2a.t01006c100ec08000
+orientation	landscape
+# 16th round, 2026-11-26: the host switch this game's uncompressed textures need, as a profile row so it survives a rebuild-runtime (the
+# profile's env rows are what the pack's env.txt carries; nxnative/dm/settings.tsv:103 gives the row scope "profile"). gfx_vk_tex.c reads it
+# with getenv at cpu_content_tex's 2D gate: without it an uncompressed 2D texture (the cast's 1x1 BGRA8 constants, the HUD fill atlas) has
+# no content path at all, and it draws as alpha 0 / black. See gamespec/01006C100EC08000/spec.md, the 15th-round diagnosis and 16th-round fix.
+env	DM_NVN_CPU_TEX2D_FIRST_USE=1

@@ -1,0 +1,31 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01004BE012954000",
+  "title": "导入 2026-12-02",
+  "description": "",
+  "name_en": "Shadowverse: Champion's Battle",
+  "name_zh": "影之诗巅峰对决",
+  "source": "gamespec",
+  "base_code_version": "0.4.1@c66455cb",
+  "created_at": "2026-12-02T08:20:47",
+  "updated_at": "2026-12-02T08:20:47",
+  "files": {
+    "overlay/nxnative/dm/host/hle_offline.c": "226d1c6f4b8a3a613ce20b099e633b08691f30fb41b874af0aaeaec4557b6d70",
+    "overlay/porter/datapack.py": "3fbefec3f144a9197e459bb7dad7c1ea1802c52a1bc8791596bbe45fcaac33b1"
+  },
+  "base_refs": {
+    "nxnative/dm/host/hle_offline.c": {
+      "state": "exact",
+      "digest": "b1c88a8cc5904eec675d00e559904126a62906ff77860d47a5d4f22f3fd96414"
+    },
+    "porter/datapack.py": {
+      "state": "exact",
+      "digest": "cebd7e33a48a07b70dba77716936162602dbe1e75bf58b9120e6ff06a0819633"
+    }
+  },
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "zFitness/nx2androidX issue 附件（01004BE012954000-gamespec.zip）",
+    "ingested_at": "2026-12-02T08:20:47"
+  }
+}

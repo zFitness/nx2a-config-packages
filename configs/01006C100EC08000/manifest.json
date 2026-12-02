@@ -1,0 +1,43 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01006C100EC08000",
+  "title": "导入 2026-12-02",
+  "description": "",
+  "name_en": "Minecraft Dungeons",
+  "name_zh": "我的世界：地下城",
+  "source": "gamespec",
+  "base_code_version": "0.4.1@c66455cb",
+  "created_at": "2026-12-02T08:20:47",
+  "updated_at": "2026-12-02T08:20:47",
+  "files": {
+    "profile/01006C100EC08000/android.tsv": "ed4d09388b368ee28192df3273f184260ec1265f72610df27a25be02a0ad497b",
+    "profile/01006C100EC08000/game.tsv": "c49fcaad1b0eb6db8beed714de18b6a51d396c923ea21c9cf4b1d2383b32555c",
+    "overlay/nxnative/dm/android/gfx_vk_tex.c": "c9033f6075f23e5074780e87bc1938b7350512589cb70949af96f556a3a59f0a",
+    "overlay/nxnative/dm/host/hle_audren.c": "f1326b8a0050d9feb43df4df7de47c0c49020b2c166cbd97fcfa2b4fd19efcff",
+    "overlay/nxnative/dm/host/hle_codec.c": "add438f7182c54ecf7547d52b0815ef00d16d406716058db3ef783e18b5a471d",
+    "overlay/nxnative/dm/settings.tsv": "fc70a34ff9109abbfd24e1bfd3ce91b0c01b1fa5649b5331111768547fe1f31a"
+  },
+  "base_refs": {
+    "nxnative/dm/android/gfx_vk_tex.c": {
+      "state": "exact",
+      "digest": "8bbb2ca01f6e1a07c0fd74440b5af3b9ba635d66cd2005fd1b3d581de34f3523"
+    },
+    "nxnative/dm/host/hle_audren.c": {
+      "state": "exact",
+      "digest": "2a213beb921503b6513dd0478161de18b601ba92c89b93ff6c9cfc097fead08d"
+    },
+    "nxnative/dm/host/hle_codec.c": {
+      "state": "exact",
+      "digest": "bfd9a70d9e5ff90ccb4cc2c9f3d52fb9861dc17823f069a40e664f37aa016144"
+    },
+    "nxnative/dm/settings.tsv": {
+      "state": "unknown",
+      "digest": ""
+    }
+  },
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "zFitness/nx2androidX issue 附件（01006C100EC08000-gamespec.zip）",
+    "ingested_at": "2026-12-02T08:20:47"
+  }
+}
