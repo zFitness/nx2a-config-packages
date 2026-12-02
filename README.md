@@ -52,7 +52,7 @@ ingest / dry-run 工具链在 nx2android 主仓库（`phone_tools/gamespec_migra
 **首批入库（2026-12-02）**：46 个配置 = 上游未合并 PR 35 个 + 社区 gamespec 9 个 + 本 fork OPEN PR 2 个。
 
 - **上游源**：`shirai91/nx2android`，报表覆盖 PR #359–#722（2026-12-01 生成，见主仓库 `my-docs/upstream-feat-profile-pr-files.md`）。2026-12-02 复查：**无新 PR**（最新仍是 #722），报表内 17 个 OPEN feat(profile) PR 状态无一变化。下次发版门禁时复查。
-- **本 fork 源**：`zFitness/nx2androidX` 的 OPEN 游戏 PR——#44 双人成行、#15 塞尔达旷野之息已入库；#44 的 `porter/pipeline.py` 三方合并冲突，增量在 `porting-notes/fork-pr44-pipeline.md` 待手工移植。
+- **本 fork 源**：`zFitness/nx2androidX` 的 OPEN 游戏 PR——#44 双人成行、#15 塞尔达旷野之息已入库；#44 的 `porter/pipeline.py` 冲突已判定**被本线 unreal-inline-chain 实现取代，无需移植**（证据见 `porting-notes/fork-pr44-pipeline.md`）。
 - **撞 tid 挂账 5 个**（一 tid 一目录，先到条目优先，待 `--update` 合并流程）：傲气雄鹰、勇者斗恶龙3、歧路旅人2（社区包撞上游条目）、P5R 60帧版（issue #199 撞社区版）、以及 fork PR #101/#105/#131 与社区版的重叠。
 - **拒收 2 个**：宝可梦传说 阿尔宙斯（二进制 main 补丁，非源码修复）、任天堂全明星大乱斗（整包只有一个 iOS 构建脚本，无可用构建输入）。
 - **双名待补**：29 个上游游戏缺中文名（`python3 tools/build_index.py` 会列出），欢迎 PR 补。
