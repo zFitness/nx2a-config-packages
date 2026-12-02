@@ -105,6 +105,7 @@ ingest / dry-run 工具链在 nx2android 主仓库（`phone_tools/gamespec_migra
 | `0100ED7012DB2000` | Romance of the Three Kingdoms XIV | #501 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100ED7012DB2000) |
 | `0100F3E024DFC000` | Another Eden Begins | #418 | 0.4.1@99c66f25 | pending | 8/2 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100F3E024DFC000) |
 | `0100F9F00C696000` | Crash Team Racing Nitro-Fueled | #486 | 0.4.1@99c66f25 | pending | 9/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100F9F00C696000) |
+| `0100FB701C48C000` | 鬼谷八荒 / Tale of Immortal | on-device fix session 2026-12-02 (config_write, serial lock) | 0.4.1@9838a1a8 | verified | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100FB701C48C000) |
 <!-- GAMES:END -->
 
 来源：上游未合并 PR（`shirai91/nx2android`）、社区 gamespec 修复包、本 fork 的 OPEN PR。撞 tid 的合并记录与待办见 `porting-notes/`。

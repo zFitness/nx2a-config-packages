@@ -105,6 +105,7 @@ Before every app release, run the gate over the whole repository (`devtools/conf
 | `0100ED7012DB2000` | Romance of the Three Kingdoms XIV | #501 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100ED7012DB2000) |
 | `0100F3E024DFC000` | Another Eden Begins | #418 | 0.4.1@99c66f25 | pending | 8/2 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100F3E024DFC000) |
 | `0100F9F00C696000` | Crash Team Racing Nitro-Fueled | #486 | 0.4.1@99c66f25 | pending | 9/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100F9F00C696000) |
+| `0100FB701C48C000` | Tale of Immortal / 鬼谷八荒 | on-device fix session 2026-12-02 (config_write, serial lock) | 0.4.1@9838a1a8 | verified | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100FB701C48C000) |
 <!-- GAMES:END -->
 
 Sources: unmerged upstream PRs (`shirai91/nx2android`), community gamespec fix packs, and this fork's open PRs. Merge records and TODOs for colliding title IDs live in `porting-notes/`.

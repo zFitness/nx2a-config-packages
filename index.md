@@ -1,6 +1,6 @@
 # 配置索引 / Config index
 
-共 46 个配置（自动生成：`python3 tools/build_index.py`，请勿手改）。
+共 47 个配置（自动生成：`python3 tools/build_index.py`，请勿手改）。
 
 | title ID | 游戏 | 来源 | 适配版本 | 验证 | 档案/overlay | 反馈 |
 |---|---|---|---|---|---|---|
@@ -50,3 +50,4 @@
 | `0100ED7012DB2000` | Romance of the Three Kingdoms XIV | #501 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100ED7012DB2000) |
 | `0100F3E024DFC000` | Another Eden Begins | #418 | 0.4.1@99c66f25 | pending | 8/2 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100F3E024DFC000) |
 | `0100F9F00C696000` | Crash Team Racing Nitro-Fueled | #486 | 0.4.1@99c66f25 | pending | 9/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100F9F00C696000) |
+| `0100FB701C48C000` | 鬼谷八荒 / Tale of Immortal | on-device fix session 2026-12-02 (config_write, serial lock) | 0.4.1@9838a1a8 | verified | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100FB701C48C000) |

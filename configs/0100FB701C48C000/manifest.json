@@ -1,0 +1,29 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100FB701C48C000",
+  "title": "Tale of Immortal launches: the alias region grows to 12.4 GB (no more 0.4 s crash)",
+  "description": "Fixes the launch crash 0.4 s into nnMain (the provisional profile's alias region was exhausted): mem_reserve 5 GB -> 13 GB, mem_alias 4.375 GB -> 12.375 GB, stack / app pool / sys_resource untouched. Profile-only, no code overlay.",
+  "name_en": "Tale of Immortal",
+  "name_zh": "鬼谷八荒",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@9838a1a8",
+  "created_at": "2026-12-02T07:32:53",
+  "updated_at": "2026-12-02T07:47:44",
+  "files": {
+    "profile/0100FB701C48C000/android.tsv": "427c34e577f7e052ae93a17ef60884b666f61bd2042abeff5b14a38948d2f8fe",
+    "profile/0100FB701C48C000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
+    "profile/0100FB701C48C000/game.tsv": "f578dc81440c3a6f996b7b64f3126605b847682be636368a2fa15feff5c6af7e",
+    "profile/0100FB701C48C000/pso_manifest.tsv": "32ac70bcbc4f535c3a2781f44697459832551ab51d948309e0b54e5a3fc94e4f",
+    "profile/0100FB701C48C000/shader_facts.tsv": "168567ff3993131b4ae091b90a72540713073fa0129852458ff9a975226641d5",
+    "profile/0100FB701C48C000/shader_map.tsv": "b4109c1ead9181cae55172c7010fb12e10a168431f82847dc57e7c6be2b78051",
+    "profile/0100FB701C48C000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
+    "profile/0100FB701C48C000/shader_pairs.tsv": "756b509eeb56193ab3e63e64b1d1509aad4a168320a22c09a91caba931a1b442"
+  },
+  "base_refs": {},
+  "verification": "verified",
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "on-device fix session 2026-12-02 (config_write, serial lock)",
+    "ingested_at": "2026-12-02T15:54:11"
+  }
+}
