@@ -1,0 +1,28 @@
+name: package
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the config packages zip
+        run: python3 tools/pack_zip.py --per-config
+
+      - name: Upload to the rolling snapshot release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view snapshot --repo "${{ github.repository }}" >/dev/null 2>&1 || \
+            gh release create snapshot --repo "${{ github.repository }}" \
+              --title "Latest snapshot" --prerelease \
+              --notes "Auto-built from main by the package workflow. The bulk zip carries every config; the per-config zips are what the app's import entry eats."
+          gh release upload snapshot dist/*.zip --repo "${{ github.repository }}" --clobber
