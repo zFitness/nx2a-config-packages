@@ -59,6 +59,9 @@ ingest / dry-run 工具链在 nx2android 主仓库（`phone_tools/gamespec_migra
 <!-- GAMES:BEGIN -->
 | title ID | 游戏 | 来源 | 适配版本 | 验证 | 档案/overlay | 反馈 |
 |---|---|---|---|---|---|---|
+| `01002EF01A316000` | 土豆兄弟 / Brotato | AI fix session 2026-12-03: .hvp reader + raw neighbour rule in shader_split, touch history in hle_touch/hle_hid, window-origin present flip; tables regenerated from the player's 1.1.15.4 files | 0.4.1@7f7871ab | verified | 8/10 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002EF01A316000) |
+| `01006FE005B6E000` | 傲气雄鹰 / Sky Force Reloaded | #385 + on-device fix session 2026-12-02 (overlay re-based, rewriter cut for the deferred-callback SIGSEGV; 60 fps reported by the player) | 0.4.1@9838a1a8 | verified | 8/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006FE005B6E000) |
+| `0100FB701C48C000` | 鬼谷八荒 / Tale of Immortal | on-device fix session 2026-12-02 (config_write, serial lock) | 0.4.1@9838a1a8 | verified | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100FB701C48C000) |
 | `010018E011D92000` | 宝可梦 明亮珍珠 / Pokémon Shining Pearl | #680 | 0.4.1@99c66f25 | pending | 10/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010018E011D92000) |
 | `0100199023B2E000` | Atelier Ryza: Ever Darkness & the Secret Hideout DX | #421 | 0.4.1@99c66f25 | pending | 8/1 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100199023B2E000) |
 | `01001C500E72E000` | 创世小玩家2 / Dragon Quest Builders 2 | zFitness/nx2androidX issue 附件（01001C500E72E000-gamespec.zip） | 0.4.1@c66455cb | pending | 2/7 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01001C500E72E000) |
@@ -68,7 +71,6 @@ ingest / dry-run 工具链在 nx2android 主仓库（`phone_tools/gamespec_migra
 | `010029B018432000` | Ghost Trick: Phantom Detective | #496 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010029B018432000) |
 | `01002C9022770000` | Trails in the Sky 1st Chapter | #411 | 0.4.1@99c66f25 | pending | 10/16 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002C9022770000) |
 | `01002CD00A51C000` | Baba Is You | #497 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002CD00A51C000) |
-| `01002EF01A316000` | 土豆兄弟 / Brotato | AI fix session 2026-12-03: .hvp reader + raw neighbour rule in shader_split, touch history in hle_touch/hle_hid, window-origin present flip; tables regenerated from the player's 1.1.15.4 files | 0.4.1@7f7871ab | verified | 8/10 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002EF01A316000) |
 | `0100361007268000` | MotoGP 18 | #571 | 0.4.1@99c66f25 | pending | 10/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100361007268000) |
 | `01003E601E324000` | 勇者斗恶龙3 HD-2D 重制版 / DRAGON QUEST III HD-2D Remake | #690 | 0.4.1@99c66f25 | pending | 9/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01003E601E324000) |
 | `010045C014650000` | 13 Sentinels: Aegis Rim | #498 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010045C014650000) |
@@ -81,7 +83,6 @@ ingest / dry-run 工具链在 nx2android 主仓库（`phone_tools/gamespec_migra
 | `0100633007D48000` | Hollow Knight | #502 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100633007D48000) |
 | `01006BB00C6F0000` | The Legend of Zelda: Link's Awakening | #422 | 0.4.1@99c66f25 | pending | 1/1 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006BB00C6F0000) |
 | `01006C100EC08000` | 我的世界：地下城 / Minecraft Dungeons | zFitness/nx2androidX issue 附件（01006C100EC08000-gamespec.zip） | 0.4.1@c66455cb | pending | 2/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006C100EC08000) |
-| `01006FE005B6E000` | 傲气雄鹰 / Sky Force Reloaded | #385 + on-device fix session 2026-12-02 (overlay re-based, rewriter cut for the deferred-callback SIGSEGV; 60 fps reported by the player) | 0.4.1@9838a1a8 | verified | 8/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006FE005B6E000) |
 | `010076F0049A2000` | 猎天使魔女 / Bayonetta | 猎天使魔女1-010076F0049A2000-gamespec | 0.4.1@c66455cb | pending | 0/5 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010076F0049A2000) |
 | `01007EF00011E000` | 塞尔达传说：旷野之息 / The Legend of Zelda: Breath of the Wild | zFitness/nx2androidX#15 |  | pending | 1/10 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01007EF00011E000) |
 | `0100842014E72000` | Webbed playable on the base game 1.0.0 | #718 | 0.4.1@99c66f25 | pending | 9/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100842014E72000) |
@@ -106,7 +107,6 @@ ingest / dry-run 工具链在 nx2android 主仓库（`phone_tools/gamespec_migra
 | `0100ED7012DB2000` | Romance of the Three Kingdoms XIV | #501 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100ED7012DB2000) |
 | `0100F3E024DFC000` | Another Eden Begins | #418 | 0.4.1@99c66f25 | pending | 8/2 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100F3E024DFC000) |
 | `0100F9F00C696000` | Crash Team Racing Nitro-Fueled | #486 | 0.4.1@99c66f25 | pending | 9/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100F9F00C696000) |
-| `0100FB701C48C000` | 鬼谷八荒 / Tale of Immortal | on-device fix session 2026-12-02 (config_write, serial lock) | 0.4.1@9838a1a8 | verified | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100FB701C48C000) |
 <!-- GAMES:END -->
 
 来源：上游未合并 PR（`shirai91/nx2android`）、社区 gamespec 修复包、本 fork 的 OPEN PR。撞 tid 的合并记录与待办见 `porting-notes/`。

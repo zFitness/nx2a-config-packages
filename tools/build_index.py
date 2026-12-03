@@ -53,6 +53,9 @@ def main():
             'source': source, 'version': man.get('base_code_version', ''),
             'status': status, 'profile': n_profile, 'overlay': n_overlay,
         })
+    # Verified configs first (play-verified / verified, then compile-verified), the rest after; title ID order within each rank
+    rank = {'verified': 0, 'play-verified': 0, 'compile-verified': 1}
+    rows.sort(key=lambda r: (rank.get(r['status'], 2), r['tid']))
     lines = [
         '# 配置索引 / Config index',
         '',
