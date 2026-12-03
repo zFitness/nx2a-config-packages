@@ -81,6 +81,9 @@ def main():
             'download': f'{RELEASE}/{tid}.zip',
             'issue': f'{ISSUES}{tid}',
         })
+    # Verified configs first (play-verified / verified, then compile-verified), the rest after; title ID order within each rank
+    rank = {'verified': 0, 'play-verified': 0, 'compile-verified': 1}
+    games.sort(key=lambda g: (rank.get(g['status'], 2), g['tid']))
     SITE.mkdir(exist_ok=True)
     (SITE / '.nojekyll').touch()
     out = SITE / 'games.json'
