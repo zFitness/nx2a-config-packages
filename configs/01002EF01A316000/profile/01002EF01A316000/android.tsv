@@ -1,0 +1,7 @@
+# Brotato (Blobfish, Godot 3.6.1 with its own NVN renderer, SDK 20.5.17), update 1.1.15.4 (v851968).
+# The black-screen and flipped-picture fixes: the .hvp reader and the raw neighbour rule in the split,
+# GetTouchScreenStates filling every entry asked for, and the present flipping by the window's captured
+# origin. Tables regenerated for v851968 on 2026-12-03: 144 shaders (115 main, 29 boot.hvp ZFX), 0 left out.
+# Verified on device 2026-12-03 (Xiaomi 23117RK66C, Turnip): logos and menus the right way up, 60 fps.
+status	playable
+tested	1.1.15.4 Xiaomi 23117RK66C

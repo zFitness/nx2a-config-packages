@@ -1,6 +1,6 @@
 # 配置索引 / Config index
 
-共 47 个配置（自动生成：`python3 tools/build_index.py`，请勿手改）。
+共 48 个配置（自动生成：`python3 tools/build_index.py`，请勿手改）。
 
 | title ID | 游戏 | 来源 | 适配版本 | 验证 | 档案/overlay | 反馈 |
 |---|---|---|---|---|---|---|
@@ -13,6 +13,7 @@
 | `010029B018432000` | Ghost Trick: Phantom Detective | #496 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010029B018432000) |
 | `01002C9022770000` | Trails in the Sky 1st Chapter | #411 | 0.4.1@99c66f25 | pending | 10/16 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002C9022770000) |
 | `01002CD00A51C000` | Baba Is You | #497 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002CD00A51C000) |
+| `01002EF01A316000` | 土豆兄弟 / Brotato | AI fix session 2026-12-03: .hvp reader + raw neighbour rule in shader_split, touch history in hle_touch/hle_hid, window-origin present flip; tables regenerated from the player's 1.1.15.4 files | 0.4.1@7f7871ab | verified | 8/10 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002EF01A316000) |
 | `0100361007268000` | MotoGP 18 | #571 | 0.4.1@99c66f25 | pending | 10/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100361007268000) |
 | `01003E601E324000` | 勇者斗恶龙3 HD-2D 重制版 / DRAGON QUEST III HD-2D Remake | #690 | 0.4.1@99c66f25 | pending | 9/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01003E601E324000) |
 | `010045C014650000` | 13 Sentinels: Aegis Rim | #498 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010045C014650000) |
