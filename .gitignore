@@ -1,3 +1,4 @@
 dist/
 site/games.json
 site/badge.json
+.DS_Store

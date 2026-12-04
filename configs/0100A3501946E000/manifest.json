@@ -6,7 +6,7 @@
   "source": "upstream-pr#484",
   "base_code_version": "0.4.1@99c66f25",
   "created_at": "2026-12-01T23:17:48",
-  "updated_at": "2026-12-02T08:29:41",
+  "updated_at": "2026-12-04T11:58:33",
   "files": {
     "profile/0100A3501946E000/README.md": "91b67ca3383fdabdddc095aaa77c339deee24e804c014336209ec2d2720b2d6a",
     "profile/0100A3501946E000/android.tsv": "b45ae2ae343babbae72d3d9b225bf9c8d11421e00182ee9c0ad40850fdc8838d",
@@ -20,11 +20,7 @@
     "profile/0100A3501946E000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
     "profile/0100A3501946E000/shader_pairs.tsv": "f0f3b1a1173150cb6fcc05425ffbe011d62c54948ce9a726a6d0693e94cfb56c",
     "profile/0100A3501946E000/ue_malloc.tsv": "c845d1be96379e007d8d03ba868560d77646c91c387318886a9dc22f94f8c30a",
-    "overlay/.DS_Store": "9ec6e6e93efd4b73650683fece9a430ebbc363a5f5f5564629aa91008edce104",
-    "overlay/nxnative/.DS_Store": "3ddc0a6f3e70eea76301191d6de4f2d2cbd0580dd5faa50e2c298eddcad0b03d",
-    "overlay/nxnative/dm/.DS_Store": "da9826521ba3a9769ee0c93779ba6c35d83ff2667eca64b4488a4feaabd6f08c",
     "overlay/nxnative/dm/games/profile_guess.py": "4a25a4e9a76e7398bd1e3fc0add9daba4eb97a5ec7fd4f9a95ea68f06aca05a5",
-    "overlay/nxnative/dm/gfx/.DS_Store": "ce55228a2595cb8306c6d3bad9222ca04e86d0e123956eae50ebbae32108e08b",
     "overlay/nxnative/dm/gfx/tools/shader_split.py": "1099d8a82bf0cdb1db46f9333c333847b48a063beb13402fcdc45376a948a9a5",
     "overlay/nxnative/dm/gfx/tools/uepak.py": "5d7f9b4a9a0225194c647428722a73bd313476df6ed3e046066a52b182972552",
     "overlay/nxnative/dm/host/hle_uemalloc.c": "8c31ebd4071fa1fffc3ca7d6dfa93d09a9fb9f597338f2ed97883953fb72f192",
@@ -32,25 +28,9 @@
     "overlay/nxnative/dm/tools/sdk_patches.py": "b998eb2cc49a31991ce67a8f8e2cceb743f654d92e71f1c07cfe5539b70402c4"
   },
   "base_refs": {
-    ".DS_Store": {
-      "state": "exact",
-      "digest": "c3cee93e8c65655d4e155e33c03437f63e0fd592690488387555bc2503b779d5"
-    },
-    "nxnative/.DS_Store": {
-      "state": "absent",
-      "digest": ""
-    },
-    "nxnative/dm/.DS_Store": {
-      "state": "absent",
-      "digest": ""
-    },
     "nxnative/dm/games/profile_guess.py": {
       "state": "exact",
       "digest": "7b9c0680f70a1fe4fc35264b676c1e36bd664707a8d6cf7497b65402d673b16a"
-    },
-    "nxnative/dm/gfx/.DS_Store": {
-      "state": "absent",
-      "digest": ""
     },
     "nxnative/dm/gfx/tools/shader_split.py": {
       "state": "exact",
