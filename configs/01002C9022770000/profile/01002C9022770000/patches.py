@@ -1,5 +1,5 @@
-# Trails in the Sky 1st Chapter (01002C9022770000): the rewriter's patches of this game's own builds (dm/tools/patch_nso.py "Registered patches") and, below, the patch of one
-# translated shader (SPIRV).
+# Trails in the Sky 1st Chapter update 1.0.8 (v458752), main build 4cabd528adbc28e8f35ec047c0abc4cd. Adapted from shirai91/nx2android PR #411 (update 1.0.7, by G0zsilva); MIT licensed project.
+# The render-size stub, and (since v2) the instance culling compute shader's fix as a binary SPIR-V patch, below.
 from nso_asm import ADRP, B
 
 # Render size. The game keeps its sizes in a structure at main+0x7261b0, filled once by main+0x8540: +0x1b4 the scene's reference size, 1600x900 in both modes, from
@@ -30,103 +30,134 @@ def render_size(ctx):
     emit(B(here(), 0x868c))
     ctx.put(0x8688, [B(0x8688, start)], 'scene reference size by the host render scale (1.0 = the game\'s 1600x900, High 1920x1080, Low 1280x720)'); ctx.render_scale = 1
 
-FRAME_STEP = {'8963a531fa7f27a52323081ace0f2f6e': render_size}
+FRAME_STEP = {'4cabd528adbc28e8f35ec047c0abc4cd': render_size}
 
-# ---- The instance culling compute shader, 43c2b838b11bc19c (SPIRV: a patch of the translated shader's spirv-dis text, dm/android/tools/shader_vk.py spirv_patches) ----
-# Each invocation tests one instance of the instanced scenery (furniture, grass, trees, the cliff walls) against the view and the depth pyramid and writes the indirect
-# draws' instance lists. Four things were wrong with it on the AYN Odin 3 (Adreno 830, Turnip), each found there on 2026-11-15; a part raises ValueError when the text
-# is not the one it was written for (the ids are the translator's for this shader: a translator change that renumbers them needs the numbers read again).
-import re
+# ---- The instance culling compute shader, 43c2b838b11bc19c, as a BINARY SPIR-V patch (nx2androidX applies these on the phone without spirv-dis/as) ----
+# The same three changes as shirai91/nx2android PR #411's text patch (cull_visibility, cull_private_memory, cull_pyramid_read; the reasons are in
+# that PR's patches.py), written on the module's words so that the phone needs no external tool. The detail-distance part is left out (it needs a
+# host change nx2androidX does not have). Written 2026-12-03 for nx2androidX's translation, whose ids are 2 lower than nx2android 0.4.0's in this
+# shader (the visibility variables are found by their role: the unique "texel found" flag gives the offset, the other two are checked by role).
+# Each part raises ValueError when the module is not the one it was written for; the shader then stays as translated (a [RED] line in the port log).
 
-def cull_visibility(t):
-    """The translated shader zeroes an instance's visibility after its occlusion loops whatever they found (OpStore %94 %int_0 in the block after the loops), so the
-    indirect draws got 0 instances: with counters added to the shader, of 452 instances in a room 70 reached the loops, 68 found a visible texel, none survived, and the
-    furniture was missing. The store now zeroes the visibility only for an instance whose loops ran and found no visible texel. One the shader does not test (it skips
-    the loops: a large or near piece, the cliff walls outdoors) keeps it: culled too, those pieces flickered as they went in and out of the test. The cause in the
-    translator (its control flow after a break out of nested loops) is not found.
-    %fixv: 0 the loops were not run, 2 they ran and no texel passed yet, 1 a texel passed."""
-    s = lambda x: [k for k, l in enumerate(t) if l.strip() == x]
-    stores, inits, found, entry = s('OpStore %94 %int_0'), s('OpStore %242 %false'), s('OpStore %552 %int_n1'), s('OpStore %552 %int_0')   # found: in the loops, a visible texel; entry: an outer loop pass starts
-    lastvar = max((k for k, l in enumerate(t[:inits[0]]) if '= OpVariable %_ptr_Function_' in l), default=-1) if inits else -1
-    if len(stores) != 1 or not inits or len(found) != 1 or not entry or lastvar < 0 or any('%fixv' in l for l in t) or not any('OpGroupNonUniform' in l for l in t):
-        raise ValueError('cull_visibility: not the expected shader text')
-    t = list(t); k = stores[0]
-    t[k:k + 1] = ['%fixa = OpLoad %int %fixv', '%fixb = OpIEqual %bool %fixa %int_2', '%fixc = OpLoad %int %94', '%fixd = OpSelect %int %fixb %int_0 %fixc', 'OpStore %94 %fixd']
-    t[found[0]:found[0] + 1] = [t[found[0]], 'OpStore %fixv %int_1']
-    for e in sorted((x for x in entry if x < found[0]), reverse=True)[-1:]:   # the first one: the outer loop's header pass
-        t[e:e + 1] = [t[e], '%fixe = OpLoad %int %fixv', '%fixf = OpIEqual %bool %fixe %int_1', '%fixg = OpSelect %int %fixf %int_1 %int_2', 'OpStore %fixv %fixg']
-    t.insert(inits[0] + 1, 'OpStore %fixv %int_0')
-    t.insert(lastvar + 1, '%fixv = OpVariable %_ptr_Function_int Function')
-    return t
+def _op(i): return i[0] & 0xffff
+def _ins(op, *a): return [(len(a) + 1) << 16 | op, *a]
 
-def cull_private_memory(t):
-    """The shader declares 45,056 bytes of workgroup-shared memory, 44 for each of its 1,024 invocations, and each invocation uses only its own slice (every access is
-    OpAccessChain <shared> ((invocation index * 44 + k) >> 2)). An Adreno has 32 KB (the Switch: 48 KB) and what lies past it is corrupted: outdoors, where a dispatch
-    has more than about 740 instances, pieces of the scenery were there in one frame and gone in the next, or drawn out of place (12 frames of a still camera: about
-    9,000 of 129,600 samples changed from one frame to the next, under 50 with this). Eden's pull request 4587 names the cause for this game. The array becomes a
-    private array of the invocation's own slice: 16 words (the slice is 11), indexed by the old index modulo 11."""
-    var = next((l for l in t if 'OpVariable %_ptr_Workgroup_' in l), None)
-    if var is None or any('%pm_arr' in l for l in t): raise ValueError('cull_private_memory: no workgroup-shared array')
-    name = var.split('=')[0].strip()
-    acc = [i for i, l in enumerate(t) if re.search(r'OpAccessChain %_ptr_Workgroup_uint ' + re.escape(name) + r' %\d+\s*$', l)]
-    if not acc or any(name + ' ' in l or l.rstrip().endswith(name) for i, l in enumerate(t) if i not in acc and 'OpVariable' not in l and 'OpName' not in l and 'OpDecorate' not in l and 'OpEntryPoint' not in l):
-        raise ValueError('cull_private_memory: the shared array is used in a way this patch does not cover')
-    t = list(t); ins = []
-    for n, i in enumerate(acc):
-        idx = t[i].split()[-1]
-        t[i] = re.sub(r'OpAccessChain %_ptr_Workgroup_uint ' + re.escape(name) + r' %\d+', f'OpAccessChain %pm_ptr_uint %pm_arr %pm_m{n}', t[i])
-        ins.append((i, f'%pm_m{n} = OpSMod %int {idx} %pm_11'))
-    for i, l in sorted(ins, reverse=True): t.insert(i, l)
-    k = next(i for i, l in enumerate(t) if l.strip() == var.strip())
-    t[k:k + 1] = [t[k], '%pm_11 = OpConstant %int 11', '%pm_n = OpConstant %uint 16', '%pm_arrt = OpTypeArray %uint %pm_n', '%pm_parr = OpTypePointer Private %pm_arrt',
-                  '%pm_ptr_uint = OpTypePointer Private %uint', '%pm_arr = OpVariable %pm_parr Private']
-    return t
+def _str_words(s):
+    b = s.encode() + b'\0'; b += b'\0' * (-len(b) % 4)
+    return list(__import__('struct').unpack('<%dI' % (len(b) // 4), b))
 
-def cull_pyramid_read(t):
-    """The occlusion test's read of the depth pyramid. The object's nearest depth is a maximum over its box corners; a corner on the camera's plane (w = 0, as the camera
-    walks into a box: a tree's crown) gives infinities and NaNs. The Switch's GPU maximum and minimum ignore a NaN operand; GLSL's FMax / FMin may return it, the ordered
-    comparison with the pyramid then fails and the object is culled for those frames (a tree gone and back while walking towards it). Every FMax / FMin becomes NMax /
-    NMin and the comparison is unordered: a NaN depth counts as visible. The read is also guarded: the pyramid is 800x450 with every level halved and rounded down, the
-    shader reads texel (pixel >> level), which can lie past a level (799 >> 6 = 12 in a level 12 wide), and Vulkan leaves such a read undefined; it now gives 0, the
-    far plane of the game's reversed depth, which hides nothing. (The shader clamps its coordinates itself, so the guard only matters if the size the game passes
-    differs from the texture's.)"""
-    f = [k for k, l in enumerate(t) if ' = OpImageFetch %v4float ' in l and ' Lod ' in l]
-    if len(f) != 1 or any('%hzsz' in l for l in t): raise ValueError('cull_pyramid_read: expected one level fetch')
-    m = re.match(r'\s*(%\w+) = OpImageFetch %v4float (%\w+) (%\w+) Lod (%\w+)', t[f[0]]); res, img, coord, lod = m.groups()
-    x = re.match(r'\s*(%\w+) = OpCompositeExtract %float ' + re.escape(res) + r' 0\s*$', t[f[0] + 1])
-    if not x: raise ValueError('cull_pyramid_read: the fetch is not followed by its component')
-    glsl = next((m.group(1) for m in (re.match(r'\s*(%\w+) = OpExtInstImport "GLSL.std.450"', l) for l in t) if m), None)
-    names = {l.split('=')[0].strip() for l in t if '=' in l}
-    if glsl is None or not {'%v2int', '%int', '%bool', '%float_0', '%int_0', '%int_1'} <= names: raise ValueError('cull_pyramid_read: a type or constant is missing')
-    tv = max(k for k, l in enumerate(t) if re.match(r'\s*%\w+ = OpConstant ', l))
-    decl = ([] if '%v2bool' in names else ['%v2bool = OpTypeVector %bool 2']) + ['%hz_zero2 = OpConstantComposite %v2int %int_0 %int_0', '%hz_one2 = OpConstantComposite %v2int %int_1 %int_1']
-    body = [f'%hzsz = OpImageQuerySizeLod %v2int {img} {lod}',
-            f'%hzlt = OpSLessThan %v2bool {coord} %hzsz', f'%hzge = OpSGreaterThanEqual %v2bool {coord} %hz_zero2',
-            '%hzin1 = OpAll %bool %hzlt', '%hzin2 = OpAll %bool %hzge', '%hzin = OpLogicalAnd %bool %hzin1 %hzin2',
-            '%hzmax = OpISub %v2int %hzsz %hz_one2', f'%hzcl = OpExtInst %v2int {glsl} SClamp {coord} %hz_zero2 %hzmax',
-            f'{res} = OpImageFetch %v4float {img} %hzcl Lod {lod}', f'%hzr = OpCompositeExtract %float {res} 0',
-            f'{x.group(1)} = OpSelect %float %hzin %hzr %float_0']
-    cmpl = t[f[0] + 2]
-    if ' = OpFOrdGreaterThanEqual %bool ' not in cmpl or x.group(1) not in cmpl: raise ValueError('cull_pyramid_read: the comparison after the fetch is not the expected one')
-    out = t[:f[0]] + body + [cmpl.replace('OpFOrdGreaterThanEqual', 'OpFUnordGreaterThanEqual')] + t[f[0] + 3:]
-    out = [re.sub(r'(OpExtInst %\w+ ' + re.escape(glsl) + r') F(Max|Min) ', r'\1 N\2 ', l) for l in out]
-    return out[:tv + 1] + decl + out[tv + 1:]
+class _Ids:
+    def __init__(self, code):
+        self.code = code
+    def ty(self, op, *a):
+        for i in self.code:
+            if _op(i) == op and tuple(i[2:]) == a: return i[1]
+        return None
+    def ptr(self, storage, pointee):
+        for i in self.code:
+            if _op(i) == 32 and i[2] == storage and i[3] == pointee: return i[1]
+        return None
+    def const(self, ty, value):
+        for i in self.code:
+            if _op(i) == 43 and len(i) == 4 and i[1] == ty and i[3] == value: return i[2]
+        return None
+    def false(self, tbool):
+        for i in self.code:
+            if _op(i) == 42 and i[1] == tbool: return i[2]
+        return None
 
-def cull_detail_distance(t):
-    """The Android pause menu's Detail distance row (android.tsv: env DM_DETAIL_DIST=1). The shader compares each object's distance to the camera (the square root of
-    variable %136) with the object's minimum and maximum distances: the level-of-detail ranges (a tree's near and far versions) and the distance at which small objects
-    are dropped. The squared distance is multiplied by the square of the value the host keeps in its support buffer, entry 72 of the render scale array
-    (gfx_vk_shader.c dm_detail_dist_set): the inverse of the row's factor, 1 for the game's own distances. With 1/1.5 an object 150 m away is treated as 100 m away."""
-    st = [k for k, l in enumerate(t) if re.match(r'\s*OpStore %136 %\w+\s*$', l)]
-    names = {l.split('=')[0].strip() for l in t if '=' in l}
-    if len(st) != 1 or any('%ddist_' in l for l in t) or not {'%_ptr_Uniform_float', '%support_buffer', '%float', '%int'} <= names: raise ValueError('cull_detail_distance: not the expected shader text')
-    val = t[st[0]].split()[2]; ind = re.match(r'\s*', t[st[0]]).group(0)
-    body = [ind + '%ddist_p = OpAccessChain %_ptr_Uniform_float %support_buffer %ddist_5 %ddist_72', ind + '%ddist_s = OpLoad %float %ddist_p',
-            ind + '%ddist_q = OpFMul %float %ddist_s %ddist_s', ind + '%ddist_v = OpFMul %float ' + val + ' %ddist_q', ind + 'OpStore %136 %ddist_v']
-    out = t[:st[0]] + body + t[st[0] + 1:]
-    tv = max(k for k, l in enumerate(out) if re.match(r'\s*%\w+ = OpConstant ', l))
-    return out[:tv + 1] + ['%ddist_5 = OpConstant %int 5', '%ddist_72 = OpConstant %int 72'] + out[tv + 1:]
+def _need(*ids):
+    if any(x is None for x in ids): raise ValueError('a type or constant the patch needs is missing')
 
-def cull_shader(t): return cull_detail_distance(cull_pyramid_read(cull_private_memory(cull_visibility(t))))
+def cull_visibility_bin(m):
+    c = m.code; I = _Ids(c)
+    t_int, t_bool = I.ty(21, 32, 1), I.ty(20)
+    _need(t_int, t_bool)
+    p_fint, p_fbool = I.ptr(7, t_int), I.ptr(7, t_bool)
+    k0, k1, k2, kn1, kf = I.const(t_int, 0), I.const(t_int, 1), I.const(t_int, 2), I.const(t_int, 0xffffffff), I.false(t_bool)
+    _need(p_fint, p_fbool, k0, k1, k2, kn1, kf)
+    if not any(333 <= _op(i) <= 366 for i in c): raise ValueError('cull_visibility: no subgroup operations (not the expected shader)')
+    fvar = {i[2]: i[1] for i in c if _op(i) == 59 and i[3] == 7}
+    st = [(k, i[1], i[2]) for k, i in enumerate(c) if _op(i) == 62]
+    cnt = lambda v, val: sum(1 for _, p, o in st if p == v and o == val)
+    found_vars = [v for v, t in fvar.items() if t == p_fint and cnt(v, kn1) == 1 and cnt(v, k0) >= 1]
+    if len(found_vars) != 1: raise ValueError(f'cull_visibility: {len(found_vars)} candidates for the texel-found flag')
+    F = found_vars[0]; off = F - 552; V, B = 94 + off, 242 + off
+    if fvar.get(V) != p_fint or cnt(V, k0) != 1 or fvar.get(B) != p_fbool or cnt(B, kf) < 1:
+        raise ValueError('cull_visibility: the visibility / init variables are not where the offset puts them')
+    s_v = next(k for k, p, o in st if p == V and o == k0)
+    s_found = next(k for k, p, o in st if p == F and o == kn1)
+    entries = [k for k, p, o in st if p == F and o == k0 and k < s_found]
+    inits = [k for k, p, o in st if p == B and o == kf]
+    if not entries or not inits: raise ValueError('cull_visibility: no outer-loop entry or init store')
+    s_entry, s_init = min(entries), inits[0]
+    lastvar = max((k for k, i in enumerate(c[:s_init]) if _op(i) == 59 and i[3] == 7), default=-1)
+    if not (0 <= lastvar < s_init < s_entry < s_found < s_v): raise ValueError('cull_visibility: unexpected order of the stores')
+    fixv = m.ident()
+    a, b, cc, d = m.ident(), m.ident(), m.ident(), m.ident()
+    c[s_v:s_v + 1] = [_ins(61, t_int, a, fixv), _ins(170, t_bool, b, a, k2), _ins(61, t_int, cc, V), _ins(169, t_int, d, b, k0, cc), _ins(62, V, d)]
+    c[s_found + 1:s_found + 1] = [_ins(62, fixv, k1)]
+    e1, e2, e3 = m.ident(), m.ident(), m.ident()
+    c[s_entry + 1:s_entry + 1] = [_ins(61, t_int, e1, fixv), _ins(170, t_bool, e2, e1, k1), _ins(169, t_int, e3, e2, k1, k2), _ins(62, fixv, e3)]
+    c[s_init + 1:s_init + 1] = [_ins(62, fixv, k0)]
+    c[lastvar + 1:lastvar + 1] = [_ins(59, p_fint, fixv, 7)]
+    return m
 
-SPIRV = {'43c2b838b11bc19c': cull_shader}
+def cull_private_memory_bin(m):
+    c = m.code; I = _Ids(c)
+    t_int, t_uint = I.ty(21, 32, 1), I.ty(21, 32, 0)
+    _need(t_int, t_uint)
+    var_k = next((k for k, i in enumerate(c) if _op(i) == 59 and i[3] == 4), None)
+    if var_k is None: raise ValueError('cull_private_memory: no workgroup-shared array')
+    W = c[var_k][2]; p_wg_uint = I.ptr(4, t_uint)
+    acc = [k for k, i in enumerate(c) if _op(i) == 65 and len(i) == 5 and i[1] == p_wg_uint and i[3] == W]
+    other = [k for k, i in enumerate(c) if k not in acc and k != var_k and _op(i) not in (5, 6, 15, 43, 71, 72) and W in i[1:]]
+    if not acc or other: raise ValueError('cull_private_memory: the shared array is used in a way this patch does not cover')
+    pm_11, pm_n, pm_arrt, pm_parr, pm_ptr_uint, pm_arr = (m.ident() for _ in range(6))
+    for k in sorted(acc, reverse=True):   # from the last access back, so an insertion never moves one still to do
+        mk = m.ident(); idx = c[k][4]
+        c[k] = _ins(65, pm_ptr_uint, c[k][2], pm_arr, mk)
+        c[k:k] = [_ins(139, t_int, mk, idx, pm_11)]
+    c[var_k + 1:var_k + 1] = [_ins(43, t_int, pm_11, 11), _ins(43, t_uint, pm_n, 16), _ins(28, pm_arrt, t_uint, pm_n), _ins(32, pm_parr, 6, pm_arrt),
+                              _ins(32, pm_ptr_uint, 6, t_uint), _ins(59, pm_parr, pm_arr, 6)]
+    return m
+
+def cull_pyramid_read_bin(m):
+    c = m.code; I = _Ids(c)
+    t_int, t_bool, t_float = I.ty(21, 32, 1), I.ty(20), I.ty(22, 32)
+    _need(t_int, t_bool, t_float)
+    v2int, v4float = I.ty(23, t_int, 2), I.ty(23, t_float, 4)
+    k0, k1, f0 = I.const(t_int, 0), I.const(t_int, 1), I.const(t_float, 0)
+    _need(v2int, v4float, k0, k1, f0)
+    f = [k for k, i in enumerate(c) if _op(i) == 95 and i[1] == v4float and len(i) == 7 and i[5] == 2]
+    if len(f) != 1: raise ValueError('cull_pyramid_read: expected one level fetch')
+    f = f[0]; _, _, res, img, coord, _, lod = c[f]
+    x = c[f + 1]
+    if not (_op(x) == 81 and x[1] == t_float and x[3] == res and tuple(x[4:]) == (0,)): raise ValueError('cull_pyramid_read: the fetch is not followed by its component')
+    cmp = c[f + 2]
+    if not (_op(cmp) == 190 and x[2] in cmp[3:]): raise ValueError('cull_pyramid_read: the comparison after the fetch is not the expected one')
+    glsl = next((i[1] for i in c if _op(i) == 11 and i[2:] == _str_words('GLSL.std.450')), None)
+    if glsl is None: raise ValueError('cull_pyramid_read: no GLSL.std.450 import')
+    if not any(_op(i) == 17 and i[1] == 50 for i in c): raise ValueError('cull_pyramid_read: no ImageQuery capability')
+    tv = max(k for k, i in enumerate(c) if _op(i) == 43)
+    v2bool = I.ty(23, t_bool, 2)
+    decl = []
+    if v2bool is None: v2bool = m.ident(); decl.append(_ins(23, v2bool, t_bool, 2))
+    zero2, one2 = m.ident(), m.ident()
+    decl += [_ins(44, v2int, zero2, k0, k0), _ins(44, v2int, one2, k1, k1)]
+    hzsz, hzlt, hzge, in1, in2, hzin, hzmax, hzcl, hzr = (m.ident() for _ in range(9))
+    body = [_ins(103, v2int, hzsz, img, lod), _ins(177, v2bool, hzlt, coord, hzsz), _ins(175, v2bool, hzge, coord, zero2),
+            _ins(155, t_bool, in1, hzlt), _ins(155, t_bool, in2, hzge), _ins(167, t_bool, hzin, in1, in2), _ins(130, v2int, hzmax, hzsz, one2),
+            _ins(12, v2int, hzcl, glsl, 45, coord, zero2, hzmax), _ins(95, v4float, res, img, hzcl, 2, lod), _ins(81, t_float, hzr, res, 0),
+            _ins(169, t_float, x[2], hzin, hzr, f0), [cmp[0] & 0xffff0000 | 191, *cmp[1:]]]
+    c[f:f + 3] = body
+    for k, i in enumerate(c):
+        if _op(i) == 12 and i[3] == glsl and i[4] in (37, 40): c[k] = [*i[:4], 79 if i[4] == 37 else 80, *i[5:]]
+    c[tv + 1:tv + 1] = decl
+    return m
+
+def cull_shader_bin(m):
+    return cull_pyramid_read_bin(cull_private_memory_bin(cull_visibility_bin(m)))
+cull_shader_bin.spv_binary = True   # nx2androidX's spv_post.binary marker: run on the module's words, no spirv tools needed
+
+SPIRV = {'43c2b838b11bc19c': cull_shader_bin}
