@@ -259,7 +259,10 @@ function render() {
 }
 
 fetch('games.json').then(r => r.json()).then(data => {
-  games = data.sort((a, b) => primary(a).localeCompare(primary(b), 'zh'));
+  // Verified configs first (play-verified / verified, then compile-verified), the rest after;
+  // name order within each rank - same ranking as index.md.
+  const rank = s => ({verified: 0, 'play-verified': 0, 'compile-verified': 1}[s] ?? 2);
+  games = data.sort((a, b) => rank(a.status) - rank(b.status) || primary(a).localeCompare(primary(b), 'zh'));
   render();
 }).catch(e => {
   document.getElementById('list').textContent = 'games.json: ' + e;
