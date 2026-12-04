@@ -1,0 +1,43 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01002A000CD48000",
+  "title": "Resident Evil 6 builds clean (jump-table window fix), not yet launched",
+  "description": "Fixes the rewrite-stage jump table assertion (jump_offsets grows a 32-instruction window: census 1 rejected -> 0 rejected). All 7 build stages pass with 0 [RED] lines and a 621 MB data pack (2026-12-02); the game has never been launched - first launch is the player's.",
+  "name_en": "Resident Evil 6",
+  "name_zh": "生化危机6",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@9838a1a8",
+  "created_at": "2026-12-02T08:17:53",
+  "updated_at": "2026-12-04T11:58:33",
+  "files": {
+    "profile/01002A000CD48000/android.tsv": "f961c1b1eeb2dfda2adac8bfe9fa452d55c76592ea2c2064a5e41263e7ae09fc",
+    "profile/01002A000CD48000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
+    "profile/01002A000CD48000/game.tsv": "32bed64d32bb531c41b6bbc38a5306da4fdf08be18717da4691c78f4d1d00950",
+    "profile/01002A000CD48000/pso_manifest.tsv": "32ac70bcbc4f535c3a2781f44697459832551ab51d948309e0b54e5a3fc94e4f",
+    "profile/01002A000CD48000/pso_pairs.tsv": "f7ff7877621c87f2aad2cfbdd8d307f55c6b02161dd3e80adb19a3eb2f668d57",
+    "profile/01002A000CD48000/shader_facts.tsv": "f2ba7b14c9b0912d59d94603955272d90ab8f1b5b538d5f541340e5c62f089cb",
+    "profile/01002A000CD48000/shader_files.tsv": "70b2783ed42f63fcad527dfa29a2e2a0a62af14ab44350c62f8baf2cd89e49c6",
+    "profile/01002A000CD48000/shader_map.tsv": "35e2f2b72f7cdfebf6cb72eae2cdc6b4586132e6af05976483f23d8c41d23b67",
+    "profile/01002A000CD48000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
+    "profile/01002A000CD48000/shader_pairs.tsv": "565c7e5f60d3857479856e21861945dc0ddece86be25ade6fc39cfd76480c8e0",
+    "overlay/nxnative/dm/gfx/tools/shader_split.py": "cf3921b22876320102a12832ffecf08dc0a1c0d3b5d8a9b5f6bed4f2af6f6fe8",
+    "overlay/nxnative/dm/tools/patch_nso.py": "f9759ea0a802f6609a2a062ad3de0a6f8a9e5971c4ba6c9c55ccd9220174b09f"
+  },
+  "base_refs": {
+    "nxnative/dm/gfx/tools/shader_split.py": {
+      "state": "exact",
+      "digest": "46512fa8c484b3550d4d51085348e69d892f159d5392325ad589e893116d2897"
+    },
+    "nxnative/dm/tools/patch_nso.py": {
+      "state": "exact",
+      "digest": "de21228607c6ff5380c1ca0059851139cd5cf08cf05a6a149ca0a3d449e842f9"
+    }
+  },
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "Downloads build pack 生化危机6.zip, AI fix session 2026-12-02: jump-table window fix in the rewriter; compile-verified only",
+    "ingested_at": "2026-12-04T11:58:33"
+  },
+  "updates": [],
+  "verification": "compile-verified"
+}
