@@ -59,8 +59,11 @@ ingest / dry-run 工具链在 nx2android 主仓库（`phone_tools/gamespec_migra
 <!-- GAMES:BEGIN -->
 | title ID | 游戏 | 来源 | 适配版本 | 验证 | 档案/overlay | 反馈 |
 |---|---|---|---|---|---|---|
+| `01002C9022770000` | 英雄传说 空之轨迹 the 1st / Trails in the Sky 1st Chapter | #411 | 0.4.1@99c66f25 | verified | 10/16 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002C9022770000) |
 | `01002EF01A316000` | 土豆兄弟 / Brotato | AI fix session 2026-12-03: .hvp reader + raw neighbour rule in shader_split, touch history in hle_touch/hle_hid, window-origin present flip; tables regenerated from the player's 1.1.15.4 files | 0.4.1@7f7871ab | verified | 8/10 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002EF01A316000) |
 | `01006FE005B6E000` | 傲气雄鹰 / Sky Force Reloaded | #385 + on-device fix session 2026-12-02 (overlay re-based, rewriter cut for the deferred-callback SIGSEGV; 60 fps reported by the player) | 0.4.1@9838a1a8 | verified | 8/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006FE005B6E000) |
+| `0100B3F000BE2000` | 宝可梦铁拳DX / Pokkén Tournament DX | nx2arm#241 casefile (app 0.4.1-alpha06), AI fix session 2026-12-03: the overlay rewriter lookback cap 64->128 lets the port build all 8 stages; the env/driver/font repointing and the 14 captured shaders stay pack-local (no config change). | 0.4.1@7f7871ab | verified | 0/1 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100B3F000BE2000) |
+| `0100BDC00A664000` | 假面骑士巅峰乱斗 / KAMEN RIDER CLIMAX SCRAMBLE | nx2arm#242 casefile (app 0.4.1-alpha06), AI fix session 2026-12-03: null-check cut in the IL2CPP boot asset-loader completion step via the profile patches.py (3 rewriter cuts, verified in-game by the player), plus the run-time-captured GPU-skinning compute shader merged into the bundle. Supersedes the engine-file approach of nx2arm#230. | 0.4.1@7f7871ab | verified | 9/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100BDC00A664000) |
 | `0100FB701C48C000` | 鬼谷八荒 / Tale of Immortal | on-device fix session 2026-12-02 (config_write, serial lock) | 0.4.1@9838a1a8 | verified | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100FB701C48C000) |
 | `010018E011D92000` | 宝可梦 明亮珍珠 / Pokémon Shining Pearl | #680 | 0.4.1@99c66f25 | pending | 10/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010018E011D92000) |
 | `0100199023B2E000` | Atelier Ryza: Ever Darkness & the Secret Hideout DX | #421 | 0.4.1@99c66f25 | pending | 8/1 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100199023B2E000) |
@@ -69,7 +72,6 @@ ingest / dry-run 工具链在 nx2android 主仓库（`phone_tools/gamespec_migra
 | `010024B00F9D0000` | 泰拉瑞亚 / Terraria | 泰拉瑞亚010024B00F9D0000-gamespec | 0.4.1@c66455cb | pending | 0/1 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010024B00F9D0000) |
 | `0100276009872000` | ŌKAMI HD | #495 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100276009872000) |
 | `010029B018432000` | Ghost Trick: Phantom Detective | #496 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=010029B018432000) |
-| `01002C9022770000` | Trails in the Sky 1st Chapter | #411 | 0.4.1@99c66f25 | pending | 10/16 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002C9022770000) |
 | `01002CD00A51C000` | Baba Is You | #497 | 0.4.1@99c66f25 | pending | 8/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002CD00A51C000) |
 | `0100361007268000` | MotoGP 18 | #571 | 0.4.1@99c66f25 | pending | 10/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=0100361007268000) |
 | `01003E601E324000` | 勇者斗恶龙3 HD-2D 重制版 / DRAGON QUEST III HD-2D Remake | #690 | 0.4.1@99c66f25 | pending | 9/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01003E601E324000) |
