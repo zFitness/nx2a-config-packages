@@ -1,0 +1,38 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01000F1021FB0000",
+  "title": "DRAGON QUEST MONSTERS: The Withered World: host audio-device + clock fixes (builds, pending device run)",
+  "description": "Host takes over the SDK 21 audio-device entry (SetDeviceOutputVolumeAutoTuneModeEnabled, hle_audren.c) and nntimeStartup puts CLOCK_MONOTONIC back on the system tick (hle_time.c); uepak.py carried from the session. Fixed offline 2026-12-03, not yet proven on the device.",
+  "name_en": "DRAGON QUEST MONSTERS: The Withered World",
+  "name_zh": "勇者斗恶龙怪兽篇4",
+  "source": "gamespec",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-03T13:40:00",
+  "updated_at": "2026-12-04T11:58:33",
+  "files": {
+    "overlay/nxnative/dm/gfx/tools/uepak.py": "7a8a82c39bc4f96515b6bdc9945b10eda4db6360e1e63873d2dfa6680740c67a",
+    "overlay/nxnative/dm/host/hle_audren.c": "889a7711251ff56334ecef973ccb7c3fbd0ce8adceee0666ad63d82c28c95679",
+    "overlay/nxnative/dm/host/hle_time.c": "639cca487edfaf65a537c56e4bb3415b15d3010c686c70ad431b9ebc7185d677"
+  },
+  "base_refs": {
+    "nxnative/dm/gfx/tools/uepak.py": {
+      "state": "exact",
+      "digest": "a7b44afa3db9270ab61ad6003f3d7e5b322755fc9f4b16ce952a223ef85f8d46",
+      "note": "ported onto this phone's tree (the package was based on an earlier uepak.py); the tree's newer shader_layout/LZ4/archive-source code is kept"
+    },
+    "nxnative/dm/host/hle_audren.c": {
+      "state": "exact",
+      "digest": "2a213beb921503b6513dd0478161de18b601ba92c89b93ff6c9cfc097fead08d"
+    },
+    "nxnative/dm/host/hle_time.c": {
+      "state": "exact",
+      "digest": "f6b0a5d46f40a65ff8cc07c000fab92ce4187df45d5b1743e0842d077d4eb5eb"
+    }
+  },
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "Downloads build pack 勇者斗恶龙怪兽仙境4-config.zip (2026-12-03): the 0xe15/audren:u SIGABRT and the nntimeStartup clock fixes, offline-verified only",
+    "ingested_at": "2026-12-04T11:58:33"
+  },
+  "updates": []
+}
