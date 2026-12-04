@@ -1,0 +1,32 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01001E9023920000",
+  "title": "Trails in the Sky 1st Chapter (Asian release, v1.0.7): world geometry restored via adapted instance-culling patch",
+  "description": "Fixes the missing buildings/road signs of 하늘의 궤적 the 1st (01001E9023920000 1.0.7) by landing all three parts of the sibling's instance-culling SPIR-V patch on shader 43c2b838b11bc19c (cull_visibility + workgroup-shared culling array + pyramid level clamp) - an APPROVED A/B experiment with a one-command rollback (patches.py.two-part-backup); keeps the proven sibling memory layout (reserve 18.625 GB / alias 16 GB) This is the Asian/Korean release 01001E9023920000 (v1.0.7, build v1), a DIFFERENT dump from 01002C9022770000 (international v1.0.8) - the two have their own title IDs, builds and shader tables and are configured independently. No engine overlay: the fix lives entirely in the profile patches.py (plus its A/B rollback backup). Player confirmed in-game on 2026-12-04 (\"搞定了\").",
+  "name_en": "Trails in the Sky 1st Chapter (Asian release, v1.0.7)",
+  "name_zh": "英雄传说 空之轨迹 the 1st（亚洲版 1.0.7）",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-04T16:55:15",
+  "updated_at": "2026-12-05T06:23:16",
+  "files": {
+    "profile/01001E9023920000/android.tsv": "f1d806a94822912c0afc8445d15e6689b275c79d5b4ec7aae97860d27e056600",
+    "profile/01001E9023920000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
+    "profile/01001E9023920000/game.tsv": "3d31c3eed875e34a076a8105bd642d8ab65d61ee2824f3ca798555e7f25d7c4e",
+    "profile/01001E9023920000/patches.py": "fc3683da5dc8254af2d4ded3cbcb6f438b24e0c13bf1391c0d216e7164c65854",
+    "profile/01001E9023920000/patches.py.two-part-backup": "53ae373d63c1f22e1ca317efdddefb87ac20335ec153033b0f9bf4dbc46f2fc4",
+    "profile/01001E9023920000/pso_manifest.tsv": "32ac70bcbc4f535c3a2781f44697459832551ab51d948309e0b54e5a3fc94e4f",
+    "profile/01001E9023920000/shader_facts.tsv": "545efff615eff3dffb2d4dd0467d58a2858771bbdc4ff0ff061c2fc07571253c",
+    "profile/01001E9023920000/shader_map.tsv": "dbcbeb4125098aed5c604b2dadf4e6cb5b8f22720255f52f898692ee386fbe92",
+    "profile/01001E9023920000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
+    "profile/01001E9023920000/shader_pairs.tsv": "5be51bf5de6b500104d7f53cafa24ccbd661b2283887a2ba068f340ac833a433"
+  },
+  "base_refs": {},
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "Downloads build pack 空之轨迹1.zip, AI fix session 2026-12-04: the three-part instance-culling SPIR-V patch adapted to this build's shader 43c2b838b11bc19c; no overlay change",
+    "ingested_at": "2026-12-05T06:23:16"
+  },
+  "updates": [],
+  "verification": "verified"
+}

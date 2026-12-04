@@ -1,0 +1,6 @@
+# Written by porter for an experimental port: the game has not been brought up on Android
+status	experimental
+package	org.nx2a.t01001e9023920000
+orientation	landscape
+env	DM_VK_ZC_CHUNK_MB=1024
+env	DM_VK_UBWC=7
