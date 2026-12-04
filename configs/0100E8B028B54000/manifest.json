@@ -2,27 +2,27 @@
   "schema": "nx2a.config.v2",
   "game": "0100E8B028B54000",
   "title": "Trails in the Sky the 2nd (Korean release) plays on Android",
-  "description": "上游未合并 PR #649（OPEN）。本线代码树已有此游戏的档案：选此配置构建时，档案表按本包为准。",
+  "description": "上游未合并 PR #649（OPEN）。本线代码树已有此游戏的档案：选此配置构建时，档案表按本包为准。 2026-12-04: profile tables updated to the player working set (空之轨迹2.zip; shader_facts.tsv rebuilt to 9224 rows - split compute rows + hand fragment-output rows); the overlay from upstream-pr#649 is unchanged.",
   "source": "upstream-pr#649",
   "base_code_version": "0.4.1@99c66f25",
   "created_at": "2026-12-01T23:17:45",
-  "updated_at": "2026-12-01T23:17:45",
+  "updated_at": "2026-12-04T11:58:33",
   "files": {
-    "overlay/nxnative/dm/android/tools/shader_vk.py": "e7fdb61e8dcff9ac5d0f7418eaccb34399b1dee95776ad56b536e5349f5bb890",
-    "overlay/nxnative/dm/android/tools/spv_post.py": "2bafab570b048a69a24a7cbc92645950abfc23d606da19f9da8c3edf1b380548",
-    "overlay/nxnative/dm/gfx/nvn/hle_nvn.c": "907fbf0fe5363d4c02b509b9fa007779caee94d74c6cf64696bbd0559fc8bf56",
-    "overlay/nxnative/dm/tools/patch_nso.py": "75c1cd61a19a9d72b090218c6396a96841d9ff053b6cc6c123d3c48daaae8894",
     "profile/0100E8B028B54000/README.md": "6983d4a6e2f726a161be9082dee79233a010a02c0f68c4e9614aa294a23a64f2",
-    "profile/0100E8B028B54000/android.tsv": "450d0bb4cec85f8cfd395f04d4f779776756b9b211b119fd44b74726fee6fc98",
+    "profile/0100E8B028B54000/android.tsv": "936480a52933c56fc4648f6455a606757b73f712faa8f074e87bb6d97319825c",
     "profile/0100E8B028B54000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
-    "profile/0100E8B028B54000/game.tsv": "807fce57b9a399c463ae5c1ff67ab91eca404070a16d9e40e6ec824ec5fe69ed",
-    "profile/0100E8B028B54000/patches.py": "4f50a0706353d804025b02b7526aeef8a5efdb76da32af32c9d133969fd53e12",
+    "profile/0100E8B028B54000/game.tsv": "0df23d404d9ec6ce8853f641cc541fb35cacd5cf12d8a98e080542f8f9601e3d",
+    "profile/0100E8B028B54000/patches.py": "07a6f91fc188f1913e03b902d55ea0daa746dcb71358f4987310a48b8b8970a1",
     "profile/0100E8B028B54000/pso_manifest.tsv": "32ac70bcbc4f535c3a2781f44697459832551ab51d948309e0b54e5a3fc94e4f",
-    "profile/0100E8B028B54000/shader_facts.tsv": "00360098b3b32f8e3f3c0b9a26e56b8badbf0bda546a4b33b6d9218fd877ca1e",
+    "profile/0100E8B028B54000/shader_facts.tsv": "d46a2315d48802cc6cf53ffb08917df6f2a622832cb21958998ec0927219deef",
     "profile/0100E8B028B54000/shader_facts_manual.tsv": "685505b6a0d48abe4bdaf6cdeca4239c24f713a08761821bd8bc889f16919e15",
     "profile/0100E8B028B54000/shader_map.tsv": "1080c96323623dc651f791553c7d1c39f001f9e7beebadf163baec220d7120eb",
     "profile/0100E8B028B54000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
-    "profile/0100E8B028B54000/shader_pairs.tsv": "89b049d20492ac9a55b840c6009720bf7f48cbcf39715ff50ffae0774100cfd6"
+    "profile/0100E8B028B54000/shader_pairs.tsv": "89b049d20492ac9a55b840c6009720bf7f48cbcf39715ff50ffae0774100cfd6",
+    "overlay/nxnative/dm/android/tools/shader_vk.py": "e7fdb61e8dcff9ac5d0f7418eaccb34399b1dee95776ad56b536e5349f5bb890",
+    "overlay/nxnative/dm/android/tools/spv_post.py": "2bafab570b048a69a24a7cbc92645950abfc23d606da19f9da8c3edf1b380548",
+    "overlay/nxnative/dm/gfx/nvn/hle_nvn.c": "907fbf0fe5363d4c02b509b9fa007779caee94d74c6cf64696bbd0559fc8bf56",
+    "overlay/nxnative/dm/tools/patch_nso.py": "75c1cd61a19a9d72b090218c6396a96841d9ff053b6cc6c123d3c48daaae8894"
   },
   "base_refs": {
     "nxnative/dm/android/tools/shader_vk.py": {
@@ -43,10 +43,16 @@
     }
   },
   "name_en": "Trails in the Sky the 2nd",
-  "name_zh": "",
+  "name_zh": "英雄传说 空之轨迹 the 2nd",
   "provenance": {
     "kind": "upstream-pr",
     "detail": "#649",
     "ingested_at": "2026-12-02T08:05:22"
-  }
+  },
+  "updates": [
+    {
+      "detail": "Downloads build pack 空之轨迹2.zip: the player's working profile tables (android.tsv, game.tsv, patches.py, shader_facts.tsv)",
+      "at": "2026-12-04T11:58:33"
+    }
+  ]
 }

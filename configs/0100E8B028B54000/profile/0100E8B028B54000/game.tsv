@@ -1,10 +1,8 @@
-# Trails in the Sky the 2nd (Korean release, 0100E8B028B54000), update 1.0.3a (v196608), SDK 21, NVN, CRIWARE sound; Nihon Falcom's engine.
-# The Korean release of the game the 1st Chapter's profile (PR #411) shares the engine and the shader file with: the same instance culling compute shader, this game's own ids.
-# The memory keys are the survey's (dm/games/profile_guess.py), unchanged: the game runs with them.
-# The update NSP of this release carries no [v<N>] tag in its name, so the number above is the release's own update series (1.0.3 -> 3 x 65536), to be confirmed
-# against the update NCA's header (the number of a regional release's update is its own, not the international one's).
-# See android.tsv for what was tested.
+# Game profile of Trails in the Sky the 2nd (Korean release) (Switch, update 1.0.3a = v1). Plays on Android (the android.tsv beside this file says how and where)
 # Format: see dm/games/README.md
+# Nihon Falcom's engine (the Trails in the Sky 1st Chapter remake's), SDK 21, NVN; update 1.0.3a (the update NSP of this release carries no [v<N>] tag in its name, so the
+# survey's placeholder v1 stands for its version number). The Korean release of the game the Asia profile (dm/games/01007A2027548000) covers: the same engine and the same
+# shader file (asset/nx/shader/instance_cull.nvn), its own build IDs and its own shader tables.
 
 # ---- Identity ----
 title_id	0100E8B028B54000
@@ -12,14 +10,15 @@ program_id	0100E8B028B54000
 
 # ---- App ----
 # Game name: only a label for profile listings and the Mac window title; the iOS app name is the game name in the base NSP, and the bundle ID comes from the base game title ID (build_ipa.sh / NSP script)
+# The name here is the English one (the base NSP of this release is the Korean one, whose control data names it 하늘의 궤적 the 2nd), with the release it is, as the other regional profiles do
 name	Trails in the Sky the 2nd (Korean release)
 ipa	The2nd.ipa
 app_category	public.app-category.games
 
 # ---- Versions ----
-build	v196608	1.0.3a	main=7e1de35bfa52f4a89320ed2eb9c09948	subsdk0=fc537f0b21c880e89d6f247d22a150ca	sdk=148394139d9d26ca8afd5c9ba5d30601
-package	v196608
-shader_versions	v196608
+build	v1	1.0.3a	main=7e1de35bfa52f4a89320ed2eb9c09948	subsdk0=fc537f0b21c880e89d6f247d22a150ca	sdk=148394139d9d26ca8afd5c9ba5d30601
+package	v1
+shader_versions	v1
 
 # ---- Files ----
 # every module main imports from

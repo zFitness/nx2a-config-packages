@@ -1,7 +1,7 @@
 # Trails in the Sky the 2nd (0100E8B028B54000): the patch of the instance culling compute shader.
-# The patch works on the translated shader's SPIR-V words (dm/android/tools/spv_post.py, the binary path), so it needs no spirv-dis / spirv-as / spirv-val.
-# The 1st Chapter's profile (PR #411) patches the same shader in its own build's ids; the ids here are this game's own (the translator numbered them
-# differently), so every site is found by its structure, not by a number.
+# The patch works on the translated shader's SPIR-V words (dm/android/tools/spv_post.py), so it needs no spirv-dis / spirv-as / spirv-val (the phone has none).
+# Upstream's reference: PR #411 (the 1st Chapter, the same engine and the same shader file) patches the same things in its own build's ids; the ids here are this
+# game's own (the translator numbered them differently), so every site is found by its structure, not by a number.
 import spv_post
 
 OP_STORE, OP_LOAD, OP_IEQUAL, OP_INOT_EQUAL, OP_SELECT, OP_VARIABLE, OP_CONSTANT, OP_CONSTFALSE, OP_TYPEPOINTER = 62, 61, 170, 171, 169, 59, 43, 42, 32
@@ -15,7 +15,7 @@ NOT_VALUE = {OP_NAME, OP_MEMBERNAME, OP_ENTRYPOINT, OP_EXECMODE, OP_DECORATE, OP
 
 
 def _producer_type(m, idx):
-    """the result type of the instruction that computes idx: every value instruction's operand 2 is its result id, operand 1 its result type (the text patch
+    """the result type of the instruction that computes idx: every value instruction's operand 2 is its result id, operand 1 its result type (upstream's text patch
     knew the type from the disassembly's names; here it comes from the module)"""
     ts = {m.args(i)[0] for i in range(len(m.code)) if m.op(i) not in NOT_VALUE and len(m.args(i)) >= 2 and m.args(i)[1] == idx}
     if len(ts) != 1: raise ValueError(f'cull_private_memory: the index of a shared-array access has {len(ts)} candidate types, one expected')
@@ -93,7 +93,7 @@ def cull_visibility(m):
     instanced scenery (the field tiles, the cliff walls, the shore, the grass, the furniture) was never rasterised and the empty G-buffer showed through as one
     flat grey. The store now zeroes the visibility only for an instance whose loops ran and found no visible texel; an instance that found one keeps it, and one
     the shader does not test keeps it too.
-    The state the patch keeps (the 1st Chapter's %fixv): 0 the loops were not run, 2 they ran and no texel passed yet, 1 a texel passed.
+    The state the patch keeps (upstream's %fixv): 0 the loops were not run, 2 they ran and no texel passed yet, 1 a texel passed.
     The sites are found by their structure: the occlusion comparison (the fetched depth against the object's nearest depth), the state variable it feeds, the
     bool it is stored in, the visibility variable the store after the loops zeroes, and the skip check that reads it."""
     ptr, var, const = _pointer_types(m), _variables(m), _constants(m)
@@ -167,7 +167,7 @@ def cull_visibility(m):
 @spv_post.binary
 def cull_pyramid_read(m):
     """The occlusion test's comparison of the object's nearest depth with the depth the pyramid holds: an ordered comparison fails on a NaN, and the object is
-    culled for those frames. The comparison becomes unordered, so a NaN depth counts as visible (the 1st Chapter's cull_pyramid_read, PR #411). The read itself is left
+    culled for those frames. The comparison becomes unordered, so a NaN depth counts as visible (upstream PR #411's cull_pyramid_read). The read itself is left
     as it is: the shader clamps its own coordinates, and the device this game runs on gave no error for it."""
     cmps = [i for i in m.find(OP_FORD_GE) if i == _occlusion_comparison(m)]
     if len(cmps) != 1: raise ValueError(f'cull_pyramid_read: {len(cmps)} ordered comparisons, one expected')
@@ -180,11 +180,11 @@ def cull_private_memory(m):
     """The translated shader keeps each invocation's scratch in a workgroup-shared array of 11,264 uints (1,024 invocations x 11 words = 45,056 bytes), and every access is
     OpAccessChain <ptr workgroup uint> <array> <idx> with idx = invocation * 11 + word (the disassembly's every site is ((invocation * 44 + c) >> 2)). An Adreno has 32 KB of
     workgroup memory (the Switch: 48 KB) and what lies past it is corrupted: where a dispatch has more than about 740 instances, the far tiles' slice lies in the range past
-    32 KB, the occlusion loops there read and write corrupt words, and the farthest terrain band stays culled (the 1st Chapter's cull_private_memory, PR #411; Eden's pull request
+    32 KB, the occlusion loops there read and write corrupt words, and the farthest terrain band stays culled (upstream PR #411's cull_private_memory; Eden's pull request
     4587 names the cause). The array becomes a Private array of 16 uints declared beside the workgroup one, indexed by the old index modulo 11: the invocation's own slice,
     in the invocation's private storage, with the same per-invocation semantics and no 32 KB workgroup use at all.
     The sites are found by their structure, not by an id: the one Workgroup variable whose type points at an OpTypeArray of 11,264 uints, the AccessChains with one index into
-    it, and (the 1st Chapter's own guard) a refusal when the array is used in any other way than the declaration, the accesses and the module's metadata."""
+    it, and (upstream's own guard) a refusal when the array is used in any other way than the declaration, the accesses and the module's metadata."""
     ptr, var, consts = _pointer_types(m), _variables(m), _constants(m)
     # the shared array: the one Workgroup variable whose type points at an OpTypeArray of 11,264 uints (45,056 bytes)
     cands = []
@@ -200,7 +200,7 @@ def cull_private_memory(m):
     sites = m.find(OP_ACCESS_CHAIN, lambda a: len(a) >= 4 and a[2] == arr)
     if not sites or any(len(m.args(i)) != 4 for i in sites):
         raise ValueError(f'cull_private_memory: {len(sites)} sites of the shared array, and every one one indexed, both expected')
-    # the 1st Chapter's guard: the array must be used in no other way than its declaration, its accesses and the module's metadata
+    # upstream's guard: the array must be used in no other way than its declaration, its accesses and the module's metadata
     uses = [i for i in range(len(m.code)) if arr in m.args(i)]
     decl = m.find(OP_VARIABLE, lambda a: len(a) >= 2 and a[1] == arr)
     meta = {OP_NAME, OP_MEMBERNAME, OP_ENTRYPOINT, OP_EXECMODE, OP_DECORATE, OP_DECORATEID, OP_DECORATESTR, OP_MEMBERDECORATESTR}
