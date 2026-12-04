@@ -104,8 +104,9 @@
   "name_en": "Trails in the Sky 1st Chapter",
   "name_zh": "英雄传说 空之轨迹 the 1st",
   "provenance": {
-    "kind": "upstream-pr",
-    "detail": "#411",
+    "kind": "gamespec",
+    "detail": "nx2arm#240 casefile: the player's v2 profile set for update 1.0.8 (nx2arm-profiles-trails1st-1.0.8-v2.zip); the overlay is unchanged from upstream PR #411",
+    "url": "https://github.com/zFitness/nx2arm/issues/240",
     "ingested_at": "2026-12-02T08:05:21"
   },
   "updates": [
