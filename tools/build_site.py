@@ -31,10 +31,18 @@ def clean_description(text: str) -> str:
     return ''.join(kept).strip()
 
 
+def issue_label(url: str) -> str:
+    """https://github.com/zFitness/nx2arm/issues/242 -> nx2arm#242 (falls back to the bare URL)."""
+    m = re.match(r'https?://github\.com/[^/]+/([^/]+)/issues/(\d+)', url or '')
+    return f'{m.group(1)}#{m.group(2)}' if m else (url or '')
+
+
 def source_of(man: dict) -> dict:
-    """manifest 的 provenance → 站点用的结构化来源：用户修复上传，或可点击的 PR 链接。"""
+    """manifest 的 provenance → 站点用的结构化来源：用户修复上传，或可点击的 PR / issue 链接。"""
     prov = man.get('provenance') or {}
     kind, detail = prov.get('kind', ''), (prov.get('detail') or '')
+    if prov.get('url'):
+        return {'kind': 'issue', 'label': issue_label(prov['url']), 'url': prov['url']}
     if kind == 'upstream-pr':
         n = detail.lstrip('#')
         return {'kind': 'pr', 'label': f'PR #{n}', 'url': UPSTREAM_PULL + n}

@@ -111,7 +111,8 @@
   "updates": [
     {
       "detail": "nx2arm#240 casefile: the player's profile set for update 1.0.8 (nx2arm-profiles-trails1st-1.0.8-v2.zip), tables regenerated from the player's 1.0.8 files",
-      "at": "2026-12-04T11:48:39"
+      "at": "2026-12-04T11:48:39",
+      "url": "https://github.com/zFitness/nx2arm/issues/240"
     }
   ],
   "verification": "verified"

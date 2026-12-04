@@ -43,6 +43,8 @@ def main():
         man = json.loads(man_path.read_text(encoding='utf-8'))
         prov = man.get('provenance', {})
         source = prov.get('detail') or man.get('source', '')
+        if prov.get('url'):   # 来源带链接（如玩家的 nx2arm casefile issue）：来源列整段变链接
+            source = f'[{source}]({prov["url"]})'
         status = man.get('verification', 'pending')
         files = man.get('files', {})
         n_profile = sum(1 for k in files if k.startswith('profile/'))

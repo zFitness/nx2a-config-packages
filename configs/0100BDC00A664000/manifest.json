@@ -24,7 +24,8 @@
   "provenance": {
     "kind": "ai-fix",
     "detail": "nx2arm#242 casefile (app 0.4.1-alpha06), AI fix session 2026-12-03: null-check cut in the IL2CPP boot asset-loader completion step via the profile patches.py (3 rewriter cuts, verified in-game by the player), plus the run-time-captured GPU-skinning compute shader merged into the bundle. Supersedes the engine-file approach of nx2arm#230.",
-    "ingested_at": "2026-12-04T11:48:39"
+    "ingested_at": "2026-12-04T11:48:39",
+    "url": "https://github.com/zFitness/nx2arm/issues/242"
   },
   "updates": [],
   "verification": "verified"

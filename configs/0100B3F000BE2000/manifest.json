@@ -21,7 +21,8 @@
   "provenance": {
     "kind": "ai-fix",
     "detail": "nx2arm#241 casefile (app 0.4.1-alpha06), AI fix session 2026-12-03: the overlay rewriter lookback cap 64->128 lets the port build all 8 stages; the env/driver/font repointing and the 14 captured shaders stay pack-local (no config change).",
-    "ingested_at": "2026-12-04T11:48:39"
+    "ingested_at": "2026-12-04T11:48:39",
+    "url": "https://github.com/zFitness/nx2arm/issues/241"
   },
   "updates": [],
   "verification": "verified"

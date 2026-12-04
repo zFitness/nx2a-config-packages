@@ -164,7 +164,7 @@ function el(tag, cls, text) {
 }
 
 function sourceEl(src) {
-  if (src && src.kind === 'pr' && src.url) {
+  if (src && src.url) {   // 'pr' and 'issue' sources both carry a clickable url
     const a = el('a', 'srclink', src.label + ' ↗');
     a.href = src.url; a.target = '_blank'; a.rel = 'noopener';
     return a;
