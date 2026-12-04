@@ -1,9 +1,10 @@
 # 配置索引 / Config index
 
-共 19 个配置（自动生成：`python3 tools/build_index.py`，请勿手改）。
+共 20 个配置（自动生成：`python3 tools/build_index.py`，请勿手改）。
 
 | title ID | 游戏 | 来源 | 适配版本 | 验证 | 档案/overlay | 反馈 |
 |---|---|---|---|---|---|---|
+| `01001E9023920000` | 英雄传说 空之轨迹 the 1st（亚洲版 1.0.7） / Trails in the Sky 1st Chapter (Asian release, v1.0.7) | Downloads build pack 空之轨迹1.zip, AI fix session 2026-12-04: the three-part instance-culling SPIR-V patch adapted to this build's shader 43c2b838b11bc19c; no overlay change | 0.4.1@7f7871ab | verified | 10/0 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01001E9023920000) |
 | `01002C9022770000` | 英雄传说 空之轨迹 the 1st / Trails in the Sky 1st Chapter | [nx2arm#240 casefile: the player's v2 profile set for update 1.0.8 (nx2arm-profiles-trails1st-1.0.8-v2.zip); the overlay is unchanged from upstream PR #411](https://github.com/zFitness/nx2arm/issues/240) | 0.4.1@99c66f25 | verified | 10/16 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002C9022770000) |
 | `01002EF01A316000` | 土豆兄弟 / Brotato | AI fix session 2026-12-03: .hvp reader + raw neighbour rule in shader_split, touch history in hle_touch/hle_hid, window-origin present flip; tables regenerated from the player's 1.1.15.4 files | 0.4.1@7f7871ab | verified | 8/10 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01002EF01A316000) |
 | `01006FE005B6E000` | 傲气雄鹰 / Sky Force Reloaded | #385 + on-device fix session 2026-12-02 (overlay re-based, rewriter cut for the deferred-callback SIGSEGV; 60 fps reported by the player) | 0.4.1@9838a1a8 | verified | 8/4 | [issue](https://github.com/zFitness/nx2a-config-packages/issues?q=01006FE005B6E000) |
