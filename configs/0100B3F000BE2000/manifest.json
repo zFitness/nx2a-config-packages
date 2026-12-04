@@ -1,0 +1,28 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100B3F000BE2000",
+  "title": "POKKÉN TOURNAMENT DX builds again (rewriter lookback cap 64->128)",
+  "description": "Fixes POKKÉN TOURNAMENT DX imported pack: repoints env.txt Turnip driver + shared font to this app, merges 14 captured run-time shaders into the bundle (pack-local, no engine change)",
+  "name_en": "Pokkén Tournament DX",
+  "name_zh": "宝可梦铁拳DX",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-03T12:51:08",
+  "updated_at": "2026-12-04T11:48:39",
+  "files": {
+    "overlay/nxnative/dm/tools/patch_nso.py": "33ba05daabc366afa10077626a1a5afe93f4a023c887cb2c6881b8b158e73aed"
+  },
+  "base_refs": {
+    "nxnative/dm/tools/patch_nso.py": {
+      "state": "exact",
+      "digest": "de21228607c6ff5380c1ca0059851139cd5cf08cf05a6a149ca0a3d449e842f9"
+    }
+  },
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "nx2arm#241 casefile (app 0.4.1-alpha06), AI fix session 2026-12-03: the overlay rewriter lookback cap 64->128 lets the port build all 8 stages; the env/driver/font repointing and the 14 captured shaders stay pack-local (no config change).",
+    "ingested_at": "2026-12-04T11:48:39"
+  },
+  "updates": [],
+  "verification": "verified"
+}
