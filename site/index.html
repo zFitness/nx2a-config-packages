@@ -225,14 +225,8 @@ function card(g) {
   const btns = el('div', 'btns');
   const dl = el('a', 'dl', t('download')); dl.href = g.download;
   dl.addEventListener('click', e => { e.preventDefault(); openDl(g); });
-  btns.appendChild(dl);
-  if (g.source && g.source.url) {   // the casefile issue / source PR, one click away
-    const src = el('a', 'fb', g.source.label + ' ↗');
-    src.href = g.source.url; src.target = '_blank'; src.rel = 'noopener';
-    btns.appendChild(src);
-  }
   const fb = el('a', 'fb', t('feedback')); fb.href = g.issue; fb.target = '_blank'; fb.rel = 'noopener';
-  btns.appendChild(fb);
+  btns.append(dl, fb);
   row.appendChild(btns);
   c.appendChild(row);
   return c;
