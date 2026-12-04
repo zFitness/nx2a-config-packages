@@ -2,21 +2,35 @@
   "schema": "nx2a.config.v2",
   "game": "0100A83022A22000",
   "title": "Absolum on Android (experimental)",
-  "description": "上游未合并 PR #500（CLOSED）。",
+  "description": "上游未合并 PR #500（CLOSED）。 2026-12-04: build-ID verification now tolerates an absent module and filters derived modules (overlay build_ipa_from_nsp.py, for the v1.0.0+1.23 dump whose subsdk2 is missing), plus the session's game.tsv and patches.py (nx2arm player pack 绝对魔权1.23-0100A83022A22000-config.zip).",
   "source": "upstream-pr#500",
   "base_code_version": "0.4.1@99c66f25",
   "created_at": "2026-12-01T23:17:47",
-  "updated_at": "2026-12-01T23:17:47",
+  "updated_at": "2026-12-04T11:58:33",
   "files": {
     "profile/0100A83022A22000/README.md": "833d2644f73795af9a84048f87b0ec6040973f3e6f36726875e30a21bb3d7374",
-    "profile/0100A83022A22000/android.tsv": "0083e576c89806c357897ee31109b3002a246d2e13a18f92369e10a846a8e5d2"
+    "profile/0100A83022A22000/android.tsv": "0083e576c89806c357897ee31109b3002a246d2e13a18f92369e10a846a8e5d2",
+    "profile/0100A83022A22000/game.tsv": "d23ae2329a7732c33a44213120e823695d267d0413b705b3957d0fdb83811c09",
+    "profile/0100A83022A22000/patches.py": "6a87a61e4538c64d45d0d9aa735d89bd4a9a612013d9583a2d2acb9121c8c639",
+    "overlay/nxnative/scripts/build_ipa_from_nsp.py": "33136efa57b666d86222fae5a7d444dca61dfc03928ab7d35e59d612d8790e31"
   },
-  "base_refs": {},
+  "base_refs": {
+    "nxnative/scripts/build_ipa_from_nsp.py": {
+      "state": "exact",
+      "digest": "2a81db240d247a1afd174e4449c9e462379173091909ab91efdb7128875553e1"
+    }
+  },
   "name_en": "Absolum",
-  "name_zh": "",
+  "name_zh": "绝对魔权",
   "provenance": {
     "kind": "upstream-pr",
     "detail": "#500",
     "ingested_at": "2026-12-02T08:05:21"
-  }
+  },
+  "updates": [
+    {
+      "detail": "nx2arm player pack 绝对魔权1.23-0100A83022A22000-config.zip: build-ID tolerance in build_ipa_from_nsp.py + game.tsv + patches.py; first device run reaches nnMain, address-region cut fix waits for the next launch",
+      "at": "2026-12-04T11:58:33"
+    }
+  ]
 }
