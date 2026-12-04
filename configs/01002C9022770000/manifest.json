@@ -2,7 +2,7 @@
   "schema": "nx2a.config.v2",
   "game": "01002C9022770000",
   "title": "Trails in the Sky 1st Chapter on Android and 60 fps on the AYN Odin 3",
-  "description": "上游未合并 PR #411（OPEN）。porter/front 以三方合并并入本线自有文件：front_android.c（冲突，未携带）；pipeline.py（冲突，未携带）。有冲突未携带，手工移植材料见 porting-notes/。 2026-12-03: profile tables updated to the player v2 set for update 1.0.8 (nx2arm#240); the overlay from upstream-pr#411 is unchanged.",
+  "description": "上游未合并 PR #411（OPEN）。porter/front 以三方合并并入本线自有文件：front_android.c（冲突，未携带）；pipeline.py（冲突，未携带）。有冲突未携带，手工移植材料见 porting-notes/。 2026-12-03: profile tables updated to the player v2 set for update 1.0.8 (nx2arm#240); the overlay from upstream-pr#411 is unchanged. This is the INTERNATIONAL v1.0.8 dump (title ID 01002C9022770000); the Asian v1.0.7 release is a separate config under 01001E9023920000.",
   "source": "upstream-pr#411",
   "base_code_version": "0.4.1@99c66f25",
   "created_at": "2026-12-01T23:17:51",
