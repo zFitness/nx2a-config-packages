@@ -1,0 +1,33 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01001B300B9BE000",
+  "title": "Diablo III: gamespec pack - the d3cpk container reader and the shader split for this title, plus its profile tables",
+  "description": "",
+  "name_en": "Diablo III: Eternal Collection",
+  "name_zh": "暗黑破坏神3",
+  "source": "gamespec",
+  "base_code_version": "0.4.1",
+  "created_at": "2026-12-02T10:42:57",
+  "updated_at": "2026-12-05T00:19:34",
+  "files": {
+    "profile/01001B300B9BE000/README.md": "dc8be2ecc781df086edbe7225d550c0f6bdf6116f6fac7cc500b157514fb0305",
+    "profile/01001B300B9BE000/android.tsv": "c89a393d00c1271f5a478e15188567954e41aefdf958eb2e95ed159e730adeaa",
+    "overlay/nxnative/dm/gfx/tools/d3cpk.py": "27d2dd98ea5b1304cf7f6941c9865377d81cae0ab150bb6569a0613894c82b7c",
+    "overlay/nxnative/dm/gfx/tools/shader_split.py": "426a8f508a06975c69f4e585c06234881dc02c6f504b52fa1af3a111491eb134"
+  },
+  "base_refs": {
+    "nxnative/dm/gfx/tools/d3cpk.py": {
+      "state": "unknown",
+      "digest": ""
+    },
+    "nxnative/dm/gfx/tools/shader_split.py": {
+      "state": "exact",
+      "digest": "785200d0c04332eca950549ee514d77375ef6d378031e1c2145cf44bb65a0391"
+    }
+  },
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "Community gamespec pack (source gamespec, title 导入 2026-12-02): d3cpk.py (new file, base state unknown) and a shader_split.py overlay whose base digest matches none of this repo's pinned trees - the overlay set is carried as it is; carried in the community bundle 构建包直接可以导入使用 (2026-12-05)",
+    "ingested_at": "2026-12-05T04:20:00"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01006C300E9F0000",
+  "title": "Dragon Quest XI S: migrated porter overlay (phone_port.py, pipeline.py)",
+  "description": "",
+  "name_en": "Dragon Quest XI S",
+  "name_zh": "勇者斗恶龙11S",
+  "source": "migrate",
+  "base_code_version": "0.4.1",
+  "created_at": "2026-12-02T10:41:37",
+  "updated_at": "2026-12-05T00:18:15",
+  "files": {
+    "overlay/porter/phone_port.py": "770594defc24563320feaf37cd6ca2c9007ce88611734c1db4379d4278f4c974",
+    "overlay/porter/pipeline.py": "659fbe0b8855066f092c1a8dc6dd44b3af976b86fd6496818a4658ab2c6d2b8a"
+  },
+  "base_refs": {
+    "porter/phone_port.py": {
+      "state": "exact",
+      "digest": "fa1d1f9619dc15c2864139cd63449b84a6e13403f547c676d3369d4cf4cd7c5d"
+    },
+    "porter/pipeline.py": {
+      "state": "exact",
+      "digest": "b719594e3a9b4bf508a91fdc3178fc66b9ec0f82e5b711b102ba36054f02bc6f"
+    }
+  },
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "Migrated from the player's previous app installation (source migrate, title 迁移 2026-12-02): two porter overlays whose base digests match none of this repo's pinned trees - carried as it is; carried in the community bundle 构建包直接可以导入使用 (2026-12-05)",
+    "ingested_at": "2026-12-05T04:20:00"
+  }
+}

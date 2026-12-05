@@ -1,0 +1,26 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01007B5017A12000",
+  "title": "Sifu: rewrite-stage stop fixed by materialising an exclusive-window adr/adrp (patch_nso.py overlay)",
+  "description": "Fixes the Sifu build stopping at the rewrite stage: an adr/adrp inside an exclusive window is materialised instead of copied (patch_nso.py)",
+  "name_en": "Sifu",
+  "name_zh": "师父",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-02T14:04:56",
+  "updated_at": "2026-12-05T00:16:32",
+  "files": {
+    "overlay/nxnative/dm/tools/patch_nso.py": "d7fe5ce904155367246f41ad324239e19a0558359e67566135b69d8bfa028cca"
+  },
+  "base_refs": {
+    "nxnative/dm/tools/patch_nso.py": {
+      "state": "exact",
+      "digest": "de21228607c6ff5380c1ca0059851139cd5cf08cf05a6a149ca0a3d449e842f9"
+    }
+  },
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "AI fix session (source ai-fix): the Sifu build stopped at the rewrite stage - an adr/adrp inside an exclusive window is materialised instead of copied; carried in the community bundle 构建包直接可以导入使用 (2026-12-05)",
+    "ingested_at": "2026-12-05T04:20:00"
+  }
+}

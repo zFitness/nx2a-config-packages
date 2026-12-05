@@ -1,0 +1,28 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100A83022A22000",
+  "title": "Absolum (v1.0.0 + update 1.23): build-ID verification fixed - an absent module is tolerated, derived modules are filtered, this build is registered",
+  "description": "Fixes build-ID verification for Absolum v1.0.0+update 1.23 (v393216): tolerate an absent module, filter derived modules, register this build",
+  "name_en": "Absolum",
+  "name_zh": "绝对魔权",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-03T16:41:21",
+  "updated_at": "2026-12-03T17:24:32",
+  "files": {
+    "profile/0100A83022A22000/game.tsv": "d23ae2329a7732c33a44213120e823695d267d0413b705b3957d0fdb83811c09",
+    "profile/0100A83022A22000/patches.py": "6a87a61e4538c64d45d0d9aa735d89bd4a9a612013d9583a2d2acb9121c8c639",
+    "overlay/nxnative/scripts/build_ipa_from_nsp.py": "33136efa57b666d86222fae5a7d444dca61dfc03928ab7d35e59d612d8790e31"
+  },
+  "base_refs": {
+    "nxnative/scripts/build_ipa_from_nsp.py": {
+      "state": "exact",
+      "digest": "2a81db240d247a1afd174e4449c9e462379173091909ab91efdb7128875553e1"
+    }
+  },
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "AI fix session (source ai-fix): build-ID verification for Absolum v1.0.0+update 1.23 (v393216); carried in the community bundle 构建包直接可以导入使用 (2026-12-05)",
+    "ingested_at": "2026-12-05T04:20:00"
+  }
+}

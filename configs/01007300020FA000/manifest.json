@@ -1,0 +1,26 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01007300020FA000",
+  "title": "Astral Chain: migrated patch_nso overlay",
+  "description": "",
+  "name_en": "Astral Chain",
+  "name_zh": "异界锁链",
+  "source": "migrate",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-02T10:41:37",
+  "updated_at": "2026-12-05T00:15:03",
+  "files": {
+    "overlay/nxnative/dm/tools/patch_nso.py": "8f5360b584e9bb9cd95365cda5c2951b0c25c3fcb75302bc5db7926558cc2eb1"
+  },
+  "base_refs": {
+    "nxnative/dm/tools/patch_nso.py": {
+      "state": "exact",
+      "digest": "de21228607c6ff5380c1ca0059851139cd5cf08cf05a6a149ca0a3d449e842f9"
+    }
+  },
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "Migrated from the player's previous app installation (source migrate, title 迁移 2026-12-02): a patch_nso.py overlay only, base_refs exact against the frozen trunk 7f7871ab; carried in the community bundle 构建包直接可以导入使用 (2026-12-05)",
+    "ingested_at": "2026-12-05T04:20:00"
+  }
+}

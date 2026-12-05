@@ -1,0 +1,290 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100277011F1A000",
+  "title": "Super Mario Bros. 35 time-claim fix",
+  "description": "Fixes the nn::time::ClaimPeriodicBenefitWithUserSystemClock boot abort for Super Mario Bros. 35 (0100277011F1A000)",
+  "name_en": "Super Mario Bros. 35",
+  "name_zh": "超级马里奥35",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-04T15:31:50",
+  "updated_at": "2026-12-04T22:06:24",
+  "files": {
+    "profile/0100277011F1A000/android.tsv": "d74b6a944a51bb2331b57594bdc6441efb112a4df516b2a95b02f4750542f3ed",
+    "profile/0100277011F1A000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
+    "profile/0100277011F1A000/game.tsv": "edf4e00a7e8321b64695b7cb7caeac2b568baab6c126a39c0e6b721eb9f6f9a5",
+    "profile/0100277011F1A000/pso_manifest.tsv": "32ac70bcbc4f535c3a2781f44697459832551ab51d948309e0b54e5a3fc94e4f",
+    "profile/0100277011F1A000/shader_facts.tsv": "75dec3ea03abde8f9b9f7d37fd69d7ab8207aeb54685d40a618cc380a245a112",
+    "profile/0100277011F1A000/shader_map.tsv": "4b8b7e2cf1bc4d80676e9a6fcb1759643c79e5a5ded72cfa9a492802eaf46ac3",
+    "profile/0100277011F1A000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
+    "profile/0100277011F1A000/shader_pairs.tsv": "4a9538d5989f3cbd3aa6c393fed5835f20671ddb9ee300e9902277a6a10ffd13",
+    "overlay/nxnative/dm/android/gfx_vk.h": "57c2d7f2f195bd9c322a3a912d4e5283821b45cee3a6b8080f30eaf735a1a805",
+    "overlay/nxnative/dm/android/gfx_vk_core.c": "0c749097a97a7c779df60713099fd468aa72a12b5f2382765323ff456fc16531",
+    "overlay/nxnative/dm/android/gfx_vk_dq.c": "451a8296992c58743095c894fd0a58f724c9801b9622e6b12a962dd9cf6e6929",
+    "overlay/nxnative/dm/android/gfx_vk_exec_descriptors.inc": "c27c912b00e0ad472ec5b864fa0755c86ad52c0064f1349c90d9d485744981e7",
+    "overlay/nxnative/dm/android/gfx_vk_exec_draws.inc": "74b666e482c262fb6f91591f0b54c2c2dac2df843c42a70f2913963141ed67e7",
+    "overlay/nxnative/dm/android/gfx_vk_exec_passes.inc": "c7a57174217373d781d32bc5cec790cea3ac00376987a11054f3f7b019c11ed1",
+    "overlay/nxnative/dm/android/gfx_vk_exec_pipelines.inc": "b536a85351aa8fbee8ee531b96f597c43720a4c4929156e953a81e933f3af236",
+    "overlay/nxnative/dm/android/gfx_vk_exec_render_cond.inc": "584a8123e3582bf1f36285d3187b8159a72debab61a50133fcbffd3fc7dc869a",
+    "overlay/nxnative/dm/android/gfx_vk_exec_state.inc": "78a863a8f3e8220a0e8e8728206774e1dda8246c7460e5a33d7a32ac5b8d0891",
+    "overlay/nxnative/dm/android/gfx_vk_exec_walker.inc": "cdd7e3a59418996ad0fa6018b4fbe6af3c7429a7bddab5adde13f2997ba03db5",
+    "overlay/nxnative/dm/android/gfx_vk_exec_xfb.inc": "ad2a51f881a5cdcac7b4e0ae90932d777bf2164dc88bc2414ada70655f836ceb",
+    "overlay/nxnative/dm/android/gfx_vk_occlusion.inc": "949dc6b80bac827792ea684d2fd3057b4931296305f211f44289084d8d611821",
+    "overlay/nxnative/dm/android/gfx_vk_present.c": "cbb51d3d1d7b899e45f88f98f9bb88d2d0eeb1d6cce5b5fc6c7d734a75a29270",
+    "overlay/nxnative/dm/android/gfx_vk_shader.c": "d3b6a41e413e56ec91ad67b2a533c886579fb52c7ade5972fdb2a6aa05f05daf",
+    "overlay/nxnative/dm/android/gfx_vk_subgroup.c": "8f52386a132ffb08bf38076e086fc42f5becd488722061e43a661bf4c2426c6a",
+    "overlay/nxnative/dm/android/gfx_vk_tex.c": "350c4f09eddf3a88516700bdea5d5760fb586c12e181662b24712680407c367f",
+    "overlay/nxnative/dm/android/movie_avc.c": "7cfe98cbc46f78e7a9df600f989d3fc51e61dd6d563b94d63c613ed6388dfb39",
+    "overlay/nxnative/dm/android/perf_android.c": "68fdf0d0bb09d56b2059881016b4fd0ba56c921d3a45bbe4add4dfd29c6114c6",
+    "overlay/nxnative/dm/games/README.md": "8337f0f1dbe1c3295f0b0637bbb26a129d290e97189b075d5209fdfaebd16cd1",
+    "overlay/nxnative/dm/games/game.py": "f8cea8bfd0e515fbb7132348ca17ca576ffefacaf61ab8fdcd62cb07b38eaabf",
+    "overlay/nxnative/dm/gfx/nvn/dmsh_chain.h": "686d21912f530bd89801bf1397224bfe663b6a96c2236a1c1af3fe85f11f67d0",
+    "overlay/nxnative/dm/gfx/nvn/hle_nvn.c": "91c77a9f17d5af3a7409e9127f323e16a60fe168acfc082d816cc43fe386d104",
+    "overlay/nxnative/dm/gfx/nvn/nvn_obj.h": "9600fd4123860bf8a9fa07cdd135a71c80efe6c02fd81a6074c048641c6ab4fc",
+    "overlay/nxnative/dm/gfx/tools/dmsh_chain.py": "6ac8fc12b9595f7912843370cecfb4b1187043f1452d99c1bd8416d56d91238e",
+    "overlay/nxnative/dm/gfx/tools/shader_split.py": "adeda1a326ffe4e290b28a5216e02cf36bac137640ebfe4c75888c95f1db76be",
+    "overlay/nxnative/dm/gfx/tools/ue3.py": "399d1e37d2fe4e16dd849369814625f4c13fd8e24b67b229d69f8e3c8c9f00e1",
+    "overlay/nxnative/dm/gfx/tools/uepak.py": "4448ffdd179f1d4dd9b0766e04d14670938a0dce71a4152183139513c704754d",
+    "overlay/nxnative/dm/host/dm.h": "8f4f547bd302e6df8a900acdbf3164c9798a7fab7d16bca053977bda46b1df26",
+    "overlay/nxnative/dm/host/hle_audren.c": "a2cdede9c254206cb536634dfaa2055316ba8d2a8167e87ae4ac2b9fc607cfc6",
+    "overlay/nxnative/dm/host/hle_movie.c": "18a7f94e7d4be5126ec478ee623ec32de17c5a8cc425bb7b5735d3a40ca44af3",
+    "overlay/nxnative/dm/host/hle_offline.c": "25f68b0849a832930db075d65ea7cabdde0746d6b0e8b673c6c3cecb8279a1ca",
+    "overlay/nxnative/dm/host/hle_svc.c": "c990259da161267dfae2d3241d960ac8974404103ccc4700d4ea4d27b6db0026",
+    "overlay/nxnative/dm/host/hle_time.c": "f15c821169e26d66a03224ff321fe61da0047c3c3c7e0e3f27f7d048a3560018",
+    "overlay/nxnative/dm/host/hle_uecvar.c": "545d36ba5903feaa7149c143c8021acb2620aa5c7e333277aaab5f87f93d0c5c",
+    "overlay/nxnative/dm/host/hle_uemalloc.c": "7673a474913eb2cfb1bbe8c9b9988c6eae2713a240acdc33d30370f762a7b8f5",
+    "overlay/nxnative/dm/host/loader.c": "064ceb0da732b2f466a8d80b82692d884b81b684be380b1c8ebe4939e4cf12b4",
+    "overlay/nxnative/dm/settings.tsv": "be2d9d064cc011cbed4a2ec766e903c3fc08622663b8dea3ba75829bf70341eb",
+    "overlay/nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Glsl/Instructions/InstGenHelper.cs": "975ad49fcdca7bbbb86bc729e42d552984ac2ac850be5dd6062b9b7cc38d98ae",
+    "overlay/nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/Instructions.cs": "2f85ea685431fe944ec2c2f0382685a2d10a9d2844382344212ffe65311b0252",
+    "overlay/nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/SpirvDelegates.cs": "1710d10b95e08b3270555287928fb2b252beadcc8533a738ad6f31de6a45476d",
+    "overlay/nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/Instructions/InstEmitMemory.cs": "90410a4b3f4fadab1c0eb03e1658efb8aad16dbb5a6068361f586718c3b25469",
+    "overlay/nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/IntermediateRepresentation/Instruction.cs": "63aa433ce73facf3a2c789c8c210ea361ef25f339df828bdae66ff907de4c7d6",
+    "overlay/nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/IntermediateRepresentation/Operand.cs": "956937d070867813501c823557ba32c757a3260c60d698a16973cda1500c96b3",
+    "overlay/nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/StructuredIr/AstOptimizer.cs": "23326a645e66fdb6c42f1c94b9e3466be0a0985964b2a6948eaf298b296abe54",
+    "overlay/nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/StructuredIr/InstructionInfo.cs": "b0de5ef6bef64f8ff2febafee98274d2bda3ca587a8cb8473912a66c4ef855f1",
+    "overlay/nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/Translation/Optimizations/ConstantFolding.cs": "1e8dcea3ba1099a6817949cd747fb3ddb6ade811963dd8a44e094ac04a327b46",
+    "overlay/nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/Translation/Optimizations/Optimizer.cs": "cda53b3ebc71dfbf5971292a0ae324b34063b6eabf74dce7b1b084546f144a1d",
+    "overlay/nxnative/dm/tools/patch_nso.py": "4c20b9843bb1d6017b39be1fcf8cdf120a0f4f60c246e95eaa74e52d53aa3ccf",
+    "overlay/nxnative/dm/tools/sdk_patches.py": "b16cdf7ea3a36caf4402006302af7c603db2b36f429e4ca64ec841da64daa41c",
+    "overlay/nxnative/scripts/build_ipa_from_nsp.py": "4381af68fd1a6216c29dd07a42b9b71452ef854954634514cc9b4d453b1b4c4d",
+    "overlay/porter/config_store.py": "cd5ea7ab973acaf8a0864447463d17198e171ed615bd5d04688e33ad5c6f8d20",
+    "overlay/porter/pipeline.py": "d80c048d586e3af3096e34f91a381fa4c784ae3c338c8b9464c6a608dac77cd6"
+  },
+  "base_refs": {
+    "nxnative/dm/android/gfx_vk.h": {
+      "state": "exact",
+      "digest": "fff8b73e9abfe4bc53e588277077397368a9b37dd93f08b802dca2076ae041f3"
+    },
+    "nxnative/dm/android/gfx_vk_core.c": {
+      "state": "exact",
+      "digest": "5d2714078b00296776eea0f2a523b7f290cd1edc94af31cdef510d2aee7b9959"
+    },
+    "nxnative/dm/android/gfx_vk_dq.c": {
+      "state": "exact",
+      "digest": "64db9263ef37302889deded22f052bfea45f67599ea50b61ee66e832dfe59a11"
+    },
+    "nxnative/dm/android/gfx_vk_exec_descriptors.inc": {
+      "state": "exact",
+      "digest": "3bb269ce306506caa338f271635ca9118a97687c62d0889a0d2da27e31e52439"
+    },
+    "nxnative/dm/android/gfx_vk_exec_draws.inc": {
+      "state": "exact",
+      "digest": "850ceae9a0ff8aa869a9fb7bf24315ded41636614b2867cd09796a66c9396843"
+    },
+    "nxnative/dm/android/gfx_vk_exec_passes.inc": {
+      "state": "exact",
+      "digest": "f24b1172e586860778be2e071542eb5a3213003055572ca7b89ba1471811ad01"
+    },
+    "nxnative/dm/android/gfx_vk_exec_pipelines.inc": {
+      "state": "exact",
+      "digest": "da811476d74038cb99d3eefd73df6d0d0a8dad1a9c012697306e272963e7aee6"
+    },
+    "nxnative/dm/android/gfx_vk_exec_render_cond.inc": {
+      "state": "exact",
+      "digest": "3f2158b9495cf88fb9dd13eb9bd2a78d6f7a592117fc0704f6851be052926633"
+    },
+    "nxnative/dm/android/gfx_vk_exec_state.inc": {
+      "state": "exact",
+      "digest": "aa5b6da6c352fa4b3e9a5521fb787b2325bad5fad2e09d25e3d7a88150a27f2d"
+    },
+    "nxnative/dm/android/gfx_vk_exec_walker.inc": {
+      "state": "exact",
+      "digest": "5502edbb45485bd149de9b969eaed7d3a522aae62c32d994f6b6ac9f9e86a482"
+    },
+    "nxnative/dm/android/gfx_vk_exec_xfb.inc": {
+      "state": "exact",
+      "digest": "f7caeb29641cdccc2a17b18447f8866f7d78d130f63a23c182767323b2d9a9af"
+    },
+    "nxnative/dm/android/gfx_vk_occlusion.inc": {
+      "state": "absent",
+      "digest": ""
+    },
+    "nxnative/dm/android/gfx_vk_present.c": {
+      "state": "exact",
+      "digest": "b3b8cfa2fd77ec71a10d875475c69ddee9cba2e1317897dcd1ac58c3d6ee5499"
+    },
+    "nxnative/dm/android/gfx_vk_shader.c": {
+      "state": "exact",
+      "digest": "7920a002da8b9c05c75ddecd7006a13af22633805ffd97ef4bfa4e96f506b796"
+    },
+    "nxnative/dm/android/gfx_vk_subgroup.c": {
+      "state": "exact",
+      "digest": "bc6f85cfaf502344c00e01b986f391801029be7f5e3eb737c78c66d7efb92047"
+    },
+    "nxnative/dm/android/gfx_vk_tex.c": {
+      "state": "exact",
+      "digest": "cdeeef827a8c62ba1db270d8da180d8e08ba44576d6a87f416d801c1e9a17170"
+    },
+    "nxnative/dm/android/movie_avc.c": {
+      "state": "exact",
+      "digest": "a2b3262c93ef94c364abea5ca12957475196167adfe1ebf71048badb0f93e009"
+    },
+    "nxnative/dm/android/perf_android.c": {
+      "state": "exact",
+      "digest": "1a9555027733f0a62ce749e2c3296e26b7861b757864109f15f33de3e40bef80"
+    },
+    "nxnative/dm/games/README.md": {
+      "state": "exact",
+      "digest": "307a094249d0cd7cc970dc66ad22f113d52b0194ad61aa9ac72d058fe6130fa7"
+    },
+    "nxnative/dm/games/game.py": {
+      "state": "exact",
+      "digest": "b2540fdc6f3c419695c1d68d21e2030148b91e2a67c01427287527450f9c1d9c"
+    },
+    "nxnative/dm/gfx/nvn/dmsh_chain.h": {
+      "state": "exact",
+      "digest": "2968f3dd070879cc5bea39e0fab0cca568656275e7d8fbce6703d0fdb3606288"
+    },
+    "nxnative/dm/gfx/nvn/hle_nvn.c": {
+      "state": "exact",
+      "digest": "3c6fe5da0ed68e9f27d2fac6c9de5240e60bd7d3ea90af99fb2b816b5cef2db9"
+    },
+    "nxnative/dm/gfx/nvn/nvn_obj.h": {
+      "state": "exact",
+      "digest": "c3f0c269f5ae637f51c99032cd9d81915b73cc7c6982316fe0b27b63b25ac290"
+    },
+    "nxnative/dm/gfx/tools/dmsh_chain.py": {
+      "state": "exact",
+      "digest": "ae7a91d6d7e18a487b8925f7515e2277e8e878213cbfbf7ccce3b2782fb1e0a8"
+    },
+    "nxnative/dm/gfx/tools/shader_split.py": {
+      "state": "exact",
+      "digest": "46512fa8c484b3550d4d51085348e69d892f159d5392325ad589e893116d2897"
+    },
+    "nxnative/dm/gfx/tools/ue3.py": {
+      "state": "absent",
+      "digest": ""
+    },
+    "nxnative/dm/gfx/tools/uepak.py": {
+      "state": "exact",
+      "digest": "a7b44afa3db9270ab61ad6003f3d7e5b322755fc9f4b16ce952a223ef85f8d46"
+    },
+    "nxnative/dm/host/dm.h": {
+      "state": "exact",
+      "digest": "35e636c3b7faf0571aadca7f28c779c37a14fb4bc5873bfa76273b84ee7c6420"
+    },
+    "nxnative/dm/host/hle_audren.c": {
+      "state": "exact",
+      "digest": "2a213beb921503b6513dd0478161de18b601ba92c89b93ff6c9cfc097fead08d"
+    },
+    "nxnative/dm/host/hle_movie.c": {
+      "state": "exact",
+      "digest": "588d2f9cebabd9872fc9975a06c39254ca1ff03bb9dd2c3f3d0206c278262c66"
+    },
+    "nxnative/dm/host/hle_offline.c": {
+      "state": "exact",
+      "digest": "b1c88a8cc5904eec675d00e559904126a62906ff77860d47a5d4f22f3fd96414"
+    },
+    "nxnative/dm/host/hle_svc.c": {
+      "state": "exact",
+      "digest": "11aa4e60368eb429a269e855fa4b3164d2bb3c27eb8f771ea8e75fb2f9ee3f51"
+    },
+    "nxnative/dm/host/hle_time.c": {
+      "state": "exact",
+      "digest": "f6b0a5d46f40a65ff8cc07c000fab92ce4187df45d5b1743e0842d077d4eb5eb"
+    },
+    "nxnative/dm/host/hle_uecvar.c": {
+      "state": "absent",
+      "digest": ""
+    },
+    "nxnative/dm/host/hle_uemalloc.c": {
+      "state": "exact",
+      "digest": "5d0cc1057cf34a3ffca21c8c426ace903199a2274a8f1bff5fa34f02efe55c75"
+    },
+    "nxnative/dm/host/loader.c": {
+      "state": "exact",
+      "digest": "977c1b834782346c27aafa0ae7349f9323683570f8830173314fb49a63ad83a3"
+    },
+    "nxnative/dm/settings.tsv": {
+      "state": "exact",
+      "digest": "e7bd82f914926822dbcb9c4317ce9ff17cd8b049ffc0e48c6ef440128fbc3491"
+    },
+    "nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Glsl/Instructions/InstGenHelper.cs": {
+      "state": "exact",
+      "digest": "43712b6e26ad133dbaaf7f8f36add7660c099038ac6c5b66a275af4e8b73ad95"
+    },
+    "nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/Instructions.cs": {
+      "state": "exact",
+      "digest": "e1fd7ddf876d7bcdda032cba3aa9b16514e68034bb8879af12cd91a9efaab7db"
+    },
+    "nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/SpirvDelegates.cs": {
+      "state": "exact",
+      "digest": "cc46a3bf06671fffa7e3606e11bde1aa2ab0c2ee332b25b0d05231560124c4c3"
+    },
+    "nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/Instructions/InstEmitMemory.cs": {
+      "state": "exact",
+      "digest": "5ad31e57c329960145e4d9681f1dbc15fcc4b3096382e436eb8f9831324301f2"
+    },
+    "nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/IntermediateRepresentation/Instruction.cs": {
+      "state": "exact",
+      "digest": "9493d26afd4943462d12e0f5fff8dce5569d0a06776e4d504f6322d8b335443e"
+    },
+    "nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/IntermediateRepresentation/Operand.cs": {
+      "state": "exact",
+      "digest": "6d663e822235789cf7460fe6ae5532b1c2fd53346dfd7b53a0385b3e85880ab1"
+    },
+    "nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/StructuredIr/AstOptimizer.cs": {
+      "state": "exact",
+      "digest": "276728b9bff0fd40dce5488cf288087eceadd5db32386db3ced852040c836db4"
+    },
+    "nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/StructuredIr/InstructionInfo.cs": {
+      "state": "exact",
+      "digest": "9f8cbe1d22ee8c4cdf5c0b871981873906d53c0a507ee8f7edee82f54794c5a8"
+    },
+    "nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/Translation/Optimizations/ConstantFolding.cs": {
+      "state": "exact",
+      "digest": "b508b607d6d00f28df0a57e183905b6f7dd07769dadd2635ab6b1f255f1fca63"
+    },
+    "nxnative/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/Translation/Optimizations/Optimizer.cs": {
+      "state": "exact",
+      "digest": "59e3a2ebf6761a9f0bc9a83e4966a45ef9c744cd1e8dbf91e6fe982cd807698f"
+    },
+    "nxnative/dm/tools/patch_nso.py": {
+      "state": "exact",
+      "digest": "de21228607c6ff5380c1ca0059851139cd5cf08cf05a6a149ca0a3d449e842f9"
+    },
+    "nxnative/dm/tools/sdk_patches.py": {
+      "state": "exact",
+      "digest": "ebbd272983a9ceab05145aad595b9191b5cf18da550933f5fa9d2d30431147f2"
+    },
+    "nxnative/scripts/build_ipa_from_nsp.py": {
+      "state": "exact",
+      "digest": "2a81db240d247a1afd174e4449c9e462379173091909ab91efdb7128875553e1"
+    },
+    "porter/config_store.py": {
+      "state": "exact",
+      "digest": "bdfe04f7d15ff552eca4126eddc0fb8bf477b953795a836d023d16004b87a23f"
+    },
+    "porter/pipeline.py": {
+      "state": "exact",
+      "digest": "a53eaecc9fd6027aca7d4993d0c4c417091628fadaaea1ebe4a36b2725d69ed1"
+    }
+  },
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "AI fix session (source ai-fix): the nn::time::ClaimPeriodicBenefitWithUserSystemClock boot abort. Device-verified: the player's pack was built from this exact config (digest 5667ac6c, folder 0100277011F1A000--20261204-153150) and reached gameplay with saves on 2026-12-05; carried in the community bundle 构建包直接可以导入使用 (2026-12-05)",
+    "ingested_at": "2026-12-05T04:20:00"
+  },
+  "verification": "verified"
+}

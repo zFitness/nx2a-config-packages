@@ -1,0 +1,10 @@
+# Diablo III: Eternal Collection 2.7.7.92380 (v1441792): Blizzard's own engine, FMOD, SDK 8.2.0, NVN; its data are SNO assets in
+# Blizzard's console packages (not CRI's CPK) and its shaders are control sections in their zlib streams (dm/gfx/tools/d3cpk.py).
+# Brought up on a LENOVO TB320FC (Snapdragon 8+ Gen 1 SM8475, Adreno 730, Android 15, API 35), 2026-11-30: the menus and their
+# frames and buttons, the Blizzard logo movie, the gamma screen, the sound and the 3D scene draw. Every glyph was blank until the row below.
+status	experimental
+tested	v1441792 LENOVO TB320FC (Snapdragon 8+ Gen 1 SM8475, Adreno 730, Android 15, API 35; Turnip 710/720/722 v4.6)
+package	org.nx2a.t01001b300b9be000
+orientation	landscape
+# the game's own text: its glyph atlas is rasterised by the CPU into an uncompressed 2D texture (gfx_vk_tex.c cpu_content_tex); without the first-use upload it stays zeros and no text draws anywhere
+env	DM_NVN_CPU_TEX2D_FIRST_USE=1
