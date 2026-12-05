@@ -1,0 +1,46 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100A8E016236000",
+  "title": "Kirby's Dream Buffet boot crash fixed (v1.0.0): upstream Parallel.Manager.Add wrapper, MATCH_STUBS mechanism backported",
+  "description": "Kirby's Dream Buffet 1.0.0 (SDK 13.3.0, HAL Laboratory engine with Basil scripts, 4503 shaders) crashed 5.86 s into boot, right after the intro WebM's teardown: SIGSEGV at addr=0x8, pc=main+0x7f23ec, twice, identically - no title screen ever. The pause manager is cached before the job that creates it: the game queues InitializeBaseSystem, InitializeInfo and Decor into one Parallel.Manager batch, and the caller reads the manager's slots before InitializeBaseSystem's ExecuteAndWait has filled them. The fix is upstream's own (seedds/nxnative#1569, commit 2925d7af, for the same crash on the same build): a wrapper on the native Parallel.Manager.Add binding (main+0x76b2f0) that, only for the Scn.Step.Modules/InitializeBaseSystem task, calls the game's own ExecuteAndWait before the caller batches the rest. Upstream's patches.py is written against its MATCH_STUBS rewriter, which this fork's patch_nso.py did not know, so the config backports the mechanism - nso_match.py (upstream's fingerprint matcher as it is), patch_nso.py (the MATCH_STUBS table, profile-scoped so one game's patch stays in that game's profile) and build_ipa_from_nsp.py (the rewrite reuse key now carries every profile patch file) - and holds upstream's patches.py unchanged, so the game's patch survives a different build of the game. Verified on device (Redmi 23117RK66C, SM8650 / Adreno 750, Turnip Gen8 V39): the re-ported pack sails through the exact point where both pre-fix runs died ([movie] Stop, decoder teardown), 0 crash and 0 [RED] lines, ~128 s of play with saves committing, and the player exits through the menu. Known remaining: steady state runs ~30 fps (frame work p50 33 ms against the 16.67 ms budget, GPU p50 16-20 ms) - a performance project of its own, not a crash.",
+  "name_en": "Kirby's Dream Buffet",
+  "name_zh": "卡比的美食节",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-05T02:28:10",
+  "updated_at": "2026-12-05T03:00:05",
+  "files": {
+    "profile/0100A8E016236000/android.tsv": "d7d59e18726a5334fd927c8cc4bf761872c94dc8b8a5860e0dc354d9a5573ee6",
+    "profile/0100A8E016236000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
+    "profile/0100A8E016236000/game.tsv": "c52ef5e2ad5932db725aad25e2057a80d75ccfeec32a2a7b0d889a554ecfcf00",
+    "profile/0100A8E016236000/patches.py": "9351cade0093b1fbb4df11a11a1c2ef0930cc131365b4628680acdffbf435897",
+    "profile/0100A8E016236000/pso_manifest.tsv": "32ac70bcbc4f535c3a2781f44697459832551ab51d948309e0b54e5a3fc94e4f",
+    "profile/0100A8E016236000/shader_facts.tsv": "b907df244971307e5a0332ba14989677f665b0217c92ac5974583fc6ab9085f9",
+    "profile/0100A8E016236000/shader_map.tsv": "6d91690e7b78e94d62653b1635c429c6508d5421ed5ffd10483ff8cbe4268310",
+    "profile/0100A8E016236000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
+    "profile/0100A8E016236000/shader_pairs.tsv": "7ef5f9af38a37e8b84cc90dd16faeef923c85940c952a2f1d80a8cc6560dc30c",
+    "overlay/nxnative/dm/tools/nso_match.py": "2ad008373ab447c8a14c19af69bea8e699029fb7b28d68906313546e903e8023",
+    "overlay/nxnative/dm/tools/patch_nso.py": "85f58d55904c9034cd249f0298305687a77fd93cb045d8191a8e7521da81154c",
+    "overlay/nxnative/scripts/build_ipa_from_nsp.py": "2cb53758e05eb2adaa1d6c161afba7e8fbdcb204106816b68aa8edb54da76d9a"
+  },
+  "base_refs": {
+    "nxnative/dm/tools/nso_match.py": {
+      "state": "absent",
+      "digest": ""
+    },
+    "nxnative/dm/tools/patch_nso.py": {
+      "state": "exact",
+      "digest": "de21228607c6ff5380c1ca0059851139cd5cf08cf05a6a149ca0a3d449e842f9"
+    },
+    "nxnative/scripts/build_ipa_from_nsp.py": {
+      "state": "exact",
+      "digest": "2a81db240d247a1afd174e4449c9e462379173091909ab91efdb7128875553e1"
+    }
+  },
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "AI fix session 2026-12-05 (device app, in-game agent; player chose the backport route at approval): upstream seedds/nxnative#1569 (commit 2925d7af) fixes this same crash on the same build; the config lands upstream's patches.py unchanged plus the MATCH_STUBS mechanism it requires (nso_match.py / patch_nso.py / build_ipa_from_nsp.py backport)",
+    "ingested_at": "2026-12-05T03:40:00"
+  },
+  "verification": "verified"
+}
