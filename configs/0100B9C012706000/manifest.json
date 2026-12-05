@@ -1,0 +1,28 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100B9C012706000",
+  "title": "Jump Rope Challenge boot crash fixed (v1.2.0): hook the pdm play-statistics overload",
+  "description": "Jump Rope Challenge 1.2.0 (Unity 2019.3.14f1 IL2CPP) crashed 1.67 s into boot, before the first frame: SIGSEGV at addr=0, pc=sdk+0x2a13d0. The game queries the pdm (play log) service through an overload of QueryApplicationPlayStatistics that the host had no hook for, so the SDK received a null answer and dereferenced it without a check. The config carries one overlay file (hle_offline.c) that adds the missing overload hook next to the existing account::Uid one: it fills count 0x18-byte entries {ids[i], 0, 0}, returns RES_OK and logs only its first call (the forced-entry count goes 510 -> 511). No profile tables change. Verified on device (Redmi 23117RK66C, Turnip): the fixed run answers the query at exactly the log offset where the previous run holds the CRASH line, then presents 6600 frames at a steady 60 fps with 0 crash and 0 [RED] lines; the jump-rope shake input registers (~40 device-shaken events), saves commit and audio runs with 0 underruns, and the player played full rounds afterwards. A follow-up smoothness complaint was measured, not guessed: pacing is already at the title's own 60 fps ceiling (GPU p50 3.70 ms, 0 dropped frames in clean windows) and the alarming '>16.7ms 144/300' stat is a threshold artefact of a median sitting on the 16.667 ms period - no further change is justified.",
+  "name_en": "Jump Rope Challenge",
+  "name_zh": "跳绳挑战",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-05T02:08:54",
+  "updated_at": "2026-12-05T02:20:51",
+  "files": {
+    "overlay/nxnative/dm/host/hle_offline.c": "d58d2e6f8206c0a5166694da8a1104c8ac74c4a124ca5a6aceea4d91e063decc"
+  },
+  "base_refs": {
+    "nxnative/dm/host/hle_offline.c": {
+      "state": "exact",
+      "digest": "b1c88a8cc5904eec675d00e559904126a62906ff77860d47a5d4f22f3fd96414"
+    }
+  },
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "AI fix session 2026-12-05 (device app, in-game agent): the pdm play-statistics query reached the SDK's own implementation because only the other overload was hooked; one added HLE_FORCE overload hook in hle_offline.c closes it",
+    "ingested_at": "2026-12-05T03:28:00"
+  },
+  "updates": [],
+  "verification": "verified"
+}
