@@ -9,3 +9,4 @@ status	playable
 tested	v1 Xiaomi 14 (Snapdragon 8 Gen 3, Adreno 750)
 package	org.nx2a.t01006fe005b6e000
 orientation	landscape
+env	DM_DISPLAY_SIZE=2400x1080
