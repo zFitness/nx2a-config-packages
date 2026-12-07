@@ -1,0 +1,40 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100FD401AB0E000",
+  "title": "SHIN MEGAMI TENSEI V: VENGEANCE: the shader split decodes inline v11 Oodle paks with the game's own decoder",
+  "description": "Fixes the SMT5 Vengeance build: version-11 paks with the shaders inline in Oodle-compressed cooked packages (no .ushaderbytecode, no GFPAK) now build dmhost as a tool and run the split with DM_OODLE_HOST / DM_OODLE_MODULES",
+  "name_en": "SHIN MEGAMI TENSEI V: VENGEANCE",
+  "name_zh": "真女神转生V 复仇",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-06T20:53:41",
+  "updated_at": "2026-12-07T23:19:36",
+  "files": {
+    "overlay/nxnative/dm/gfx/tools/uepak.py": "72a42a0bec325a00255649a8a4e6ba06b4925ba1db47f693d985d17d718ad7e2",
+    "overlay/porter/phone_port.py": "8d0abfa6b80458afae2f8388543427bb73643239da1265565c68bf56398d4803",
+    "overlay/porter/pipeline.py": "71a985eb5657d9386105fd3665fb1a6f242cb386122687604dcdf7bf681cf7f3",
+    "spec.md": "9973c340a52cb3f494d1cd8ac807129a7043347f4084ce726d5e4abf4386fc50"
+  },
+  "base_refs": {
+    "nxnative/dm/gfx/tools/uepak.py": {
+      "state": "exact",
+      "digest": "a7b44afa3db9270ab61ad6003f3d7e5b322755fc9f4b16ce952a223ef85f8d46"
+    },
+    "porter/phone_port.py": {
+      "state": "exact",
+      "digest": "faaca05287034bea7df0cc30fbc4f1421fc7080dc50dd7168472798a2fa11732"
+    },
+    "porter/pipeline.py": {
+      "state": "exact",
+      "digest": "a53eaecc9fd6027aca7d4993d0c4c417091628fadaaea1ebe4a36b2725d69ed1"
+    }
+  },
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "nx2arm#256 case file (app 0.4.1-alpha07): the pipeline saw no shader sources for this shape (ue_decode, oodle_packs and legacy_decoder_paks all empty), so the split ran without a decoder and 8 forked children red-stopped on the first Oodle block. uepak.oodle_inline_paks detects the shape; phone_port builds dmhost as a tool (the phone app's porter IS the device) and hands DM_OODLE_HOST / DM_OODLE_MODULES to the split; pipeline.py stops a PC port with the word of it. Re-run green: 19,746 shaders in 18:30, Vulkan shaders 19,942 in 3:52, data pack 43 files 0.4 GB, full build ~27 min (config 0100FD401AB0E000--20261206-205341). Stage 1 only: the profile is provisional and the first player run (stage 2) is pending; seedds #1034/#2345 (tutorial-battle softlock) may apply. Overlays are written against the frozen arm trunk 7f7871ab the alpha07 payload ships.",
+    "ingested_at": "2026-12-07T23:19:36",
+    "url": "https://github.com/zFitness/nx2arm/issues/256"
+  },
+  "updates": [],
+  "verification": "compile-verified"
+}

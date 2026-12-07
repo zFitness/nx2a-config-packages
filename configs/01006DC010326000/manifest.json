@@ -1,0 +1,44 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01006DC010326000",
+  "title": "BRAVELY DEFAULT II: UE4 pak v8 Zstd shader split and boot fixes",
+  "description": "Fixes Bravely Default II (US v0): pak version 8 with Zstd blocks and inline shaders now splits (33,335 shaders), plus the Unreal heap keys, the tex_flush/tex_dirty uploads and the shader-table check for a profile that ships no tables",
+  "name_en": "BRAVELY DEFAULT II",
+  "name_zh": "勇气默示录II",
+  "source": "gamespec",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-06T23:40:56",
+  "updated_at": "2026-12-07T23:19:36",
+  "files": {
+    "overlay/nxnative/dm/gfx/tools/shader_split.py": "5377cf20bddf7976372944fb35a4d3e6367362b3c96c2edf852c71e475bdb5af",
+    "overlay/nxnative/dm/gfx/tools/uepak.py": "c28c65559fcd5bfcb7ca2405706abf86d80448de1c82157ba49669ad400079f2",
+    "overlay/nxnative/scripts/build_ipa_from_nsp.py": "523468aea15b203ff629a8c2e25d8d04806931c348c954b9de2adf8f14691735",
+    "profile/01006DC010326000/android.tsv": "9180f7285af54269fc30d7bbf99788d851070844b725a3ff7312ee4a9e3c094b",
+    "profile/01006DC010326000/bf_want.tsv": "fed9ee5c30dad33cfe1d215d7d73a6413ee7361c6bcef1841f970447c1706fdb",
+    "profile/01006DC010326000/game.tsv": "038539a6525bab366a6570cc912c6285d988555edde33fcc3de344a137560f84",
+    "profile/01006DC010326000/pso_manifest.tsv": "3038969113c43debfcd1ecc7bdb2641c9bb476929b263471fe0308302e442232",
+    "spec.md": "c87af97dac1468eaea182147d90e277357d48f2c34d2aefba397b2406ed8b224"
+  },
+  "base_refs": {
+    "nxnative/dm/gfx/tools/shader_split.py": {
+      "state": "exact",
+      "digest": "46512fa8c484b3550d4d51085348e69d892f159d5392325ad589e893116d2897"
+    },
+    "nxnative/dm/gfx/tools/uepak.py": {
+      "state": "exact",
+      "digest": "a7b44afa3db9270ab61ad6003f3d7e5b322755fc9f4b16ce952a223ef85f8d46"
+    },
+    "nxnative/scripts/build_ipa_from_nsp.py": {
+      "state": "exact",
+      "digest": "2a81db240d247a1afd174e4449c9e462379173091909ab91efdb7128875553e1"
+    }
+  },
+  "provenance": {
+    "kind": "gamespec",
+    "detail": "nx2arm#257 case file (app 0.4.1-alpha07): uepak.py gains a Zstd decoder and the inline layout for version-8 paks without a .ushaderbytecode library, shader_split.py stops treating every v8 file as a UE 4.22 shader library, build_ipa_from_nsp.py takes the tables as they come when the profile ships none. game.tsv sets the Unreal heap keys (mem_reserve/mem_alias/mem_stack/app_pool) and the tex_flush/tex_dirty uploads (same as OCTOPATH TRAVELER). 33,335 shaders split; play-verified on a Galaxy Z Fold 8 (Adreno 840) by the reporter, built with both the PC tool and the phone app. Overlays are written against the frozen arm trunk 7f7871ab the alpha07 payload ships.",
+    "ingested_at": "2026-12-07T23:19:36",
+    "url": "https://github.com/zFitness/nx2arm/issues/257"
+  },
+  "updates": [],
+  "verification": "verified"
+}
