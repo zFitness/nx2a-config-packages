@@ -50,6 +50,8 @@ ingest / dry-run 工具链在 nx2android 主仓库（`phone_tools/gamespec_migra
 
 游戏配置不工作、要新游戏、版本适配问题：开 [Issue](../../issues)，模板会引导你填 title ID、app 版本、配置适配版本、症状与日志摘要。`index.md` 每行有该游戏的 issue 检索链接。
 
+玩家的实机兼容性报告（nx2arm issue 区的 `game report`）收录在 [game-reports.md](game-reports.md)。
+
 ## 维护者：发版门禁
 
 每次 app 发版前，对全仓库跑门禁（`devtools/config_packages_gate.py`，主仓库）：每个配置对发版树分类，绿的进发版资产，红的出 AI 重跑任务单。合并只发生在维护者侧（porter/front 等本线自有文件可三方合并，产物过门禁 + 人审）；玩家导入端永远不合并。

@@ -50,6 +50,8 @@ The ingest / dry-run toolchain lives in the nx2android main repository (`phone_t
 
 A config that does not work, a new game request, version-adaptation issues: open an [Issue](../../issues) — the template walks you through title ID, app version, config base version, symptoms and log excerpts. Every row in `index.md` links to that game's issue search.
 
+Player compatibility reports (`game report` issues on the nx2arm tracker) are collected in [game-reports.md](game-reports.md).
+
 ## For maintainers: the release gate
 
 Before every app release, run the gate over the whole repository (`devtools/config_packages_gate.py` in the main repo): each config is classified against the release tree; green ones go into the release assets, red ones get an AI re-run ticket. Merges only happen on the maintainer side (fork-own files such as porter/front get three-way merges; results pass the gate + human review); the player import path never merges.
