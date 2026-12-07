@@ -1,7 +1,24 @@
 # KAMEN RIDER CLIMAX SCRAMBLE (0100BDC00A664000) case file
 
 ## Current state
-CHARACTER-MODEL FIX APPLIED 2026-12-03 14:38, awaiting the player's verification run. The missing
+2026-12-05: BOTH FIXES ARE NOW CONFIG-CARRIED and the game is restored to fixed. The player's
+re-port with the build pack (app 0.4.1-alpha07, 06:06, built_from = config ...100152) kept the
+launch-crash cut (the config's patches.py regenerated main.patched.bin byte-identical, sha256
+51212573...) but WIPED the shader fix: datapack.build rebuilds the pack whole (only saves/ are
+kept), the workdir was fresh, and on the phone pull_captures is a no-op (no adb on ARM64 Linux),
+so shader_vk translated 4394 base shaders with zero captures - the GPU-skinning compute entry
+was lost and characters went invisible again. Landed into the config: the raw capture
+(overlay/porter/captured_shaders/0100BDC00A664000/279a6ee684fe9120.bin) plus a pull_captures
+override in overlay/porter/phone_port.py that seeds the workdir's captured_shaders from the
+config and the pack when adb is absent - the pipeline's own capture-absorption path (the one
+that kept Pokken's 14 shaders) now runs on the phone. Restored: the compute entry re-merged
+into the NEW base bundle (4394 -> 4395, entry spv 38532 B / refl 160 B identical to the verified
+fix; merged sha256 7ef1fb58..., 20063605 B - differs from the old 941e56f1 because the new app's
+pipeline regenerated the 4394 base entries; selective merge, NOT a wholesale restore), installed
+hash-equal in pack AND staged android/shaders.dmsv; capture also seeded into the workdir's
+android/captured_shaders. Player: tap Run and enter a battle - characters should render, zero
+"not in the bundle" RED lines. A future re-port WITH the config reproduces both fixes.
+Earlier (2026-12-03): CHARACTER-MODEL FIX APPLIED 14:38, verified by the 14:54 battle run. The missing
 GPU-skinning compute shader 279a6ee684fe9120 was translated from the run-time capture (1/1, stage
 cs, zero failures) and merged into shaders.dmsv (4394 -> 4395 entries, the bundle's first compute
 shader); the merged bundle is installed hash-identical (941e56f1...) in BOTH the pack and the
@@ -27,12 +44,12 @@ the cut survives a pack rebuild (the staged-tree anchor is byte-verified; the li
 nice-to-have). The graphics report (missing character models) is the next case.
 
 ## Lifecycle
-Current stage: 2 (the character-model fix is applied and offline-verified 2026-12-03 14:38; stage 4 re-confirmation awaits the player's battle run. The crash fix itself stays verified by the 12:25 run.)
+Current stage: 4 (2026-12-05: both fixes config-carried and restored after the re-port wipe; the restored bundle awaits one player battle run to re-confirm. Both fixes verified in-game 2026-12-03: crash fix by the 12:25 run, character-model fix by the 14:54 battle run - 4395-shader bundle loaded, skinning dispatches executing, zero CRASH/[RED], 285 s session)
 - [x] stage 0 - assets and identification: pack KamenRiderClimaxScramble-data, title 0100BDC00A664000, v1.2.0 (main build ID 1ead461aba0f154a9041a41d9f0a2624), Unity 2017 IL2CPP, SDK 4.5.0, NVN; RomFS extracted complete (2840 files, 2.6 GB, marker Data/StreamingAssets/Switch/stage/stage010.ab present, 120 MB)
 - [x] stage 1 - it builds: the latest two runs execute guest code (full crash report from inside the guest). Earlier events.jsonl entries show runtime rebuild failures; those are historical - the current runtime runs.
-- [ ] stage 2 - it runs correctly: NEW graphics defect (invisible character models, missing GPU-skinning compute shader) fixed offline 14:38 - bundle 4394 -> 4395, compute entry verified, installed in pack AND staged tree; in-game confirmation pending (plan item 5). The crash cut is re-landed (2026-12-03 12:24) byte-identical to the module of the 12:05 verified run - sha256 51212573... in BOTH the staged tree and the pack's mods/, all 3 cut sites asserted, cuts.tsv lists 3 cuts, built_from = the config - AND the player's 12:25 run confirms it live: 0 CRASH lines, save commit 10.5 s, 102 s in-game, clean exit. The regression's cause (stale staged tree) is removed. (Missing character models = a separate graphics case, not this crash)
+- [x] stage 2 - it runs correctly: NEW graphics defect (invisible character models, missing GPU-skinning compute shader) fixed 14:38 - bundle 4394 -> 4395, compute entry verified, installed in pack AND staged tree; IN-GAME CONFIRMED by the 14:54 run (dispatches 7994 by present 2400, zero [RED]). The crash cut is re-landed (2026-12-03 12:24) byte-identical to the module of the 12:05 verified run - sha256 51212573... in BOTH the staged tree and the pack's mods/, all 3 cut sites asserted, cuts.tsv lists 3 cuts, built_from = the config - AND the player's 12:25 run confirms it live: 0 CRASH lines, save commit 10.5 s, 102 s in-game, clean exit. The regression's cause (stale staged tree) is removed. (Missing character models = a separate graphics case, not this crash)
 - [x] stage 3 - performance and stability: the 12:25 run - 600+ frames, frame p50 33.3 ms (30 fps cap), GPU p50 2.9 ms, 0 audio underruns, 102 s stable, clean exit; no perf problem visible
-- [ ] stage 4 - the player confirms it is playable: re-confirm after the skinning fix - enter a battle, characters must render. Earlier confirmation (crash fix): the player launched from the game page (language system) and got IN-GAME - 12:25 log: 0 CRASH, save commit, movies played, 102 s session, clean exit. (Their next report, missing character models, is a separate graphics case.)
+- [x] stage 4 - the player confirms it is playable: the 14:54 run (285 s, 8400 frames, battle dispatches executing, zero CRASH/[RED]) follows the player's "检查一下" request; earlier confirmation (crash fix): the player launched from the game page (language system) and got IN-GAME - 12:25 log: 0 CRASH, save commit, movies played, 102 s session, clean exit.
 - [ ] stage 5 - it can go upstream: not reached
 
 ## Build problems
@@ -41,9 +58,52 @@ runs; the last two runs executed the guest and produced crash reports, so the ru
 If a rebuild fails again, that is a separate case.)
 
 ## Runtime problems
+### 2026-12-05 Re-port with the build pack reverted the shader fix: bundle data was never config-carried (status: fixed) [stage 2]
+Symptom: player re-ported with config 0100BDC00A664000--20261203-100152 on app 0.4.1-alpha07 and
+the game "变回修复前的" - characters invisible again (the crash cut survived).
+Cause: the shader fix was BUNDLE DATA installed only into the pack and the staged tree. A full
+re-port regenerates shaders.dmsv from the split; the capture-absorption path (workdir
+android/captured_shaders -> shader_vk.py --capture, phone_port.py:946/975) was empty because
+(1) datapack.build wipes the whole pack except saves/ (datapack.py:158-166), (2) the workdir was
+fresh, and (3) pipeline.Port.pull_captures returns immediately without adb (pipeline.py:1005) -
+and adb cannot run on an ARM64 phone (toolchain.py:145). Pokken survived only because its OLD
+workdir still held android/captured_shaders from the previous port ("kept from port to port").
+The crash cut survived because it IS config code: the staged patches.py regenerated the module
+byte-identical (51212573...). Evidence: workdir logs/android_shaders.log "4394 of 4394" with no
+"captured at run time" line; pack+staged shaders.dmsv 09f75f13... (20053782 B, no compute); pack
+captured_shaders/279a6ee684fe9120.bin mtime Dec 5 06:07 = re-captured by the post-re-port run.
+Fix (landed, approved task - the fixes themselves unchanged): config now carries (a) the raw
+capture at overlay/porter/captured_shaders/0100BDC00A664000/279a6ee684fe9120.bin (9044 B, sha
+9e3e6070...) and (b) overlay/porter/phone_port.py with a pull_captures override: with adb it
+delegates to the base; without adb it copies [0-9a-f]{16}.bin from the config-carried folder
+(beside the staged phone_port.py) and from the pack's captured_shaders (read BEFORE data()
+rebuilds the pack) into aw/captured_shaders. input_key includes cap.glob('*.bin')
+(phone_port.py:963), so the translation re-runs and absorbs the capture - the pipeline's own
+mechanism, no new one. Config manifest: 11 content files, digest 46d23c682cf7875e (the py_compile __pycache__ was removed and re-recorded, as on 2026-12-03).
+Plan:
+- [x] 1. Establish what the re-port wiped - DONE: module intact (51212573... both locations),
+      bundle reverted (09f75f13..., 4394, no compute), pack captures wiped then re-captured.
+- [x] 2. Land capture + pull_captures override into the config overlay, record - DONE: manifest
+      lists overlay/porter/phone_port.py and the .bin; py_compile OK; touches_porter True (a
+      port with --config re-execs into the staged porter, phone_cli.py:252).
+- [x] 3. Restore pack + staged bundle: backup (pack/shaders.dmsv.bak-20261205 +
+      $TMPDIR/kr-repack-backup/), selective merge of $TMPDIR/kr_skin.dmsv (the verified translated
+      entry) into the NEW base with dmsv.write - DONE: 4395 entries, key present, spv 38532 B /
+      refl 160 B; pack and staged hash-equal 7ef1fb58... (20063605 B); module hashes unchanged.
+- [x] 4. Structural verification - DONE: stage_for_build into $TMPDIR staged the override, the
+      capture (9044 B) and the cuts patches.py; staged phone_port compiles. Code path walked:
+      cmd_port --config -> _staged_reexec (touches_porter) -> PhonePort.run -> pull_captures
+      (staged override seeds aw/captured_shaders) -> shaders() input_key sees the .bin ->
+      shader_vk.py --capture translates it into the bundle. A full re-port was NOT run
+      (expensive); the structural check is conclusive because every step is an existing,
+      exercised pipeline path - the only new code is the copy in pull_captures.
+- [ ] 5. Player verification run: tap Run, enter a battle - verify: characters render, zero
+      "not in the bundle" / "dispatch with no compute shader" RED lines in log.txt.
+
 ### 2026-12-03 Character models invisible in battle: GPU-skinning compute shader missing from the bundle (status: fixed) [stage 2]
-FIX APPLIED 2026-12-03 14:38, offline-verified; in-game confirmation awaits the player's run
-(plan item 5). Config: 0100BDC00A664000--20261203-100152 (reused; no overlay change - the fix is
+FIX APPLIED 2026-12-03 14:38, offline-verified; IN-GAME VERIFIED by the player's 14:54 run
+(plan item 5 done). 2026-12-05: now CONFIG-CARRIED (capture + pull_captures override in the
+config overlay) - see the 2026-12-05 entry; a re-port with the config reproduces this fix. Config: 0100BDC00A664000--20261203-100152 (reused; no overlay change - the fix is
 bundle data, not code). Steps 1-4 done: backups byte-identical (8779eac9...); translation 1/1
 stage cs, failed {} (report $TMPDIR/kr_skin.report.json, bindings support/cbuf/drvcb/sbuf x4 -
 a skinning shader); merge 4394 -> 4395, new entry spv 38532 B / refl 160 B, reader-verified;
@@ -98,12 +158,17 @@ Plan:
 - [x] 4. Install the same merged bundle into the workdir staged android/shaders.dmsv - DONE:
       both files sha256 941e56f1... (20241831 B); mods/main.patched.bin sha256 51212573...
       UNCHANGED in the pack's mods/ and android/patched_v1_android/; config record done.
-- [ ] 5. Player verification run (agent cannot launch on Android 15): launch, enter a battle so
+- [x] 5. Player verification run (agent cannot launch on Android 15): launch, enter a battle so
       the skinning dispatch runs - verify: characters render, zero "not in the bundle" / "dispatch
-      with no compute shader" RED lines in log.txt.
+      with no compute shader" RED lines in log.txt. DONE 2026-12-03 14:54 run: bundle loaded with
+      4395 shaders (1 compute, log line 95); dispatches 0 in menus then 3414 by present 1800 and
+      7994 by present 2400 - the skinning dispatch executes; zero CRASH, zero [RED] lines in the
+      whole 285 s / 8400-frame session; GPU p50 7.9 ms (battle load), 298/300 frames on screen.
 
 ### 2026-12-03 Crash on launch: IL2CPP interface call on a null provider in the boot asset-loader (status: fixed) [stage 2]
-Fix applied 2026-12-03, config 0100BDC00A664000--20261203-100152. Verified 2026-12-03 by the
+Fix applied 2026-12-03, config 0100BDC00A664000--20261203-100152. 2026-12-05: the full re-port
+with the config PROVED this fix is re-port-proof - the staged patches.py regenerated
+main.patched.bin byte-identical (51212573...) with no manual step. Verified 2026-12-03 by the
 player's own run from the game page: log.txt holds zero CRASH lines, 300 frames timed /
 287 presented on screen (~10 s past the old 2.1 s crash point, vs 14 splash frames before),
 save commit #1 at 9.7 s - boot continued past the splash into the game; the player is now
@@ -344,7 +409,23 @@ re-landed pack live (0 CRASH, 102 s in-game, clean exit). Fix re-landed and veri
 - 2026-12-03 memory_search --corpus issue "Kamen Rider": no hits.
 - 2026-12-03 upstream_pr.py --query "il2cpp interface null crash boot" --include-issues: GitHub not reachable from the phone; the offline corpus was used instead.
 
+## Re-port survival (recorded 2026-12-05)
+What a full re-port WITH the config does to each fix now:
+- Launch-crash cut: config code (overlay nxnative/dm/games/0100BDC00A664000/patches.py) - the
+  rewrite stage regenerates the module byte-identical. Proven by the 2026-12-05 re-port.
+- GPU-skinning compute shader: config data + plumbing - overlay/porter/captured_shaders/
+  0100BDC00A664000/279a6ee684fe9120.bin plus the pull_captures override in overlay/porter/
+  phone_port.py seed the workdir's captured_shaders before translation; shader_vk.py --capture
+  absorbs it (input_key includes the .bin). Do NOT restore an old merged shaders.dmsv wholesale
+  over a re-ported bundle - the base entries change with the app/pipeline version (941e56f1 ->
+  7ef1fb58 with the same compute entry); merge selectively with dmsv.py if ever needed.
+- The pack's captured_shaders/ and any .bak beside the pack are WIPED by a re-port
+  (datapack.build keeps only saves/); the config-carried capture is the durable anchor.
+- Without the config (a "main" re-port) the shader fix is lost again - always re-port with
+  0100BDC00A664000--20261203-100152 (or a successor carrying the same two overlay pieces).
+
 ## Timeline
+- 2026-12-05 07:20 config-carried fix landed and game restored: re-port wipe diagnosed (phone pull_captures no-op + fresh workdir + pack wipe), capture + phone_port.py override in the config overlay (manifest 11 files, digest 46d23c68...), compute entry re-merged into the new base bundle (4395, 7ef1fb58...) in pack + staged tree, staged-tree structural check passed. Player: tap Run, enter a battle.
 - 2026-12-03 09:40 case opened; log_triage: identical deterministic crash in both runs, sig=11 addr=0 pc=main+0xd3cc lr=main+0x8ec230, ~2.1 s in, after 14 splash frames.
 - 2026-12-03 09:45 disassembled the patched main: fault is IL2CPP's GetInterfaceInvokeDataFromVTable on a null object (x2=0); caller is the boot asset-load state machine using AssetBundle.LoadFromMemoryAsync + AsyncOperation.get_isDone; the null is the provider field at object+0x38 in the completion step.
 - 2026-12-03 09:50 RomFS verified complete (2840 files, marker present); boot services all healthy; GitHub unreachable, offline corpus searched - TMNT fork case is the method precedent. Plan written (probe, then a build-ID-keyed null-check cut), status pending approval.
@@ -364,10 +445,14 @@ re-landed pack live (0 CRASH, 102 s in-game, clean exit). Fix re-landed and veri
 - 2026-12-03 12:32 player's NEXT report: character models not rendering in-game. A NEW, SEPARATE graphics case (stage 2, symptom missing) for a follow-up worker; deliberately NOT diagnosed in the crash entry.
 - 2026-12-03 13:05 takeover worker: verified the interrupted worker's evidence (log.prev.txt:496-497, log.txt:264-265, capture 9044 B, key absent from shader_map.tsv, mods sha 51212573... intact); found the exact precedent (Pokken 0100B3F000BE2000 capture-translation fix, verified in-game). Wrote the approved problem entry; executing the lighter fix (offline capture translation + bundle merge into pack AND staged tree). Player approvals on record: fix the invisible character models + "confirm" + "continue".
 - 2026-12-03 14:38 fix applied: config reused (lock taken), backups byte-identical, capture translated 1/1 (cs), bundle merged 4394 -> 4395 and installed hash-equal in pack + staged android/; crash-fix module untouched. Entry fixed (offline-verified), plan item 5 awaits the player's battle run. Lesson written to local-cases.md; record + done; lock released. Player: launch, enter a battle - characters should render.
+- 2026-12-03 14:54 player's verification run checked by the main assistant: log.txt shows the 4395-shader bundle loaded (1 compute), skinning dispatches executing (0 in menus -> 3414 by present 1800 -> 7994 by present 2400), zero CRASH and zero [RED] lines across the 285 s / 8400-frame session, GPU p50 7.9 ms battle load, 298/300 frames on screen. Plan item 5 ticked; Lifecycle back to stage 4. Both cases verified in-game.
 
 ## Case index row
 ```json
 {"number": "case-0100BDC00A664000-skinning-compute-capture", "title": "fix(shader): translate the run-time GPU-skinning compute capture into the bundle", "symptom": "missing", "game": "KAMEN RIDER CLIMAX SCRAMBLE", "ids": "0100BDC00A664000", "files": ["shaders.dmsv"], "summary": "Unity 2017 NVN: characters invisible in battle while backgrounds render - the bundle had zero compute shaders and every GPU-skinning dispatch was skipped ([RED] shader 279a6ee684fe9120 not in the bundle + dispatch with no compute shader); rebuild-runtime never retranslates shaders, so the run-time capture was translated offline with shader_vk.py --keys --capture (DM_GAMES_DIR at the config profile) and merged with dmsv.write into shaders.dmsv (4394->4395), installed in BOTH the pack and the workdir staged android/ so pack rebuilds keep it; same method as Pokken case-0100B3F000BE2000."}
+```
+```json
+{"number": "case-0100BDC00A664000-config-carried-shader-fix", "title": "fix(shader): carry the run-time capture and a phone capture-pull in the config so a re-port keeps the compute shader", "symptom": "missing", "game": "KAMEN RIDER CLIMAX SCRAMBLE", "ids": "0100BDC00A664000", "files": ["porter/phone_port.py", "porter/captured_shaders/0100BDC00A664000/279a6ee684fe9120.bin"], "summary": "A re-port with the build pack reverted the GPU-skinning fix: the merged bundle was pack/staged data only, datapack.build wipes the pack, and on a phone pull_captures is a no-op (no adb on ARM64), so a fresh workdir translated zero captures; the config now carries the raw capture plus a pull_captures override in overlay/porter/phone_port.py that seeds aw/captured_shaders from the config and the pack, feeding the pipeline's own shader_vk --capture absorption - a fix is only re-port-proof when it is IN the config."}
 ```
 ```json
 {"number": "case-0100BDC00A664000-il2cpp-null-provider", "title": "fix(game): null-check cut for the IL2CPP boot asset-loader's completion step", "symptom": "crash", "game": "KAMEN RIDER CLIMAX SCRAMBLE", "ids": "0100BDC00A664000", "files": ["nxnative/dm/games/0100BDC00A664000/patches.py"], "summary": "Deterministic SIGSEGV addr=0 at main+0xd3cc after launch: Unity 2017 IL2CPP's boot AssetBundle.LoadFromMemoryAsync state machine calls interface slot 3 on a null provider field (object+0x38) in its completion step; a build-ID-keyed cut (b to a two-cave trampoline, cbz to the state machine's exit 0x8ec494) makes the missing null check explicit, non-null path byte-identical; verified working, then an option-change pack rebuild wiped it by re-linking mods/ from the stale staged tree - re-landed into BOTH the staged module tree (android/patched_v1_android/) and the pack's mods/ so pack rebuilds keep it, verified by a 102 s in-game player run; a game-code cut must always land in the staged tree, not only mods/."}

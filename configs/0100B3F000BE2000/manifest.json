@@ -8,22 +8,163 @@
   "source": "ai-fix",
   "base_code_version": "0.4.1@7f7871ab",
   "created_at": "2026-12-03T12:51:08",
-  "updated_at": "2026-12-04T11:48:39",
+  "updated_at": "2026-12-08T07:06:42",
   "files": {
-    "overlay/nxnative/dm/tools/patch_nso.py": "33ba05daabc366afa10077626a1a5afe93f4a023c887cb2c6881b8b158e73aed"
+    "overlay/nxnative/dm/tools/patch_nso.py": "33ba05daabc366afa10077626a1a5afe93f4a023c887cb2c6881b8b158e73aed",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/020a1cb62bc990a4.bin": "071bb4fa49ece76718ec857a88065c3d0b067c55d62abc9cc137796120bee809",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/029720719f8d50ed.bin": "3b5358ed77bd93ff8af6a0128ea6fea6aa9641ecee1c75598dcb3f4765d3001b",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/23c0d632c57be22a.bin": "baee15e4e8a864bf36a98af00acec45a56be3198081b6ce8ce906a90afb15473",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/264c9a364b6ad468.bin": "dbe8c051c028ee0c7fd0c790da3ce5c750d4013e8d17f6673472fcd012a1d1f2",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/2bfd0457b9cd8d28.bin": "28c68ded04f6825f0a688f7765735553bbb19bdc5e5449584434ffdb848c37f3",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/2cc7712f713718ef.bin": "01280215baa7e1d4874edc240c7a9525a20f3cf2fc0336a7c03253c24bfcc85b",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/2e5f3ae7af089b5c.bin": "a27eba04cda097a88ee8f37875b5f18c587e70a46a5ed4ebfd50e49cb5bf4e98",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/311efc1185577789.bin": "1c7e038a8d6ec32223d20a5cf72b4afc16184de5a0c54e7beee275dbc675ab22",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/38f024d05b68738a.bin": "74891d91287450b58a7ec834208074616ab1cfbe1e4188319666f6bda47c7c43",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/44ac88098380cf26.bin": "7bfdf08e0caed1c99b58722a428b16f945e4c356fe7c282bd96e203f0c5539fd",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/44c1db54db084838.bin": "bbea1dcc2482604f4128d12c0a60651cb5f30be4eefbe31b80cb504c89fad10d",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/44c500f25079e1b1.bin": "432e72c08fdb22b3b4802720266dd366eb82440464c3d7fdcab6b2c981d6bf84",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/51673268b88b7d8b.bin": "3cb53422f36d4721c3282f6db8065b5e391de5e04f26ff36a95299ce48c9ad76",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/653714ee1f5a0d96.bin": "0de771b6c8485d32ae11f85aa1f2f0df0bc719febfce109bd0e69da565afda65",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/6fef4860dc425548.bin": "0baec481381093ddd8911156d24f2f68ba0f9d0d9caa1d8ef1d9903b75e64561",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/7f80dae1c4528abc.bin": "19789ec07d2351d53b1bc7fbddcdc49e0e679e241b1e3d6db5a34ec0f795481c",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/a77c6b77d0ea743a.bin": "457c037f7686d580e11ef6e23f76089646ce8409775206aa0f53876fc20d83ed",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/c0eb687c3323a8ea.bin": "6bf8f08736d6b5241cbadc293136cff00c8a604bbddc22154f09b917b379cf3b",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/c23d276c8ff10ef2.bin": "26b0ba9b6a6f93f5187f7153d39ed81ff672cd8abe698160ad6c59fd5c3cf9fa",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/c4fee0a82864d6f5.bin": "971ce3936dac022bf27eda9bac5bb9a724bce6a5a0e903f3df38daa37463748a",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/cc392d014d9fcc26.bin": "4a3255d802a0f3f7820f1dadbd73cce76c5851f7706ee4642d59c75f46ad8945",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/d08ed0bdb9064797.bin": "2deaf879b112ac10513fc15e0021514bb47a0f2de5d863d95e19ca4fbd5f069a",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/d0ee7741ccf10818.bin": "a26dc35aad3939c060fcf4f278868c54bc4935b6f60d0b392a5aa103ef2f861f",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/df4c8851c1ef70ef.bin": "f9822d69b28f2fd271721681580b29f07c2d4743811e2d8127cdde0cb39c68c1",
+    "overlay/porter/captured_shaders/0100B3F000BE2000/e1576e3fa2a2a67c.bin": "b70597cd7d02e4c67c39de1b5db3b27b23c03e930c434a17c7b293a9898c8c60",
+    "overlay/porter/phone_port.py": "5d9529277cd406a657e31d4d2a7baa8a882e8230c455307fdf4e1c43d008849a",
+    "overlay/porter/shader_supplements/0100B3F000BE2000.dmsv": "2e6a5c0959f08871dc2ad23156057f4e9850e324c1e67b370ef0347ab65d0f1d",
+    "spec.md": "60e64af2eb08d2842bd242d2583f88a826874b4845c7d83e28c2a81ec97d4f8d"
   },
   "base_refs": {
     "nxnative/dm/tools/patch_nso.py": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/020a1cb62bc990a4.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/029720719f8d50ed.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/23c0d632c57be22a.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/264c9a364b6ad468.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/2bfd0457b9cd8d28.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/2cc7712f713718ef.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/2e5f3ae7af089b5c.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/311efc1185577789.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/38f024d05b68738a.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/44ac88098380cf26.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/44c1db54db084838.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/44c500f25079e1b1.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/51673268b88b7d8b.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/653714ee1f5a0d96.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/6fef4860dc425548.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/7f80dae1c4528abc.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/a77c6b77d0ea743a.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/c0eb687c3323a8ea.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/c23d276c8ff10ef2.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/c4fee0a82864d6f5.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/cc392d014d9fcc26.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/d08ed0bdb9064797.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/d0ee7741ccf10818.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/df4c8851c1ef70ef.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/captured_shaders/0100B3F000BE2000/e1576e3fa2a2a67c.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/phone_port.py": {
       "state": "exact",
-      "digest": "de21228607c6ff5380c1ca0059851139cd5cf08cf05a6a149ca0a3d449e842f9"
+      "digest": "faaca05287034bea7df0cc30fbc4f1421fc7080dc50dd7168472798a2fa11732"
+    },
+    "porter/shader_supplements/0100B3F000BE2000.dmsv": {
+      "state": "absent",
+      "digest": ""
     }
   },
   "provenance": {
     "kind": "ai-fix",
-    "detail": "nx2arm#241 casefile (app 0.4.1-alpha06), AI fix session 2026-12-03: the overlay rewriter lookback cap 64->128 lets the port build all 8 stages; the env/driver/font repointing and the 14 captured shaders stay pack-local (no config change).",
+    "detail": "nx2arm#241 casefile (app 0.4.1-alpha06), AI fix session 2026-12-03: the overlay rewriter lookback cap 64->128 lets the port build all 8 stages; the env/driver/font repointing and the 14 captured shaders stay pack-local (no config change). nx2arm#255 casefile (app 0.4.1-alpha07): re-port durability landed 2026-12-05 - the config now carries the 25 run-time capture bins, a 29-entry shader supplement (shaders.dmsv) and phone_port.py overrides (pull_captures seeding without adb, shaders() supplement merge, data() env repair with the full-path Turnip Gen8 V39 row, MT-replay forcing) so every re-port reproduces the verified-good 183-key bundle; three config re-ports proved it, the player interim runs booted and rendered, the confirming battle run is the last gate.",
     "ingested_at": "2026-12-04T11:48:39",
     "url": "https://github.com/zFitness/nx2arm/issues/241"
   },
-  "updates": [],
+  "updates": [
+    {
+      "detail": "nx2arm#255 casefile (app 0.4.1-alpha07): re-port durability landed 2026-12-05 - the config now carries the 25 run-time capture bins, a 29-entry shader supplement (shaders.dmsv) and phone_port.py overrides (pull_captures seeding without adb, shaders() supplement merge, data() env repair with the full-path Turnip Gen8 V39 row, MT-replay forcing) so every re-port reproduces the verified-good 183-key bundle; three config re-ports proved it, the player interim runs booted and rendered, the confirming battle run is the last gate.",
+      "at": "2026-12-08T07:06:42"
+    }
+  ],
   "verification": "verified"
 }

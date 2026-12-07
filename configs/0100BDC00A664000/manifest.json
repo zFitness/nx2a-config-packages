@@ -8,8 +8,10 @@
   "source": "ai-fix",
   "base_code_version": "0.4.1@7f7871ab",
   "created_at": "2026-12-03T10:01:52",
-  "updated_at": "2026-12-04T11:48:39",
+  "updated_at": "2026-12-08T07:06:42",
   "files": {
+    "overlay/porter/captured_shaders/0100BDC00A664000/279a6ee684fe9120.bin": "9e3e6070a362db5abc711c02d7568d870f3731beec61ebb8aafe7b3f407d4aae",
+    "overlay/porter/phone_port.py": "2252c4e9604735dfcd3044ca0acb744e96ea51b0dd3e625039a462cd1bb874e4",
     "profile/0100BDC00A664000/android.tsv": "d24652314153380c50e3db05f156ba9231336ec46813f6e1c62e0ff966cc7752",
     "profile/0100BDC00A664000/bf_want.tsv": "8e91845e3b2e8793a97b7a0e7c33c58ad92761e7d2ed7ffe60f8fb0e196649cf",
     "profile/0100BDC00A664000/game.tsv": "bf57cae02da710ada1ee0a0c1dd996c9ccc77dcffbc9cdd1798491cac374ae28",
@@ -18,15 +20,30 @@
     "profile/0100BDC00A664000/shader_facts.tsv": "29c5707fd4075537f57cd67e653d7aa51a33b12735c489f542a135b078fea0de",
     "profile/0100BDC00A664000/shader_map.tsv": "1b71bf1eff50fc808bb71ac4962a310e100d6e7d2bd06987e85bd62f263b022c",
     "profile/0100BDC00A664000/shader_map.tsv.conflicts.tsv": "9027ebaa0013f171b19fac84a1cb371690776f242a887db69164ff3084449568",
-    "profile/0100BDC00A664000/shader_pairs.tsv": "317b84318899afce03b600ea39b52ef63a2382234681cd4fe0a85fd0b032e311"
+    "profile/0100BDC00A664000/shader_pairs.tsv": "317b84318899afce03b600ea39b52ef63a2382234681cd4fe0a85fd0b032e311",
+    "spec.md": "352edba00a09df7020db5f29dedec19a3e6d5463358e32605bae3023a0e8c0cb"
   },
-  "base_refs": {},
+  "base_refs": {
+    "porter/captured_shaders/0100BDC00A664000/279a6ee684fe9120.bin": {
+      "state": "absent",
+      "digest": ""
+    },
+    "porter/phone_port.py": {
+      "state": "exact",
+      "digest": "faaca05287034bea7df0cc30fbc4f1421fc7080dc50dd7168472798a2fa11732"
+    }
+  },
   "provenance": {
     "kind": "ai-fix",
-    "detail": "nx2arm#242 casefile (app 0.4.1-alpha06), AI fix session 2026-12-03: null-check cut in the IL2CPP boot asset-loader completion step via the profile patches.py (3 rewriter cuts, verified in-game by the player), plus the run-time-captured GPU-skinning compute shader merged into the bundle. Supersedes the engine-file approach of nx2arm#230.",
+    "detail": "nx2arm#242 casefile (app 0.4.1-alpha06), AI fix session 2026-12-03: null-check cut in the IL2CPP boot asset-loader completion step via the profile patches.py (3 rewriter cuts, verified in-game by the player), plus the run-time-captured GPU-skinning compute shader merged into the bundle. Supersedes the engine-file approach of nx2arm#230. nx2arm#254 casefile (app 0.4.1-alpha07): re-port-wipe regression closed 2026-12-05 - datapack.build rebuilds the pack whole and on the phone pull_captures is a no-op (no adb on ARM64 Linux), so a fresh work folder lost the GPU-skinning compute shader 279a6ee684fe9120 and characters went invisible again. The config now carries the capture bin and a phone_port.py pull_captures override that seeds the work folder from the config-carried captures; the player's re-port with the build pack regenerated the launch-crash cut byte-identical and the restored 4395-shader bundle awaits one battle run to re-confirm (both fixes were in-game verified 2026-12-03).",
     "ingested_at": "2026-12-04T11:48:39",
     "url": "https://github.com/zFitness/nx2arm/issues/242"
   },
-  "updates": [],
+  "updates": [
+    {
+      "detail": "nx2arm#254 casefile (app 0.4.1-alpha07): re-port-wipe regression closed 2026-12-05 - datapack.build rebuilds the pack whole and on the phone pull_captures is a no-op (no adb on ARM64 Linux), so a fresh work folder lost the GPU-skinning compute shader 279a6ee684fe9120 and characters went invisible again. The config now carries the capture bin and a phone_port.py pull_captures override that seeds the work folder from the config-carried captures; the player's re-port with the build pack regenerated the launch-crash cut byte-identical and the restored 4395-shader bundle awaits one battle run to re-confirm (both fixes were in-game verified 2026-12-03).",
+      "at": "2026-12-08T07:06:42"
+    }
+  ],
   "verification": "verified"
 }

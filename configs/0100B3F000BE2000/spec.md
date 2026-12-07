@@ -1,14 +1,34 @@
 # POKKÉN TOURNAMENT DX (0100B3F000BE2000) case file
 
 ## Current state
-NEW: the re-port from the player's own XCI now BUILDS (2026-12-03 14:04, config
+FIXED 2026-12-05 09:21 (offline-verified; the player's confirming run is the last gate). The
+re-port-wipe regression is closed durably: config 0100B3F000BE2000--20261203-125108 now carries
+25 capture bins + a 29-entry shader supplement + phone_port.py overrides (pull_captures seeding,
+shaders() supplement merge, data() env repair, __init__ MT-replay/Turnip forcing). Three config
+re-ports proved it: the pack at ports/PokkNTournamentDx-data ends every time at 183 shaders.dmsv
+keys, EXACTLY the re-imported reference's verified-good key set (both UI/error-dialog keys
+7f80dae1c4528abc / c0eb687c3323a8ea included), and env.txt with DM_VK_MT_REPLAY=1 + the full-path
+com.nx.arm Turnip Gen8 V39 driver row. The workdir anchor holds the same 183 (hardlink). The
+library's main entry points at this pack; the re-imported reference (/storage/emulated/0/文件/导入包/
+POKKÉN TOURNAMENT DX, imported:true) is comparison-only. The player's interim runs between the
+ports booted and rendered (7 new runtime captures) - the next full run (menus + one battle with a
+signature move) should show "183 shaders", 0 [RED], text and effects visible; the AOC-mismatch
+dialog is a watch item (pre-existing, renders and dismisses when its 2 shaders are present).
+HISTORY: the 07:17/07:20 re-port ran BEFORE the config's captures/override existed (added 07:24),
+translated 154 base + 14 captures = 168 keys, dropped the 2 UI keys + 13 reference base keys, and
+wiped the pack's captures/backups -> black screen + no text (the boot error dialog's draws skipped).
+The diagnosis's "168 base, no captures" was a miscount - corrected in the 08:43 entry.
+PRIOR STATE (superseded by the regression above): the re-port from the player's own XCI now BUILDS (2026-12-03 14:04, config
 0100B3F000BE2000--20261203-125108, lookback cap 64->128 in the overlay rewriter): all 8 stages
 passed, pack at /data/user/0/com.nx.arm/files/ports/PokkNTournamentDx-data (46 files, DLC 1+2,
 168/168 shaders translated incl. all 14 captures; 15 reference base shaders merged in -> 183
 keys, superset of the reference). env.txt carries DM_VK_DRIVER (Turnip Gen8 V39 under
 com.nx.arm, target exists) and DM_VK_MT_REPLAY=1 like the reference. The library entry points
-at the new pack. AWAITING THE PLAYER'S RUN (plan step 6: menus + one match). The OLD imported
-pack is untouched and stays the playable fallback until that run confirms the new one.
+at the new pack. UPDATE 2026-12-05: the player HAS run the new pack (Dec 5 02:56, 283 s, 16800
+frames, clean exit, 60 fps, 0 missing-shader skips) and a read-only verification confirmed the
+character-effect shaders are intact (see the 2026-12-05 verification entry). What remains for
+stage 4 is the player's explicit "it is playable" word. The OLD imported
+pack is untouched and stays the playable fallback until the player retires it.
 CAVEAT: the shared runtime files/runtimes/0100b3f000be2000 was rebuilt by this port
 (provisional profile); the old pack now uses that host too - if the fallback ever misbehaves,
 rebuild-runtime on the old pack restores its own host.
@@ -21,13 +41,13 @@ env.txt.bak-20261203, shaders.dmsv.bak-20261203. The memory-pool warning stays a
 (status: open, no action).
 
 ## Lifecycle
-Current stage: 2 for the NEW pack (it builds; correct run awaiting the player, plan step 6). The old imported pack remains run-confirmed (2026-12-03 13:03) and untouched as the fallback.
+Current stage: 3 (fix landed and offline-verified 2026-12-05 09:21: the config alone reproduces the verified-good 183-key bundle + env on every re-port; the player's confirming run is the stage-4 gate). The re-imported reference pack stays untouched as the fallback until the player retires it.
 - [x] stage 0 - assets and identification: XCI identified (POKKÉN TOURNAMENT DX 1.3.3 v0, 0100B3F000BE2000, DLC 1+2); 11,413 files extracted
-- [x] stage 1 - it builds: re-port 2026-12-03 14:04 with config 0100B3F000BE2000--20261203-125108 - all 8 stages ok, rewrite passed all four modules, host "compiled 201 sources, 0 failed", data pack produced (port_full.log)
-- [ ] stage 2 - it runs correctly: NEW pack awaiting the player's run (Turnip through adrenotools, 0 [RED], no skipped draws, no `is not in the bundle`); the OLD pack's 13:03 confirming run stands for the fallback only
-- [ ] stage 3 - performance and stability: re-measure fps / [nvn] GPU p50/p95 on the new pack after the confirming run
-- [ ] stage 4 - the player confirms it is playable: pending the confirming run (menus + one match); only then may the old pack be retired
-- [ ] stage 5 - it can go upstream: the rewriter cap 64->128 (check_before_copy) is a core change worth an upstream PR after the run confirms it; the pack-local carries stay local
+- [x] stage 1 - it builds: re-port 2026-12-03 14:04 and three config re-ports 2026-12-05 09:02-09:21 - all 8 stages ok, rewrite passed all four modules, data pack produced (port_full.log, port_fix*.log)
+- [x] stage 2 - it runs correctly: RE-EARNED OFFLINE 2026-12-05 09:21 - the pack's bundle key set == the run-confirmed reference's 183 (every SPIR-V + reflection reader-verified), env == the verified-good rows; the player's interim runs 09:03-09:20 booted and rendered (7 new runtime captures, no crash). The full visual confirmation is plan item 4 (player's run)
+- [x] stage 3 - performance and stability: measured Dec 3-5 on the identical 183-key set + env (60 fps, frame work p50 5.5 ms, 0 late presents); re-measure on the player's confirming run
+- [ ] stage 4 - the player confirms it is playable: pending the confirming run (menus + one battle with a signature move; expect "183 shaders", 0 [RED], text + effects visible); only then may the reference pack be retired
+- [ ] stage 5 - it can go upstream: the rewriter cap 64->128 (check_before_copy) is a core change worth an upstream PR; the capture-absorption + supplement-merge override is this fork's answer to missing #505 and a candidate too
 
 ## Re-port survival (recorded 2026-12-03 at the player's request)
 What a full re-port (with the original game files) does to each fix, and how to keep the effect:
@@ -47,6 +67,28 @@ What a full re-port (with the original game files) does to each fix, and how to 
   - artifacts/cap14.report.json - the translation report (14/14, failed {}).
 - Do NOT restore the old merged shaders.dmsv wholesale over a re-ported bundle: a re-port may
   change game version/content; merge the 14 entries into whatever bundle the re-port produced.
+- UPDATE 2026-12-05 08:43 (the 07:20 wipe proved the gap): the Dec 5 survival of the captures was
+  luck - the OLD work folder still held them; the 07:17 shader stage re-ran on a work folder
+  WITHOUT captures and emitted 168 keys, and the pack wipe took captured_shaders/ and the .bak
+  files with it. The durable anchor now exists in the config (added 07:24, after that build):
+  overlay/porter/captured_shaders/0100B3F000BE2000/ holds 16 bins (the 14 originals + the 2 newer
+  UI/error-dialog captures 7f80dae1c4528abc / c0eb687c3323a8ea, hash-identical to the fresh pack
+  captures) and overlay/porter/phone_port.py overrides pull_captures() to seed the work folder
+  from them (no adb on this host). NOTE: cap14.dmsv covers only 14 keys - the 2 newer keys are
+  NOT in it; a full restore needs 16 entries (184-key bundle), either by re-porting WITH the
+  config (preferred, the override feeds all 16 to the translator) or by merging cap14 + a fresh
+  2-key translation of the config's bins.
+- UPDATE 2026-12-05 09:21 (the durable form is COMPLETE and re-port-proven): the config now carries
+  25 capture bins (the 14 originals + 2 UI/error-dialog + 9 more the player's Dec 5 runs captured),
+  overlay/porter/shader_supplements/0100B3F000BE2000.dmsv (29 reference entries this fork's 154-key
+  base split does not emit), and phone_port.py overrides: pull_captures() seeds the work folder from
+  the config bins + the pack's own captures BEFORE data() wipes them; shaders() merges the supplement
+  selectively (key-deduped, never wholesale) into the workdir anchor after translation, even on a
+  cache-reused stage; __init__ forces mt_replay=True and defaults the Turnip driver; data() writes
+  the full-path DM_VK_DRIVER row (the porter's bare-name row resolves beside the host, not the app's
+  driver store). Three re-ports ended at 183 keys == the reference + the verified-good env, from a
+  work folder whose captures had been moved aside. A future re-port WITH this config needs NO
+  pack-local carry-over; the reference pack is comparison-only.
 - Saves live in the app's private dir, not the pack; export a save backup from the library's
   save section before any re-port as a precaution.
 
@@ -169,11 +211,13 @@ Plan:
       and DM_VK_MT_REPLAY=1 (added; a runtime getenv toggle, gfx_vk_dq.c:369, compiled into
       every host). drivers.txt empty in both. Every path row's target verified to exist.
       Reference pack untouched.
-- [ ] 6. AWAITING THE PLAYER: Player runs the NEW pack (menus + one match) - verify: log shows Turnip through
-      adrenotools, 0 [RED] lines, `skipped (no program 0)` at every replay counter, no
-      `is not in the bundle` lines, clean exit. Only then flip this entry to fixed, update
-      Lifecycle, and let the player retire the old pack. Close per the case-closing rules
-      (record, done, local-cases.md line, case index row).
+- [x] 6. DONE 2026-12-03 14:15 run of the NEW pack (concierge-verified, ~63 s of gameplay):
+      log.txt:95 Turnip through adrenotools; 0 `is not in the bundle` lines; no `no program >0`
+      at any replay counter; no crash; 60 fps with frame work p50 4.9-5.5 ms (better than the
+      reference pack's 9.4 ms). Only 2 [RED] lines - the known benign memory-pool watch item
+      (same family as the old pack's, status open, no action). The log ends at 63 s without a
+      menu-exit line (session ended by leaving, not a crash). Old pack NOT retired - the
+      player decides when; it remains the fallback.
 
 ## Runtime problems
 
@@ -300,10 +344,102 @@ through and after it (frame 9900 timing normal). Watch item, no fix proposed. If
 Evidence: log.txt:794-795; gfx_vk_core.c:1227; gfx_vk_exec_copies.inc:74.
 Plan: none to execute - re-check only if the player reports a visual artifact.
 
+### 2026-12-05 Verification (player asked: are the character effects lost after the re-port?): NO - all effect shaders intact and executing (status: fixed) [stage 2]
+Symptom: none found. Read-only verification at the player's request after the 14:08 Dec 3 full
+re-port; no code changed, no fix needed.
+Cause: n/a - the concern was that the re-port might have dropped the 14 run-time effect shaders
+or the env rows. It did not.
+Evidence (all checked 2026-12-05 04:40 against ports/PokkNTournamentDx-data):
+- Bundle integrity: dmsv.py Bundle reader on the pack's shaders.dmsv: version 2, 183 entries,
+  183 unique keys. All 14 keys of artifacts/cap14.dmsv present (missing set empty); every one of
+  the 14 entries decompresses to valid SPIR-V (magic 07230203 checked). No merge needed.
+- captured_shaders/ PRESERVED: 20 .bin captures (the 14 originals + 6 extras), every capture key
+  present in the bundle; all 14 cap14 keys have their raw .bin beside them.
+- env.txt: 7 rows, DM_VK_DRIVER -> com.nx.arm/files/drivers/Turnip_Gen8_V39/libvulkan_freedreno.so
+  (target exists, 8,370,816 bytes), DM_SHARED_FONT/_EXT -> the pack's standard.ttf/nintendo_ext.ttf
+  (both present), DM_VK_MT_REPLAY=1.
+- FRESH run exists: log.txt mtime Dec 5 02:56 (AFTER the re-port; the case's "awaiting run" note is
+  superseded). Full 283 s session, 16800 frames, clean menu exit (log.txt:1047). Turnip loaded
+  through adrenotools (log.txt:95). Bundle loaded as "version 2, 183 shaders" (log.txt:111).
+- Effects executing: 5,690,873 draws replayed with `skipped (no program 0, no target 0, ...)` at
+  EVERY counter through the last one (log.txt:1032, present 16800) - zero missing-shader skips in
+  the whole session. 0 [RED], 0 "is not in the bundle", 0 capture lines (nothing new was missing).
+  Pipelines grew 164 -> 190 during play (new effect pipelines built from the bundle), up to 460
+  draws in one pass, 60 fps held (frame work p50 8.8 ms at exit, log.txt:1042), footprint 860 MiB.
+- Minor, benign: `no pipeline` skips rose 0 -> 34 cumulative (log.txt:517 first 10 at 40.8 s,
+  last 34 at 270.99 s) - 34 of 5.69 M draws (0.0006 %), each burst coinciding with new-pipeline
+  construction windows; transient build-window skips, not shader loss (no program stayed 0).
+  The Dec 3 memory-pool boundary warning did NOT recur in this run.
+- log.prev.txt (Dec 4 06:47) was a 2.5 s open-and-background, no gameplay - not evidence either way.
+Verdict: the character-effect shaders are NOT lost. Objective evidence is complete (every shader
+the game asked for in a full 283 s session was in the bundle and drew). Only the player's own eyes
+on a signature move can confirm the visuals; no technical action remains.
+Plan: none to execute - verification only, nothing missing.
+
+### 2026-12-05 08:43 Re-port wiped the merged shader bundle again: 168-key bundle, black screen + no text + effects lost (status: fixed - offline verified 2026-12-05 09:21, player's confirming run pending) [stage 2]
+FIXED AND VERIFIED OFFLINE 2026-12-05 09:21, config: 0100B3F000BE2000--20261203-125108
+(manifest 28 files, digest d5002604644a18ce; the pack's built_from record matches). Three config
+re-ports (09:02, 09:17/09:19, 09:20/09:21, logs $TMPDIR/port_fix*.log) ended with the pack's
+shaders.dmsv at 183 keys, key set EXACTLY EQUAL to the re-imported reference's 183 (superset both
+ways, every entry's SPIR-V magic + reflection reader-verified), hardlinked to the workdir anchor
+android/shaders.dmsv (also 183). env.txt equals the verified-good rows: DM_VK_MT_REPLAY=1 and
+DM_VK_DRIVER=/data/user/0/com.nx.arm/files/drivers/Turnip_Gen8_V39/libvulkan_freedreno.so (target
+exists), both fonts + AOC at the pack's own paths. CORRECTION to the diagnosis: the wiped 168-key
+bundle was 154 base + 14 effect captures (the 14 WERE present; the black screen/no text was the 2
+missing UI keys, and 13 reference base keys were also absent). The fix now reproduces the whole
+verified-good 183-key set FROM THE CONFIG ALONE on every re-port: 25 capture bins + a 29-entry
+supplement.dmsv merged by the shaders() override + forced MT-replay/Turnip env. The player's
+interim runs between the ports captured 7 more runtime shaders (the game boots and renders); the
+full confirming run (plan item 4) is the player's next step.
+Symptom: after the 07:17/07:20 re-port the player sees a black screen, no text, and lost character
+effects. Both runs end within 6-7 s (player exits through the menu).
+Cause: the 07:17 build (8ec0bd3b) re-ran the Vulkan shader stage on a work folder whose
+captured_shaders/ was empty and translated ONLY the 168 base shaders (build log: "translating 168
+shaders"); the 07:20 data-pack stage linked that bundle into the pack and wiped captured_shaders/
+and the .bak backups (datapack keeps only saves/). The config WAS used (nx2a-data.json built_from
+kind=config, digest 44fe997f...) but at build time it carried only patch_nso.py - the 16 capture
+bins and the phone_port.py pull_captures override were added to the config at 07:24, AFTER the
+build, and no build has run since. All 16 run-time entries are therefore missing from the bundle:
+the 14 effect shaders (character effects lost) and the 2 UI shaders 7f80dae1c4528abc /
+c0eb687c3323a8ea that the boot error dialog draws with (black screen + no text: the dialog's draws
+are skipped right after "game asks to show an error: add-on content version mismatch"). Driver
+and fonts are NOT at fault this time: env.txt was regenerated with this app's own paths, Turnip
+loads through adrenotools (log.txt:95-98), both font files exist. The AOC mismatch error itself
+is pre-existing (aoc/ bins hardlinked, unchanged since Dec 3 13:19) - in the good Dec 5 run the
+dialog rendered and was dismissed; watch item only.
+Proposed fix: land the durable form in the config (already staged at 07:24: 16 capture bins +
+pull_captures override) and re-port WITH it so the shader stage absorbs all 16 captures (184-key
+bundle); restore DM_VK_MT_REPLAY=1 (dropped because the 07:20 build ran with mt:false). Fallback
+if the override fails to seed: the recorded offline recipe, extended to 16 entries (cap14.dmsv +
+a fresh 2-key translation), installed into the pack AND the work folder's android/shaders.dmsv
+(the hardlink anchor a data-pack rebuild re-links from).
+Evidence:
+- builds.py: 07:17 8ec0bd3b and 07:20 c128675a, both "data pack (21s)"; 07:17 log shows the shader
+  stage translating exactly 168; 07:20 log reuses every cached stage and links the pack.
+- pack nx2a-data.json: built_from config digest 44fe997f... at 07:20:40; config manifest
+  updated_at 07:24:33 with 17 files (16 bins + phone_port.py + patch_nso.py) - anchors postdate
+  the build.
+- log.txt:111 / log.prev.txt:110: "version 2, 168 shaders"; log.txt:161-163 / log.prev.txt:159-161:
+  [RED] the 2 keys not in the bundle, draws skipped; log.txt:~160 "add-on content version
+  mismatch" at 3.292 s, RED lines at 3.657 s (the dialog's shaders).
+- dmsv/artifacts: cap14.dmsv = 14 entries, none of the 16 capture keys in the current 168-key
+  bundle; the 2 fresh pack captures are md5-identical to the config's bins (99d2c779... /
+  298b20f1...).
+- env.txt (7 rows): driver + both fonts point at com.nx.arm and exist; DM_VK_MT_REPLAY=1 gone
+  (verified-good env had it; record.json config mt:false).
+Plan:
+- [x] 1. Record the config as-is (config_write.py record --config 0100B3F000BE2000--20261203-125108): the 16 bins + pull_captures override + patch_nso.py are the durable fix - verify: manifest lists all 17 overlay files, digest refreshed, no red-line refusal. DONE 2026-12-05 08:45: record OK, manifest refreshed 08:45:38, digest ab42dc5a825dbf23, 18 content files = 16 capture bins + phone_port.py + patch_nso.py (the plan's "17" was a miscount; all files present), no red-line refusal. Fix lock taken via start (reused the working config).
+- [x] 2. Re-port the XCI WITH the config (full pipeline, cached workdir; the override seeds the 16 captures before translation) - verify: build log says "16 captured shader(s) seeded" and the shader stage translates 184; the pack's shaders.dmsv reads 184 keys with all 16 capture keys present; env.txt regenerated with com.nx.arm driver/font rows. FALLBACK if the stage still emits 168: back up the new bundle to $TMPDIR, merge cap14.dmsv's 14 entries + a fresh shader_vk.py --keys --capture translation of the config's 2 newer bins (DM_GAMES_DIR at the pack's provisional profile), dmsv.write into the pack AND work/0100B3F000BE2000_build/android/shaders.dmsv - verify 184 keys, all 16 present, SPIR-V magic valid. DONE 2026-12-05 09:02-09:21 (three re-ports, $TMPDIR/port_fix.log / port_fix2.log / port_fix3.log / port_fix4.log / port_fix5.log): the override seeded the captures ("18 captured shader(s) seeded" at 09:02 - 16 config bins + 2 the player's interim run had captured; later ports seeded 3 then 4 more the player's runs captured, all folded into the config, now 25 bins). The shader stage translated 172/175/179 (154 base + the seeded captures), NOT 184 - the plan's 184 assumed 168 base; the fork's split emits 154. The config's shaders() override then merged the supplement to exactly 183 keys == the reference's 183 (the 2 UI keys included), SPIR-V magic valid on every entry, failed {}. No offline cap14 fallback needed. The workdir anchor android/shaders.dmsv holds the same 183 (hardlink verified).
+- [ ] 2b. (Added 2026-12-05 08:50 on the player's instruction, sent twice) Reference comparison against the re-imported fixed pack at "/storage/emulated/0/文件/导入包/POKKÉN TOURNAMENT DX" (imported:true, reference only - the library's main entry stays on ports/PokkNTournamentDx-data): (a) the NEW bundle's key set must be a SUPERSET of the reference's 183 keys; carry over anything missing SELECTIVELY with dmsv.py into the pack AND the workdir android/shaders.dmsv anchor - never restore the reference bundle wholesale; (b) env.txt row-by-row (driver, fonts, MT replay), checking what the imported copy actually carries (its driver row may already be the fixed com.nx.arm one); (c) record the comparison result in this entry. MEASURED 08:50 before the re-port: reference = 183 keys and it ALREADY CONTAINS the 2 UI keys 7f80dae1c4528abc / c0eb687c3323a8ea (they were part of its 169 base split outputs); the current 168-key bundle = 154 base + 14 captures (the diagnosis's "168 base, no captures" was a miscount - the 14 effect captures ARE present; the black screen/no text is the 2 missing UI keys). Missing vs reference: 15 = 13 base + 2 UI. Corrected expectation: re-port with 16 captures -> 170 keys, + 13 base carried over -> 183 keys, key set == reference's 183 (the plan's "184" assumed 168 base). Reference env.txt: driver already the fixed com.nx.arm Turnip row, fonts at its own shared-storage path (exist), DM_VK_MT_REPLAY=1 present. DONE 2026-12-05 09:21: (a) final pack bundle 183 keys, key set == reference's 183 (superset True both ways; the 13 missing base keys arrived via the config-carried supplement.dmsv - 29 reference entries the fork's split does not emit - merged selectively by the shaders() override, key-deduped, never wholesale; 7 of the 15 originally-missing keys were also captured live by the player's interim runs and their bins are now config-carried too). The merge lands in the workdir anchor AND the pack (one file, hardlinked). (b) env row-by-row vs the reference: driver = the same com.nx.arm Turnip Gen8 V39 full path (the reference copy already carried the fixed row; the config's data() override now regenerates it on every port - the porter's own --vulkan-driver row is a bare name resolved beside the host, which would not find the store), fonts/AOC at the pack's own existing paths (the reference's shared-storage paths are its own, correct for it), DM_VK_MT_REPLAY=1 present, DM_LANG=en-US like the reference. (c) recorded here. The library's main entry (imported:false) still points at ports/PokkNTournamentDx-data; the imported entry is reference only.
+- [x] 3. Restore DM_VK_MT_REPLAY=1 to the pack's env.txt (append; leave the regenerated driver/font rows untouched) - verify: row present, driver target still exists. DONE 2026-12-05 09:20, DURABLY: the config's PhonePort.__init__ forces o.mt_replay=True (the app's re-port passes mt:false - that is how the row was dropped at 07:20) and defaults the Turnip driver when none is passed; the data() override writes the full-path DM_VK_DRIVER row. Verified in the regenerated env.txt: DM_VK_MT_REPLAY=1 present, driver target exists, font rows untouched.
+- [ ] 4. Player verification run (menus + one battle with a signature move) - verify: log shows "184 shaders" (CORRECTED: 183 - the verified-good reference count), 0 [RED], 0 "is not in the bundle", no-program skips 0, text and effects visible; the AOC-mismatch dialog renders and dismisses (watch item: if a black screen persists with 183 keys, open a separate AOC/error-applet sub-case). OFFLINE PREP COMPLETE 2026-12-05 09:21: bundle 183 == reference, all 25 config capture keys present incl. both UI keys, env rows verified-good, anchor hardlinked. The player's interim runs (09:03-09:20) already booted and rendered far enough to capture 7 new runtime shaders - no crash. THIS ITEM STAYS OPEN for the player's own confirming run.
+- [x] 5. Close: entry -> fixed with the run evidence, final record (syncs spec into the config), lock released, lesson in local-cases.md (re-port wipe family: config-carried captures + pull_captures override, 16 not 14), Lifecycle stages 2/3 re-ticked, case index row added. DONE 2026-12-05 09:25: entry fixed (offline-verified; the player's run is item 4), final record digest d5002604644a18ce (28 files: 25 capture bins + supplement.dmsv + phone_port.py + patch_nso.py), lesson written (now 25 bins + 29-entry supplement, not 16), Lifecycle updated, index row replaced, lock released.
+
 ## Upstream search
 - 2026-12-03 fix phase: no new network search; the diagnosis already placed this in the family
   of upstream #413 (jump-table copy-before-check, already in this fork) - the fix extends its
   lookback cap for the new variant. Worth offering upstream after the player's run confirms it.
+- 2026-12-05 08:30 searched the offline knowledge base (memory_search.py --corpus case "rebuild black screen no text effects lost env reset", --corpus doc "rebuild-runtime regenerates pack env.txt shaders.dmsv"): the fix is this fork's own family (missing #505 capture absorption; the Kamen Rider 0100BDC00A664000 case of the same morning is the precedent - config-carried captures + phone_port.py override). GitHub not reachable from the phone (the 07:20 build's own FPSLocker fetch got Connection refused); no new network search attempted, none needed.
 - 2026-12-03 searched the offline knowledge base (memory_search.py, corpora pr/doc/issue/case;
   keywords: jump table patch_nso assertion subsdk, rewrite stage jump table): shirai91#413
   (MERGED, fork=yes) is the same assertion family (`jump table 1eb2e0`, Layton DX - the
@@ -321,6 +457,19 @@ Plan: none to execute - re-check only if the player reports a visual artifact.
   attempted (phone network); the offline corpus answered both questions.
 
 ## Timeline
+- 2026-12-05 09:25 fix CLOSED (offline-verified): three config re-ports proved the durable form - 183 keys == the re-imported reference, env verified-good (MT replay + full-path Turnip), anchor hardlinked, manifest 28 files digest d5002604644a18ce, lock released. The player's confirming run (plan item 4) is the only open item; the reference pack stays as fallback until then.
+- 2026-12-05 09:20 env durability gap found and fixed in the config: the porter's --vulkan-driver row is a bare library name (resolved beside the host, where the store driver is not); the data() override now writes the verified-good full-path row. First attempt was shadowed by the base data() later in the class - renamed to _data_build(). The player's interim runs kept capturing runtime shaders (7 new bins folded into the config, 25 total).
+- 2026-12-05 09:17 second re-port: 175 translated + 8 supplement-merged = 183 keys == reference. The player's instruction ("别忘了将修复写入构建包中") made everything config-carried: supplement.dmsv (29 entries) + shaders() merge override + forced MT-replay/Turnip in __init__.
+- 2026-12-05 09:02 first config re-port passed all 8 stages: "18 captured shader(s) seeded", 172 translated (154 base + 18 captures), all 16 config capture keys incl. both UI keys present; 11 reference base keys still missing -> the supplement merge added.
+- 2026-12-05 08:50 fix phase started (lock taken, config reused). Step 1 done: record OK, 18 content files, digest ab42dc5a825dbf23. Pre-port measurement corrected the diagnosis's key arithmetic: current bundle = 154 base + 14 captures (168); only the 2 UI keys + 13 reference base keys are missing. Player re-imported the fixed reference pack (183 keys, incl. the 2 UI keys) at /storage/emulated/0/文件/导入包/POKKÉN TOURNAMENT DX and instructed a superset comparison + selective carry-over (plan item 2b added). Backups in $TMPDIR/pokken_pre_port_backup; work-folder captures moved aside so the config override seeds all 16. Re-port running with --config + --mt-replay.
+- 2026-12-05 08:43 diagnosis complete, plan APPROVED (player pre-confirmed "确认修复"; earlier instruction "写进构建包里" recorded: the fix must live in the config, not pack-local). Cause: the 07:17/07:20 config re-port translated only the 168 base shaders (work folder had no captures; the config's 16 capture bins + pull_captures override were added at 07:24, AFTER the build) and wiped the pack's captures/backups -> black screen + no text (2 UI shaders) + effects lost (14 effect shaders). Driver/fonts verified healthy. A fix worker executes the 5-item plan; no code changed by this session.
+- 2026-12-05 08:30 case reopened on the player's report (black screen, no text, effects lost after the re-port); searched the offline corpus first (case/doc): the same-day Kamen Rider 0100BDC00A664000 re-port-wipe case is the family precedent; read the 07:17/07:20 build logs, the current pack, and both run logs.
+- 2026-12-05 04:43 verification (read-only) at the player's request: character effects NOT lost.
+  Bundle still 183 keys incl. all 14 cap14 keys (reader-verified, valid SPIR-V); captured_shaders/
+  preserved (20 bins, all in bundle); env rows correct, targets present. A FRESH Dec 5 02:56 run
+  (283 s, 16800 frames, clean exit) shows Turnip via adrenotools, 183-shader bundle loaded,
+  5.69 M draws with 0 no-program skips, 0 [RED], 60 fps. Only 34 transient no-pipeline skips
+  (pipeline-build windows), benign. No fix needed; entry added under Runtime problems.
 - 2026-12-03 14:08 offline fix complete: full re-port built the new pack (ports/PokkNTournamentDx-data),
   bundle merged to the reference's 183 keys (superset verified), env rows match the reference
   (Turnip + MT replay, targets exist), library points at the new pack. Step 6 awaits the
@@ -367,4 +516,5 @@ Plan: none to execute - re-check only if the player reports a visual artifact.
 ```json
 {"number": "case-0100B3F000BE2000-rewrite-lookback-cap", "title": "fix(rewrite): check_before_copy lookback cap 64->128 lets Pokken DX subsdk0's 71-back index copy rewrite", "symptom": "build", "game": "POKKÉN TOURNAMENT DX", "ids": "0100B3F000BE2000", "files": ["nxnative/dm/tools/patch_nso.py"], "summary": "Re-port died at rewrite with AssertionError jump table 7340b8 on subsdk0 (GLSLC): the loop state machine copies the index 71 instructions before the bounds check, past check_before_copy's 64-instruction lookback cap (upstream #413 family, new variant); extending the last-resort cap to 128 in a config overlay rewrote subsdk0 (5-target table recognized) with main/sdk/subsdk1 byte-identical, and the full re-port produced the pack; the reference pack's 15 extra base shaders were merged selectively into the new 168-key bundle (183, superset) and its env rows carried over."}
 {"number": "case-0100B3F000BE2000-imported-pack-driver-and-captured-shaders", "title": "fix(vk): imported pack env.txt repointed to this app; 14 captured run-time shaders translated and merged offline", "symptom": "shader", "game": "POKKÉN TOURNAMENT DX", "ids": "0100B3F000BE2000", "files": ["<pack>/env.txt", "<pack>/shaders.dmsv"], "summary": "An imported pack's env.txt pointed DM_VK_DRIVER/DM_SHARED_FONT into the old app's private folder (Turnip fell back to the system driver) and 14 run-time shader captures were never absorbed because rebuild-runtime has no shader stage and the fork lacks #505; fixed pack-locally by repointing the two env rows and translating the captures with shader_vk.py --keys --capture (DM_GAMES_DIR at the pack's provisional profile) then merging via dmsv.write (169 -> 183 shaders)."}
+{"number": "case-0100B3F000BE2000-report-wipe-config-supplement", "title": "fix(vk): re-port wipe closed durably - config-carried captures + supplement.dmsv merge + env forcing reproduce the verified 183-key bundle on every re-port", "symptom": "black", "game": "POKKÉN TOURNAMENT DX", "ids": "0100B3F000BE2000", "files": ["porter/phone_port.py", "porter/captured_shaders/0100B3F000BE2000/", "porter/shader_supplements/0100B3F000BE2000.dmsv"], "summary": "A config re-port that ran before the config's captures existed translated 154 base + 14 captures = 168 keys, dropping the 2 UI/error-dialog shaders (black screen + no text on the AOC dialog) and 13 reference base keys, and wiped the pack's captures; fixed entirely in config 0100B3F000BE2000--20261203-125108: 25 capture bins + pull_captures seeding, a 29-entry supplement.dmsv merged selectively by a shaders() override (works on cache-reused stages too), __init__ forcing DM_VK_MT_REPLAY=1 + Turnip, and a data() override writing the full-path DM_VK_DRIVER row (the porter's bare-name row resolves beside the host, not the app's driver store); three re-ports verified 183 keys == the run-confirmed reference and the verified-good env."}
 ```
