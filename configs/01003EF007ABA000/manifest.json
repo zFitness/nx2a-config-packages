@@ -1,0 +1,29 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01003EF007ABA000",
+  "title": "Minecraft: Story Mode - Season Two: the ttarch2 shader reader (the same reader as Season One) unblocks the shader split",
+  "description": "Fixes Minecraft: Story Mode - Season Two (v1.0.0, Telltale Tool, NintendoSDK 4.5.0): the shaders sit in MC2_nx_Shaders_mem.ttarch2 (NCTT/ZCTT pages, 4ATT index, nested .t3fxpack), which the ttarch2 reader added to shader_split.py extracts (102,136 shaders); the full 7-stage port then builds and runs at 60 fps with no runtime or profile workarounds (SDK 4.5.0)",
+  "name_en": "Minecraft: Story Mode - Season Two",
+  "name_zh": "我的世界:故事模式 第二季",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-07T00:35:41",
+  "updated_at": "2026-12-08T20:20:00",
+  "files": {
+    "overlay/nxnative/dm/gfx/tools/shader_split.py": "bfa44ce5097059ea1aed8940cc251a1ad222aa0e3c3bc8c8c119fcc463fe1643",
+    "spec.md": "f1338cbdfa0e9b9f22b254373c31285052e10fccbf34876148ff69ebb0625791"
+  },
+  "base_refs": {
+    "nxnative/dm/gfx/tools/shader_split.py": {
+      "state": "exact",
+      "digest": "46512fa8c484b3550d4d51085348e69d892f159d5392325ad589e893116d2897"
+    }
+  },
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "nx2arm#264 case file (app 0.4.1-alpha07): the stage 4/7 shader split found no shaders in main or the RomFS - like Season One (010059C002AC2000), all shaders sit in a Telltale .ttarch2 archive (MC2_nx_Shaders_mem.ttarch2: NCTT/ZCTT raw-deflate 64 KB pages, inner 4ATT index, nested MC2_nx_Shaders_mem.t3fxpack). shader_split.py carries the same ttarch_open/ttarch_members/tt_shaders/ttarch_shaders reader gated by the ZCTT/NCTT magic (with a shader-magic prefilter for large audio banks and a b\"\".join for ZCTT page assembly); it extracts 102,136 shaders (2,300 vertex, 99,836 pixel) with exit 0, and the full 7-stage port builds and runs at 60 fps on Adreno 750 / Turnip with 0 RED lines and no extra runtime or profile workarounds (SDK 4.5.0). Overlays are written against the frozen arm trunk 7f7871ab the alpha07 payload ships.",
+    "ingested_at": "2026-12-08T20:20:00",
+    "url": "https://github.com/zFitness/nx2arm/issues/264"
+  },
+  "verification": "verified"
+}

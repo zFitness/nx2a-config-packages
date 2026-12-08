@@ -1,0 +1,59 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "010059C002AC2000",
+  "title": "Minecraft: Story Mode - The Complete Adventure: the ttarch2 shader reader and the SDK 0.12.17 address-space hooks build and boot it",
+  "description": "Fixes Minecraft: Story Mode - The Complete Adventure (v1.0.0, Telltale Tool, NintendoSDK 0.12.17): the shaders live in Telltale .ttarch2 archives (NCTT/ZCTT raw-deflate pages, 4ATT index) around a nested .t3fxpack, which shader_split.py now reads (2,695 unique shaders); the pre-release SDK's hardcoded AddressSpaceAllocator bounds are remapped by HLE_FORCE hooks, dm_sdk_major() distinguishes major 0 from missing, and the profile pins device_api 52.32 so NVN's 52.32+ check passes",
+  "name_en": "Minecraft: Story Mode - The Complete Adventure",
+  "name_zh": "我的世界:故事模式 完整版",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-06T16:33:32",
+  "updated_at": "2026-12-08T20:20:00",
+  "files": {
+    "profile/010059C002AC2000/android.tsv": "c2cf2dd9d2e0435eda510eb94f3847265c80cf6656207f3b69348e04fdbe0976",
+    "profile/010059C002AC2000/game.tsv": "751cc0b2e637a749f9fa444f112b1dc896dbec19248d638ccb17b944b2b142e1",
+    "profile/010059C002AC2000/shader_facts.tsv": "29c5707fd4075537f57cd67e653d7aa51a33b12735c489f542a135b078fea0de",
+    "profile/010059C002AC2000/shader_map.tsv": "3573218652de5f66f39777527a8606fe0b752b56c8f70b640d0267d1ccdbdf4a",
+    "profile/010059C002AC2000/shader_pairs.tsv": "5aa0373962553e0efbf27dc253b41c266a952c062b997b4f07f05d24b0e3e7a8",
+    "overlay/nxnative/dm/gfx/tools/shader_split.py": "bfa44ce5097059ea1aed8940cc251a1ad222aa0e3c3bc8c8c119fcc463fe1643",
+    "overlay/nxnative/dm/host/dm.h": "95b62cc3230c3878631c159575a692b0f66f68ed773a02fa7420c2e2cc20b3b4",
+    "overlay/nxnative/dm/host/hle_fs.c": "27173832ead9c6b6f379da697195b018fb9d13ed1cb36b9def0c6f9da4bc78f8",
+    "overlay/nxnative/dm/host/hle_os.c": "843623e7fb4507ecb9b27f52d6109035816ef23b34c21b1f1a298347f075faf1",
+    "overlay/nxnative/dm/host/hle_svc.c": "c0bf88bbc1589aae8b908c789a6774c56c5ef7a490f97f928d3836fdefc537a0",
+    "overlay/nxnative/dm/host/loader.c": "50fb0c661ba639d213a9b2eb31b119338b8f0fb1711539cccf0e4f51685337f5",
+    "spec.md": "72d59f92b3d000f793480be4fd96cad0c521856ab7632e7c01b5d76985c8776b"
+  },
+  "base_refs": {
+    "nxnative/dm/gfx/tools/shader_split.py": {
+      "state": "exact",
+      "digest": "46512fa8c484b3550d4d51085348e69d892f159d5392325ad589e893116d2897"
+    },
+    "nxnative/dm/host/dm.h": {
+      "state": "exact",
+      "digest": "35e636c3b7faf0571aadca7f28c779c37a14fb4bc5873bfa76273b84ee7c6420"
+    },
+    "nxnative/dm/host/hle_fs.c": {
+      "state": "exact",
+      "digest": "15d7f6f26c138617657a17209a8499b4b669830548cf689fb29c1918e98fca74"
+    },
+    "nxnative/dm/host/hle_os.c": {
+      "state": "exact",
+      "digest": "f35388dc1fcd27b1aab50aa8671502a10aa660d06443e2dbff467c248fddbe29"
+    },
+    "nxnative/dm/host/hle_svc.c": {
+      "state": "exact",
+      "digest": "11aa4e60368eb429a269e855fa4b3164d2bb3c27eb8f771ea8e75fb2f9ee3f51"
+    },
+    "nxnative/dm/host/loader.c": {
+      "state": "exact",
+      "digest": "977c1b834782346c27aafa0ae7349f9323683570f8830173314fb49a63ad83a3"
+    }
+  },
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "nx2arm#263 case file (app 0.4.1-alpha07): three blockers fixed and verified on a Legion Y700 (SD 8 Gen 3 / Adreno 750, Turnip) - steady 60 fps, 0 dropped frames, 0 audio underruns. The shader split found 0 shaders (stage 4/7): the 2,755 raw NVN shaders sit in Telltale .ttarch2 archives (NCTT/ZCTT raw-deflate 64 KB pages, inner 4ATT index) around a nested .t3fxpack; shader_split.py gains the ttarch_open/ttarch_members/tt_shaders/ttarch_shaders reader gated by the ZCTT/NCTT magic (2,695 unique shaders: 246 vs, 2,449 ps). The boot abort at 0.490 s (Break#1 in CreateAliasStackUnsafe): the pre-release nnSdk-0_12_17-Release hardcodes Horizon 1.0 AddressSpaceAllocator bounds instead of querying svcGetInfo - hle_svc.c / hle_os.c export svc_stack_range / svc_as_front_range and remap the C1/C2 calls by HLE_FORCE hooks, and dm_sdk_major() / DM_SDK_OLD now distinguish -1 (missing) from major 0 (SDK 0.x). The boot abort at 0.474 s (RenderDevice_NX::InitDevice, \"NVN SDK not supported by current driver\"): the game enforces NVN major 52 minor > 31 while DM_SDK_OLD defaulted to 53.313 - the profile pins device_api 52.32. Overlays are written against the frozen arm trunk 7f7871ab the alpha07 payload ships.",
+    "ingested_at": "2026-12-08T20:20:00",
+    "url": "https://github.com/zFitness/nx2arm/issues/263"
+  },
+  "verification": "verified"
+}

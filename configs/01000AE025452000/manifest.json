@@ -1,0 +1,50 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "01000AE025452000",
+  "title": "Winning Post 10 2026: the 3D LUT upload, the r32ui storage-view fallback, the fetch1d rows and the KTGL audio catch-up cap make it playable",
+  "description": "Fixes Winning Post 10 2026 (v1.0.4, KTGL / FPackages, SDK 20): DM_NVN_CPU_TEX3D_FIRST_USE uploads the CPU-filled 32x32x32 3D colour-grading LUTs the tonemap samples (the 3D scene rendered exact black without them), DM_VK_UBWC=7 lets the auto-exposure compute shaders read R32_SFLOAT through r32ui, DM_VK_X_FENCES=1 for Turnip fences, the fetch1d / 2D-row shader facts clear all 15 RED texture-slot reads across 23,639 shaders, DM_AUDREN_CATCHUP_FRAMES=200 caps KTGL's double-update catch-up renders, and shader_vk.py / forkpool.py gain 3 s progress heartbeats",
+  "name_en": "Winning Post 10 2026",
+  "name_zh": "赛马大亨10 2026",
+  "source": "ai-fix",
+  "base_code_version": "0.4.1@7f7871ab",
+  "created_at": "2026-12-05T07:47:00",
+  "updated_at": "2026-12-08T20:20:00",
+  "files": {
+    "profile/01000AE025452000/android.tsv": "c143fc88e6e573436fd99ced9466984ae6c01cf81f4166fe404bd1fb9a7ccdbf",
+    "profile/01000AE025452000/game.tsv": "ee549f75b72c2d7c978eea351158bb91635f6d23ad21b65d4bd574a86f9533e8",
+    "profile/01000AE025452000/shader_facts.tsv": "ce1190cb2380c1331b464aba9bb64f76a2fc0917e72745fb32d827118ae7c2f3",
+    "profile/01000AE025452000/shader_facts_manual.tsv": "5d8b534ab955879a0c4939dc85a87a106e265465c0f99131df1ed6e901270570",
+    "profile/01000AE025452000/shader_map.tsv": "b9f86fadae227debf63dd8323f63632edcb0fcd75a1aed4a3e116b11d3296908",
+    "profile/01000AE025452000/shader_pairs.tsv": "94363f39d404ffbd6f7019b1dd73196c0073817abe61ed13f07b64f77cb3f9f5",
+    "overlay/nxnative/dm/android/gfx_vk_tex.c": "53bf19518043e4dd785eb4e3e44bd1728202fdd833fae47917f432efc2aeabf6",
+    "overlay/nxnative/dm/android/tools/shader_vk.py": "7d2732a1e7253d0ffe264fd9faaa0863f2c4af55bdbe5a224a0fce8959c36824",
+    "overlay/nxnative/dm/gfx/tools/forkpool.py": "18b5c7948e98380421b20cbca3e5b13c303e8787f28a6019441fe8366c781f08",
+    "overlay/nxnative/dm/settings.tsv": "731d4c4d8f455a736f3c760d3d069c1e118b196458c91f8b807a98f79fc00337",
+    "spec.md": "50d0b5035aefb8411d867a7f373b39034c422f59974ecc3a987161dd074ffe57"
+  },
+  "base_refs": {
+    "nxnative/dm/android/gfx_vk_tex.c": {
+      "state": "exact",
+      "digest": "cdeeef827a8c62ba1db270d8da180d8e08ba44576d6a87f416d801c1e9a17170"
+    },
+    "nxnative/dm/android/tools/shader_vk.py": {
+      "state": "exact",
+      "digest": "f2fabcad8e335ef316e8f9a1a209a27cd24831b7cee4b5311bfdacca6d5b0f42"
+    },
+    "nxnative/dm/gfx/tools/forkpool.py": {
+      "state": "exact",
+      "digest": "69689d55c83c666f58080119512ba0b8c1b21f6c41704d1b7b67b2763350161b"
+    },
+    "nxnative/dm/settings.tsv": {
+      "state": "exact",
+      "digest": "e7bd82f914926822dbcb9c4317ce9ff17cd8b049ffc0e48c6ef440128fbc3491"
+    }
+  },
+  "provenance": {
+    "kind": "ai-fix",
+    "detail": "nx2arm#262 case file (app 0.4.1-alpha07): playable on a Legion Y700 (SD 8 Gen 3 / Adreno 750, Turnip v27.0.0-R3) - a 327 s / 9,600-frame session with the full 3D title screen and a VS Race at a steady 30 fps, 0 dropped frames, 0 crashes, clean audio. Five fixes: the CPU-filled 3D colour-grading LUTs (format 0x29, NVN_TEXTURE_FLAGS_IMAGE) that cpu_content_tex() rejected and left Pass 19 tonemapping exact black (DM_NVN_CPU_TEX3D_FIRST_USE in gfx_vk_tex.c, registered in settings.tsv, set in android.tsv); the auto-exposure r32ui view of an R32_SFLOAT image plus the Turnip fence path (DM_VK_UBWC=7, DM_VK_X_FENCES=1); the fetch1d / 2D-row shader facts (android_fetch1d buffer, android_tbuf_2d_row on, shader_facts_manual.tsv); the KTGL audio catch-up cap (DM_AUDREN_CATCHUP_FRAMES=200, 10 catch-up renders across 9,600 frames, 0 real underruns); and 3 s progress heartbeats in shader_vk.py / forkpool.py so ~80k-shader builds do not look hung for ~20 minutes. Overlays are written against the frozen arm trunk 7f7871ab the alpha07 payload ships.",
+    "ingested_at": "2026-12-08T20:20:00",
+    "url": "https://github.com/zFitness/nx2arm/issues/262"
+  },
+  "verification": "verified"
+}
