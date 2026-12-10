@@ -2661,3 +2661,20 @@ Plan:
  "summary": "Buildings, road signs and indoor furniture were missing while EVERY log counter was clean (a compute shader, instance culling 43c2b838b11bc19c, marked objects invisible and nothing was ever submitted); the fix was the playable sibling release's (01002C9022770000, upstream shirai91/nx2android #411) three-part SPIR-V binary patch, all applied in one pass to the pristine translated module because the shipping parts are not idempotent - two byte-for-byte from the sibling and cull_visibility ADAPTED by re-derived ids (F=%556, V=%92, B=%200) for this 1.0.7 build - producing module 111,576 B/sha af989c2e02948213; player-confirmed, [RED]=0, most draws in one pass 926 vs the pre-fix 925/845."}
 ```
 
+
+---
+
+## Update (nx2arm#268, 2026-12-10): re-port regression, re-fixed and player-confirmed
+
+[nx2arm#268](https://github.com/zFitness/nx2arm/issues/268) (case file, reporter gsliso, app 0.5.0-alpha01, Xiaomi 14 Ultra / Snapdragon 8 Gen 3 / Adreno 750 / Android 17) reports the same model-flicker and disappearing-object symptom returning after full re-ports on 2026-12-07 and 2026-12-08. The submitted `01001E9023920000-config.zip` is appended below as the case narrative.
+
+**No config change from this case.** Every submitted profile file is byte-for-byte identical to this config (verified by sha256: android.tsv, bf_want.tsv, game.tsv, patches.py, patches.py.two-part-backup, pso_manifest.tsv, shader_facts.tsv, shader_map.tsv, shader_map.tsv.conflicts.tsv, shader_pairs.tsv). The fix is unchanged: `patches.py` is the three-part culling-shader patch, and the regression's root cause was the full re-port's derivation ignoring `patches.py` while the profiles layer was empty.
+
+What the submitted spec adds (chronologically after the main case above):
+
+- 2026-12-07 03:13 and 2026-12-08 13:40: full re-ports derived a fresh profile (game version v458752 vs registered v1) whose `copytree` ignores `patches.py`, and the config's profile had not been installed into the profiles layer, so the instance-culling shader `43c2b838b11bc19c` was translated UNPATCHED (module 115,900 B / sha `ece01dc1114d35b2`); `most draws in one pass` fell 926 → 616, `[RED]` = 3, models flickered and objects disappeared. DM_VK_UBWC=7 survived.
+- 2026-12-08 15:51-15:54: the built-in Agent diagnosed it, re-proved that the existing `patches.py` still applies to the new module (role-based instruction search adapts; patched module 117,128 B / sha `5134a26de5a98343`), then applied Approach A — merged the patched module into `shaders.dmsv` (kept the unpatched bundle as `shaders.dmsv.backup-20261208`), restored `game.tsv`, installed this config's profile including `patches.py` into `nx2a/profiles/01001E9023920000/`, and rebuilt-runtime (201 sources, 0 failed).
+
+**Player confirmation:** issue #268 states that after applying the fix the affected models render correctly and the flickering is gone, 60 fps stable on the Xiaomi 14 Ultra. That closes the stage-4 launch that the submitted spec still listed as outstanding. The config stays **verified**; the only new durable lesson is that this config's profile must remain installed in the profiles layer so future full re-ports keep finding `patches.py`.
+
+No engine overlay, no new profile files, no digest changes. The original case narrative above is preserved verbatim.
