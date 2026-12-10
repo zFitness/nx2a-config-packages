@@ -84,11 +84,12 @@ def source_of(man: dict) -> dict:
     if prov.get('url'):
         return {'kind': 'issue', 'label': issue_label(prov['url']), 'url': prov['url']}
     if kind == 'upstream-pr':
-        n = detail.lstrip('#')
-        return {'kind': 'pr', 'label': f'PR #{n}', 'url': UPSTREAM_PULL + n}
+        m = re.search(r'#(\d+)', detail)   # detail 应只含 PR 号；正则兜底，避免整段叙述被当成号拼进 URL
+        if m:
+            return {'kind': 'pr', 'label': f'PR #{m.group(1)}', 'url': UPSTREAM_PULL + m.group(1)}
     if kind == 'fork-pr':
-        m = re.search(r'#(\d+)$', detail)
-        return {'kind': 'pr', 'label': f'PR {detail}', 'url': FORK_PULL + (m.group(1) if m else '')}
+        m = re.search(r'#(\d+)', detail)
+        return {'kind': 'pr', 'label': f'PR {detail}' if m else 'PR', 'url': FORK_PULL + (m.group(1) if m else '')}
     m = re.search(r'上游未合并 PR #(\d+)', man.get('source', ''))   # 老 manifest 的兜底
     if m:
         return {'kind': 'pr', 'label': f'PR #{m.group(1)}', 'url': UPSTREAM_PULL + m.group(1)}

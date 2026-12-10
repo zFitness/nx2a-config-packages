@@ -161,7 +161,7 @@
     "kind": "upstream-pr",
     "ingested_at": "2026-12-08T07:39:07",
     "url": "",
-    "detail": "#385 + on-device fix session 2026-12-02 (overlay re-based, rewriter cut for the deferred-callback SIGSEGV; 60 fps reported by the player) nx2arm deliverable 2026-12-06 (cheats config pack 傲气雄鹰重载带金手指解锁全部): the pause menu gains a Cheats tab (the sixth) on top of upstream PR #475's hle_cheats.c engine (Atmosphere format, dmnt semantics): an Enable cheats master switch that is off at every launch plus one toggle row per cheats/<build ID>.txt entry, state remembered per game+build in the data pack. Carries every upstream-pr385 fix byte-identical (profile tables, patches.py SIGSEGV cut, hle_account/hle_oe/unityfs), plus a skyforce on-screen-gamepad theme (fire/bomb/laser/shield only) and a 2x bitmap menu font (Source Han Sans SC Medium, SIL OFL 1.1) regenerated into pixel_font_latin1.h. Overlay based on the 0.4.1 device tool tree (base_refs exact). Verified: hle_cheats host tests 162/162, compile clean on Mac NDK and the device payload toolchain (203 sources), live on a Legion Y700 2026-12-06 - rebuild-runtime zero drift, the tab and all 6 cheats working in game. The cheats list (switch-cheats-db, build f35d3df7cc780649) and the ui font ship beside the config under extras/01006FE005B6E000/ (player places them in the data pack; see that folder's README)."
+    "detail": "#475"
   },
   "verification": "verified"
 }
