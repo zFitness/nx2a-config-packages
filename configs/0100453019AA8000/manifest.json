@@ -1,0 +1,34 @@
+{
+  "schema": "nx2a.config.v2",
+  "game": "0100453019AA8000",
+  "title": "XCX phone fix (shader split)",
+  "description": "Xenoblade Chronicles X DE: stage-5 compute read + shader tables taken as split (older reader)",
+  "name_en": "Xenoblade Chronicles X: Definitive Edition",
+  "name_zh": "异度神剑 X 决定版",
+  "source": "case file",
+  "base_code_version": "0.5.0-alpha01",
+  "created_at": "2026-12-09T20:23:58",
+  "updated_at": "2026-12-10T10:26:06",
+  "files": {
+    "overlay/nxnative/dm/gfx/tools/shader_split.py": "2a2128b1fa57a31481326c82d16ea3b7c27ded9055a55542faf13b3f6d2666b3",
+    "overlay/nxnative/scripts/build_ipa_from_nsp.py": "fa001b8edcb8942d68299994c59a48553ee0f87e9ca4bb11a35090e26070e96e",
+    "spec.md": "8aceb715894b833c3bb38b8419ebe46afcfca670b17bac1870ab342f01b22c6a"
+  },
+  "base_refs": {
+    "nxnative/dm/gfx/tools/shader_split.py": {
+      "state": "exact",
+      "digest": "46512fa8c484b3550d4d51085348e69d892f159d5392325ad589e893116d2897"
+    },
+    "nxnative/scripts/build_ipa_from_nsp.py": {
+      "state": "exact",
+      "digest": "2a81db240d247a1afd174e4449c9e462379173091909ab91efdb7128875553e1"
+    }
+  },
+  "provenance": {
+    "kind": "case-file",
+    "detail": "nx2arm#276 case file (app 0.5.0-alpha01): shader_split.py reads stage 5 as compute for this title ID, and build_ipa_from_nsp.py treats the split-table mismatch as non-fatal for this title ID (the older phone reader skips the 10,403 registered NVN2 tables while finding the 12,435 Maxwell shaders). Overlay-only; the phone profile is unchanged. Split test on PC: 12,435 shaders, 9,577 variation pairs. Reporter ported and test-played the game successfully on a Samsung Z Fold 8.",
+    "ingested_at": "2026-12-10T10:26:06",
+    "url": "https://github.com/zFitness/nx2arm/issues/276"
+  },
+  "verification": "verified"
+}

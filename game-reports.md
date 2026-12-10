@@ -10,6 +10,8 @@ A title ID linking to `configs/` means a build config exists for that game (see 
 
 | Date | Report | Game | Title ID | Device | App | Status | Notes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-09 | [#280](https://github.com/zFitness/nx2arm/issues/280) | The Knight Witch (1.0.5) | `0100E8501816E000` | Retroid Pocket Duo (Adreno 722) | 0.5.0-alpha01 | ❌ | Title screen works; crashes after a save slot is selected and the game starts loading; log attached |
+| 2026-12-09 | [#279](https://github.com/zFitness/nx2arm/issues/279) | Zero Gunner 2 (1.0.3) | `0100A6A00894C000` | Retroid Pocket Duo (Adreno 722) | 0.5.0-alpha01 | ✅ | Plays from the title all the way through at a steady 60 fps; screenshot and log attached |
 | 2026-12-07 | [#258](https://github.com/zFitness/nx2arm/issues/258) | The Legend of Zelda: Tears of the Kingdom 塞尔达王国之泪 (1.4.3) | `0100F2C0115B6000` | Redmi Note 12 Turbo (Adreno 7xx) | (unstated) | ✅ | Screenshots attached; frame rate unstable — complex scenes drop to ~20 fps, 60 not held |
 | 2026-12-06 | [#253](https://github.com/zFitness/nx2arm/issues/253) | DRAGON QUEST MONSTERS: The Withered World 勇者斗恶龙怪兽篇4 (1.0.0 + update 1.0.1) | [`01000F1021FB0000`](configs/01000F1021FB0000) | Galaxy S24 Ultra (Turnip 27.0.0) | 0.4.1-alpha07 | ✅ | Play-verified over multiple sessions; 30-60 fps with or without LSFG, 50-60 °C docked; in-game version still reads 1.0.0 with the update applied |
 | 2026-12-06 | [#249](https://github.com/zFitness/nx2arm/issues/249) | Manifold Garden (1.04) | `0100361009B1A000` | Retroid Pocket 6 (SD 8 Gen 2) | 0.4.1-alpha07 | ✅ | Steady 30 fps; frame generation gives a smooth 60 fps with minor visual glitches; log attached |
@@ -41,6 +43,8 @@ title ID 链接到 `configs/` 表示该游戏已有构建配置（见[游戏列�
 
 | 日期 | 报告 | 游戏 | Title ID | 设备 | 应用版本 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
+| 2026-12-09 | [#280](https://github.com/zFitness/nx2arm/issues/280) | The Knight Witch（1.0.5） | `0100E8501816E000` | Retroid Pocket Duo（Adreno 722） | 0.5.0-alpha01 | ❌ | 标题画面正常，选存档后进入实际游戏时崩溃；附日志 |
+| 2026-12-09 | [#279](https://github.com/zFitness/nx2arm/issues/279) | Zero Gunner 2（1.0.3） | `0100A6A00894C000` | Retroid Pocket Duo（Adreno 722） | 0.5.0-alpha01 | ✅ | 从标题到通关全程可玩，稳定 60 帧；附截图与日志 |
 | 2026-12-07 | [#258](https://github.com/zFitness/nx2arm/issues/258) | 塞尔达王国之泪 (1.4.3) | `0100F2C0115B6000` | Redmi Note 12 Turbo（Adreno 7xx） | 未填 | ✅ | 附截图；帧率不稳定——复杂场景掉到约 20 帧，锁不住 60 |
 | 2026-12-06 | [#253](https://github.com/zFitness/nx2arm/issues/253) | 勇者斗恶龙怪兽篇4（1.0.0 + 补丁 1.0.1） | [`01000F1021FB0000`](configs/01000F1021FB0000) | 三星 S24 Ultra（Turnip 27.0.0） | 0.4.1-alpha07 | ✅ | 多次长时间游玩稳定；带不带 LSFG 都是 30-60 帧，底座模式 50-60 °C；打了补丁游戏内仍显示 1.0.0 |
 | 2026-12-06 | [#249](https://github.com/zFitness/nx2arm/issues/249) | Manifold Garden（1.04） | `0100361009B1A000` | Retroid Pocket 6（骁龙 8 Gen 2） | 0.4.1-alpha07 | ✅ | 稳定 30 帧；开帧生成顺滑 60 帧，仅有轻微画面瑕疵；附日志 |
